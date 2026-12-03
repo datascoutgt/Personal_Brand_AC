@@ -1,0 +1,7 @@
+Logos de las universidades (SVG, PNG, WEBP o JPG).
+El sitio los muestra solos; si falta uno, aparece el nombre escrito.
+
+usac   galileo   uvg   pbs   upana
+
+Ya incluidos: usac.png y uvg.jpg (Wikimedia Commons, dominio publico).
+Faltan: galileo, pbs, upana. Ejemplo: galileo.png

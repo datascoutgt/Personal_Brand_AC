@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuesta B · Pizarra clara · Signal_IA</title>
+<link rel="icon" href="../../assets/logos/propuesta-b_app-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/fonts.css">
+<style>
+  :root {
+    --pizarra: #F5F6F4; --papel: #FFFFFF; --marcador: #111312; --texto-2: #4A504D; --linea: #DCDFDB; --gris-b: #ECEFEB;
+    --jade: #0E6B57; --jade-osc: #0A4F40; --jade-claro: #7FD6BE;
+    --display: "Futura PT", "Futura", "Jost", sans-serif;
+    --text: "Inter", system-ui, sans-serif;
+    --gutter: clamp(20px, 5vw, 80px);
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --r: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--text); font-size: 1rem; line-height: 1.6; color: var(--marcador); background: var(--pizarra); -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--jade-claro); color: var(--marcador); }
+  :focus-visible { outline: 3px solid var(--jade); outline-offset: 3px; border-radius: 4px; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1.5px; text-decoration-color: var(--jade); }
+  .wrap { width: 100%; max-width: 1360px; margin-inline: auto; padding-inline: var(--gutter); }
+  .sec { padding-block: clamp(80px, 11vh, 136px); }
+  .pp { background: var(--papel); }
+  .osc { background: var(--marcador); color: #E8EBE7; }
+  .osc ::selection { background: var(--jade-claro); color: var(--marcador); }
+  .osc :focus-visible { outline-color: var(--jade-claro); }
+  .h2 { font-family: var(--display); font-weight: 700; letter-spacing: -0.03em; text-transform: lowercase; font-size: clamp(2.2rem, 4.6vw, 4.2rem); line-height: 1; text-wrap: balance; }
+  .h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.02em; text-transform: lowercase; font-size: 1.4rem; line-height: 1.1; }
+  .sub { color: var(--texto-2); max-width: 52ch; font-size: 1.0625rem; }
+  .osc .sub { color: #B9C0BB; }
+  .etq { font-size: 0.8125rem; font-weight: 600; color: var(--jade); }
+  .osc .etq { color: var(--jade-claro); }
+  .head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: end; margin-bottom: 56px; }
+  .resalta { background: linear-gradient(transparent 58%, var(--jade-claro) 58%, var(--jade-claro) 92%, transparent 92%); }
+  .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 24px; border-radius: 999px; font: 600 1rem/1 var(--text); text-decoration: none; border: 2px solid var(--jade); background: var(--jade); color: #fff; transition: background-color .2s var(--ease), border-color .2s var(--ease), transform .15s var(--ease); }
+  .btn:hover { background: var(--jade-osc); border-color: var(--jade-osc); }
+  .btn:active { transform: scale(0.97); }
+  .btn.ln { background: transparent; color: var(--marcador); border-color: var(--marcador); }
+  .btn.ln:hover { background: var(--marcador); color: var(--pizarra); }
+  .tablero { background: var(--papel); border: 1px solid var(--linea); border-radius: var(--r); }
+
+  /* portada */
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 16px; height: 76px; border-bottom: 1px solid var(--linea); }
+  .top a { font-weight: 500; text-decoration: none; }
+  .top nav { display: flex; gap: 24px; }
+  .portada { min-height: calc(100svh - 77px); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center; padding-block: 48px; }
+  .portada .logo { width: 100%; max-width: 680px; height: auto; }
+  .portada h1 { font-family: var(--display); font-weight: 700; letter-spacing: -0.03em; font-size: clamp(2.4rem, 4.6vw, 4.4rem); line-height: 1; margin-top: 48px; }
+  .portada h1 span { color: var(--jade); display: block; }
+  .ficha { padding: clamp(24px, 3vw, 40px); display: grid; gap: 0; }
+  .ficha div { padding: 16px 0; border-bottom: 1px dashed var(--linea); display: grid; gap: 2px; }
+  .ficha div:last-child { border-bottom: 0; }
+  .ficha b { font-size: 0.8125rem; color: var(--jade); font-weight: 600; }
+
+  /* interior */
+  .decl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .decl div { padding: clamp(24px, 3vw, 36px); display: grid; gap: 10px; align-content: start; }
+  .decl div.ancho { grid-column: 1 / -1; background: var(--jade); color: #fff; border-color: var(--jade); }
+  .decl div.ancho .etq { color: var(--jade-claro); }
+  .decl p.t { font-family: var(--display); font-weight: 500; font-size: clamp(1.3rem, 2vw, 1.8rem); line-height: 1.25; letter-spacing: -0.01em; }
+  .valores { margin-top: 56px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 56px); }
+  .valores div { display: grid; gap: 10px; align-content: start; }
+  .valores .h3 { font-size: clamp(1.6rem, 2.6vw, 2.3rem); width: fit-content; }
+  .valores p { color: var(--texto-2); }
+  .valores .se { font-size: 0.9375rem; border-top: 1px dashed var(--linea); padding-top: 10px; color: var(--marcador); }
+
+  /* tono */
+  .tono { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(32px, 5vw, 72px); }
+  .rasgos { list-style: none; display: grid; gap: 0; }
+  .rasgos li { padding: 16px 0; border-top: 1px solid #2B302D; display: grid; gap: 2px; }
+  .rasgos b { font-family: var(--display); font-weight: 700; font-size: 1.2rem; text-transform: lowercase; color: #fff; }
+  .rasgos span { color: #B9C0BB; font-size: 0.9375rem; }
+  .pares { display: grid; gap: 12px; }
+  .par { display: grid; grid-template-columns: 120px minmax(0, 1fr) minmax(0, 1fr); gap: 16px; padding: 18px; border-radius: 10px; background: #1B1E1C; font-size: 0.9375rem; }
+  .par .pz { color: #8E9690; font-size: 0.8125rem; }
+  .par .si { color: #fff; }
+  .par .si::before { content: "Así sí"; display: block; font-size: 0.75rem; font-weight: 600; color: var(--jade-claro); margin-bottom: 4px; }
+  .par .no { color: #8E9690; }
+  .par .no::before { content: "Así no"; display: block; font-size: 0.75rem; font-weight: 600; color: #E59A8F; margin-bottom: 4px; }
+
+  /* logo */
+  .logos { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+  .lf { display: grid; place-items: center; min-height: 260px; padding: 40px; position: relative; border-radius: var(--r); border: 1px solid var(--linea); }
+  .lf .etq { position: absolute; left: 18px; top: 14px; }
+  .lf.w8 { grid-column: span 8; } .lf.w4 { grid-column: span 4; } .lf.w6 { grid-column: span 6; } .lf.w3 { grid-column: span 3; }
+  .lf .wm { width: 72%; height: auto; }
+  .lf .mk { width: 130px; height: auto; }
+  .lf .ic { width: 130px; height: 130px; border-radius: 28px; border: 1px solid var(--linea); box-shadow: 0 14px 28px -14px rgba(17,19,18,.35); }
+  .lf.pp { background: var(--papel); }
+  .lf.osc { border-color: var(--marcador); }
+  .lf.jd { background: var(--jade); border-color: var(--jade); }
+  .lf.jd .etq { color: #DDF2EC; }
+  .construye { display: grid; grid-template-columns: auto auto auto; gap: 24px; align-items: center; }
+  .construye span { font-size: 0.875rem; color: var(--texto-2); text-align: center; }
+  .construye .g { font-family: var(--display); font-weight: 700; font-size: 3rem; line-height: 1; letter-spacing: -0.03em; }
+
+  /* color */
+  .colores { display: grid; grid-template-columns: 3fr 2fr 1.2fr 1fr; gap: 12px; }
+  .sw { min-height: 300px; border-radius: var(--r); padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; border: 1px solid transparent; cursor: copy; text-align: left; font: inherit; color: inherit; transition: transform .2s var(--ease); }
+  .sw:hover { transform: translateY(-3px); }
+  .sw .h3 { font-size: 1.6rem; }
+  .sw dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; font-size: 0.8125rem; }
+  .sw dt { opacity: .75; }
+  .reglas { margin-top: 24px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .reglas p { border-top: 1.5px solid var(--marcador); padding-top: 12px; font-size: 0.9375rem; color: var(--texto-2); }
+  .reglas b { color: var(--marcador); display: block; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, calc(100% + 40px)); visibility: hidden; background: var(--marcador); color: #fff; padding: 12px 22px; border-radius: 999px; font-size: 0.9375rem; transition: transform .35s var(--ease); z-index: 50; }
+  .toast.on { transform: translate(-50%, 0); visibility: visible; }
+
+  /* tipografía */
+  .tipos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .tipo { padding: clamp(24px, 3vw, 40px); display: grid; gap: 16px; align-content: start; }
+  .tipo .m { font-family: var(--display); font-weight: 700; letter-spacing: -0.03em; font-size: clamp(3.4rem, 7vw, 6rem); line-height: 1; }
+  .tipo .m.i { font-family: var(--text); font-weight: 500; letter-spacing: -0.02em; }
+  .tipo p { color: var(--texto-2); font-size: 0.9375rem; }
+  .escala { margin-top: 16px; padding: 8px clamp(24px, 3vw, 40px); }
+  .escala div { display: grid; grid-template-columns: 170px 1fr; gap: 24px; align-items: baseline; padding: 16px 0; border-bottom: 1px dashed var(--linea); }
+  .escala div:last-child { border-bottom: 0; }
+  .escala span { font-size: 0.8125rem; color: var(--texto-2); }
+
+  /* recursos */
+  .recursos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .rc { padding: 28px; display: grid; gap: 20px; align-content: space-between; min-height: 300px; }
+  .rc p { font-size: 0.9375rem; color: var(--texto-2); }
+  .rc svg { width: 100%; height: auto; }
+  .rc .muestra { font-family: var(--display); font-weight: 700; font-size: 2rem; letter-spacing: -0.02em; line-height: 1.15; }
+
+  /* aplicaciones */
+  .apps { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+  .app { container-type: inline-size; margin: 0; display: grid; gap: 10px; align-content: start; }
+  .app figcaption { font-size: 0.875rem; color: #B9C0BB; display: flex; justify-content: space-between; gap: 12px; }
+  .app figcaption b { color: #fff; font-weight: 600; }
+  .a6 { grid-column: span 6; } .a12 { grid-column: span 12; } .a3 { grid-column: span 3; } .a4 { grid-column: span 4; } .a8 { grid-column: span 8; }
+  .mesa { background: #2A2E2C; border-radius: var(--r); padding: 5cqw; display: grid; grid-template-columns: 1fr 1fr; gap: 3cqw; }
+  .tj { aspect-ratio: 85 / 55; border-radius: 1.4cqw; padding: 3.6cqw; display: grid; align-content: space-between; box-shadow: 0 1.2cqw 3cqw rgba(0,0,0,.35); }
+  .tj.f { background: var(--jade); place-items: center; align-content: center; }
+  .tj.f img { width: 32%; }
+  .tj.b { background: var(--papel); color: var(--marcador); }
+  .tj.b img { width: 38%; }
+  .tj.b .n { font-family: var(--display); font-weight: 700; font-size: 2.6cqw; letter-spacing: -0.02em; line-height: 1.1; }
+  .tj.b .c { font-size: 1.35cqw; line-height: 1.45; color: var(--texto-2); }
+  .li { aspect-ratio: 1584 / 396; border-radius: var(--r); background: var(--pizarra); color: var(--marcador); display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; padding: 0 5cqw; gap: 4cqw; overflow: hidden; position: relative; }
+  .li .t { font-family: var(--display); font-weight: 700; letter-spacing: -0.03em; font-size: 4.2cqw; line-height: 1; }
+  .li .t em { font-style: normal; background: linear-gradient(transparent 58%, var(--jade-claro) 58%, var(--jade-claro) 92%, transparent 92%); }
+  .li svg { width: 100%; height: auto; }
+  .ig { aspect-ratio: 4 / 5; border-radius: 1.6cqw; padding: 7cqw; display: grid; align-content: space-between; overflow: hidden; }
+  .ig .w { width: 34%; }
+  .ig.uno { background: var(--pizarra); color: var(--marcador); }
+  .ig.uno .q { color: var(--marcador); font-family: var(--display); font-weight: 700; font-size: 10.5cqw; line-height: 1; letter-spacing: -0.03em; }
+  .ig.uno .q em { font-style: normal; color: var(--jade); }
+  .ig.uno p { font-size: 4.6cqw; line-height: 1.35; color: var(--texto-2); }
+  .ig.dos { background: var(--jade); color: #fff; }
+  .ig.dos .t { font-family: var(--display); font-weight: 700; font-size: 9cqw; line-height: 1.02; letter-spacing: -0.03em; }
+  .ig.dos p { font-size: 4.4cqw; color: #DDF2EC; }
+  .ig.tres { background: var(--papel); color: var(--marcador); }
+  .ig.tres .t { font-family: var(--display); font-weight: 700; font-size: 8cqw; line-height: 1.05; letter-spacing: -0.02em; }
+  .ig.tres svg { width: 100%; height: auto; }
+  .ig.cuatro { background: var(--marcador); color: #fff; }
+  .ig.cuatro .t { font-family: var(--display); font-weight: 700; font-size: 18cqw; line-height: 0.95; letter-spacing: -0.04em; }
+  .ig.cuatro .t span { color: var(--jade-claro); }
+  .ig.cuatro p { font-size: 4.4cqw; color: #B9C0BB; }
+  .slide { aspect-ratio: 16 / 9; border-radius: 1cqw; background: var(--papel); color: var(--marcador); padding: 4.5cqw 5cqw; display: grid; grid-template-columns: 1fr 1.1fr; gap: 4cqw; align-items: center; position: relative; }
+  .slide h4 { font-family: var(--display); font-weight: 700; letter-spacing: -0.03em; font-size: 4.4cqw; line-height: 1.02; }
+  .slide p { font-size: 1.5cqw; color: var(--texto-2); margin-top: 2cqw; }
+  .slide .pie { position: absolute; left: 5cqw; right: 5cqw; bottom: 2.6cqw; display: flex; justify-content: space-between; align-items: center; font-size: 1.1cqw; color: var(--texto-2); }
+  .slide .pie img { height: 2.2cqw; width: auto; }
+  .cert { aspect-ratio: 297 / 210; border-radius: 1.2cqw; background: var(--papel); color: var(--marcador); padding: 6cqw; display: grid; grid-template-rows: auto 1fr auto; position: relative; overflow: hidden; }
+  .cert img.w { width: 30%; }
+  .cert .c { align-self: center; display: grid; gap: 2cqw; }
+  .cert .c span { font-size: 2.2cqw; color: var(--texto-2); }
+  .cert .c b { font-family: var(--display); font-weight: 700; font-size: 6.4cqw; letter-spacing: -0.03em; line-height: 1; }
+  .cert .c em { font-style: normal; font-size: 2.6cqw; }
+  .cert .f { display: flex; justify-content: space-between; align-items: end; font-size: 1.9cqw; color: var(--texto-2); }
+  .cert .f div { border-top: 1.5px solid var(--marcador); padding-top: 1cqw; min-width: 30cqw; }
+  .cert svg.sello { position: absolute; right: 6cqw; top: 6cqw; width: 18cqw; height: 18cqw; }
+  .mail { background: var(--papel); color: var(--marcador); border-radius: var(--r); padding: 4cqw; font-size: max(13px, 2.2cqw); }
+  .mail .cuerpo { color: var(--texto-2); border-bottom: 1px dashed var(--linea); padding-bottom: 3cqw; margin-bottom: 3cqw; }
+  .firma-m { display: grid; grid-template-columns: auto 1fr; gap: 3cqw; align-items: center; }
+  .firma-m img { width: max(44px, 9cqw); height: auto; }
+  .firma-m b { font-family: var(--display); font-weight: 700; font-size: 1.15em; display: block; }
+  .firma-m span { color: var(--texto-2); }
+
+  /* sitio */
+  .sitio { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+  .sitio .info { display: grid; gap: 24px; }
+  .sitio ul { list-style: none; }
+  .sitio li { padding: 12px 0; border-bottom: 1px dashed var(--linea); color: var(--texto-2); }
+  .sitio li b { color: var(--marcador); }
+  .pantalla { container-type: inline-size; border-radius: var(--r); overflow: hidden; border: 1px solid var(--linea); background: var(--papel); box-shadow: 0 24px 48px -28px rgba(17,19,18,.25); }
+  .pantalla .barra { height: 36px; display: flex; align-items: center; gap: 8px; padding: 0 14px; font-size: 0.8125rem; color: var(--texto-2); border-bottom: 1px solid var(--linea); }
+  .pantalla .barra i { width: 10px; height: 10px; border-radius: 50%; background: var(--linea); }
+  .pantalla .vp { height: 62.5cqw; position: relative; overflow: hidden; }
+  .pantalla iframe { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; border: 0; transform-origin: 0 0; transform: scale(calc(100cqw / 1440px)); }
+
+  footer { padding-block: 48px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 0.9375rem; color: #B9C0BB; }
+
+  @media (max-width: 980px) {
+    .portada, .head, .tono, .sitio { grid-template-columns: 1fr; }
+    .lf.w8, .lf.w4, .lf.w6 { grid-column: 1 / -1; } .lf.w3 { grid-column: span 6; }
+    .colores { grid-template-columns: 1fr 1fr; } .reglas { grid-template-columns: 1fr 1fr; }
+    .tipos, .recursos { grid-template-columns: 1fr; }
+    .a6, .a8, .a4 { grid-column: 1 / -1; } .a3 { grid-column: span 6; }
+  }
+  @media (max-width: 640px) {
+    .top nav a:not(:last-child) { display: none; }
+    .decl, .valores, .reglas, .colores { grid-template-columns: 1fr; }
+    .par { grid-template-columns: 1fr; }
+    .a3 { grid-column: 1 / -1; }
+    .escala div { grid-template-columns: 1fr; gap: 4px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="top"><a href="../index.html">← Entregables</a><nav><a href="#interior">Mundo interior</a><a href="#visual">Mundo visual</a><a href="#aplicaciones">Aplicaciones</a><a href="sitio.html">Ver sitio</a></nav></div>
+    <div class="portada">
+      <div>
+        <img class="logo" src="../../assets/logos/propuesta-b_wordmark.svg" alt="signal_ia, logotipo de la propuesta B">
+        <h1>Pizarra clara<span>propuesta B, terminada</span></h1>
+      </div>
+      <div class="tablero ficha">
+        <div><b>Idea</b>La IA explicada en la pizarra antes de venderla.</div>
+        <div><b>Para quién</b>Dueños de PYMEs y equipos a capacitar.</div>
+        <div><b>Prioriza</b>Comprensión, acompañamiento y capacidad instalada.</div>
+        <div><b>Por qué jade</b>Es la piedra de Guatemala: en bruto no dice nada, pulida brilla. Igual que un dato explicado.</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="pp sec" id="interior" aria-labelledby="h-int">
+    <div class="wrap">
+      <div class="head"><h2 class="h2" id="h-int">mundo interior</h2><p class="sub">Lo que la marca promete y cómo lo dice. Cada pieza de esta propuesta sale de aquí.</p></div>
+      <div class="decl">
+        <div class="tablero"><span class="etq">Propósito</span><p class="t">Que ninguna decisión sobre IA se tome sin entenderla.</p></div>
+        <div class="tablero"><span class="etq">Visión</span><p class="t">Que cualquier empresa guatemalteca, grande o pequeña, use IA con la misma claridad con que lee su contabilidad.</p></div>
+        <div class="tablero ancho"><span class="etq">Misión</span><p class="t">Explicamos, diseñamos y dejamos funcionando soluciones de IA y datos que su equipo entiende y puede operar.</p></div>
+        <div class="tablero" style="grid-column:1/-1"><span class="etq">Posicionamiento</span><p class="t">Para dueños de PYMEs que quieren IA sin tecnicismos, Signal_IA explica cada paso en la pizarra antes de construirlo. A diferencia de quien habla en siglas, entrega soluciones que su equipo entiende y opera.</p></div>
+      </div>
+      <div class="valores">
+        <div><p class="h3"><span class="resalta">claridad</span></p><p>Si no se puede dibujar en una pizarra, todavía no está listo para venderse.</p><p class="se">Se ve en: la sección «en simple» y el diagrama de cada propuesta.</p></div>
+        <div><p class="h3"><span class="resalta">acompañamiento</span></p><p>Nadie se queda solo con una herramienta que no entiende.</p><p class="se">Se ve en: cada servicio dice qué aprende su equipo.</p></div>
+        <div><p class="h3"><span class="resalta">capacidad instalada</span></p><p>El proyecto termina cuando su equipo lo opera sin nosotros.</p><p class="se">Se ve en: la capacitación tiene su propia banda en el sitio.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="osc sec" aria-labelledby="h-tono">
+    <div class="wrap">
+      <div class="head"><h2 class="h2" id="h-tono" style="color:#fff">tono de voz</h2><p class="sub">Un buen docente. Habla de usted, explica con ejemplos de la empresa del lector y nunca deja una sigla sin traducir.</p></div>
+      <div class="tono">
+        <ul class="rasgos">
+          <li><b>claro</b><span>Una idea por frase. Palabras de todos los días.</span></li>
+          <li><b>didáctico</b><span>Primero el ejemplo, después el término.</span></li>
+          <li><b>cercano, de usted</b><span>Respeto sin distancia. Preguntas en lugar de afirmaciones.</span></li>
+          <li><b>paciente</b><span>Ninguna pregunta es básica.</span></li>
+        </ul>
+        <div class="pares">
+          <div class="par"><span class="pz">Titular web</span><p class="si">La IA, explicada antes de venderla.</p><p class="no">Soluciones de IA end-to-end para la transformación digital.</p></div>
+          <div class="par"><span class="pz">Instagram</span><p class="si">En simple: un dashboard es la respuesta a una pregunta que usted se hace cada lunes.</p><p class="no">Los dashboards de BI optimizan la toma de decisiones data-driven.</p></div>
+          <div class="par"><span class="pz">Explicar RAG</span><p class="si">Que la IA conteste con sus documentos, no con lo que encontró en internet.</p><p class="no">Retrieval-Augmented Generation con embeddings vectoriales.</p></div>
+          <div class="par"><span class="pz">Correo</span><p class="si">¿Le parece si dibujamos juntos el problema? Se lleva el diagrama aunque no trabajemos juntos.</p><p class="no">Quedo atento a sus comentarios para agendar una demo.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="visual" aria-labelledby="h-logo">
+    <div class="wrap">
+      <div class="head"><h2 class="h2" id="h-logo">logotipo</h2><p class="sub">signal en Futura Bold minúscula. El «ia» va dentro de un círculo de marcador: lo que se encierra en la pizarra es lo importante.</p></div>
+      <div class="logos">
+        <div class="lf w8 pp"><span class="etq">Principal</span><img class="wm" src="../../assets/logos/propuesta-b_wordmark.svg" alt="Logotipo signal_ia con ia en un círculo jade"></div>
+        <div class="lf w4"><span class="etq">Ícono de app</span><img class="ic" src="../../assets/logos/propuesta-b_app-icon.svg" alt="Ícono: ia en un círculo"></div>
+        <div class="lf w6 osc"><span class="etq">Sobre marcador</span><img class="wm" src="../../assets/logos/propuesta-b_wordmark_marcador.svg" alt="Logotipo en claro sobre fondo oscuro"></div>
+        <div class="lf w3 jd"><span class="etq">Sobre jade</span><img class="mk" src="../../assets/logos/propuesta-b_wordmark_marcador.svg" alt="Logotipo en claro sobre jade" style="width:86%"></div>
+        <div class="lf w3 pp"><span class="etq">Símbolo</span><img class="mk" src="../../assets/logos/propuesta-b_mark.svg" alt="Símbolo ia en un círculo"></div>
+        <div class="lf w6 pp"><span class="etq">Construcción</span><div class="construye"><div><p class="g">signal</p><span>Futura Bold</span></div><div><p class="g" style="color:var(--jade)">_</p><span>Pausa</span></div><div><img src="../../assets/logos/propuesta-b_mark.svg" alt="" style="width:64px"><span>Círculo de marcador</span></div></div></div>
+        <div class="lf w6 pp"><span class="etq">Tamaño mínimo</span><div class="construye"><div><img src="../../assets/logos/propuesta-b_wordmark.svg" alt="" style="width:110px"><span>Pantalla: 110 px</span></div><div><img src="../../assets/logos/propuesta-b_wordmark.svg" alt="" style="width:90px"><span>Impreso: 22 mm</span></div><div><img src="../../assets/logos/propuesta-b_mark.svg" alt="" style="width:28px;margin-inline:auto"><span>Símbolo: 28 px</span></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pp sec" aria-labelledby="h-color">
+    <div class="wrap">
+      <div class="head"><h2 class="h2" id="h-color">color</h2><p class="sub">Una pizarra blanca, un marcador negro y un marcador jade. El jade claro solo resalta, nunca es texto sobre claro. Toque una muestra para copiar su HEX.</p></div>
+      <div class="colores">
+        <button class="sw" style="background:#F5F6F4;border-color:#DCDFDB" data-hex="#F5F6F4"><span class="h3">pizarra</span><dl><dt>HEX</dt><dd>#F5F6F4</dd><dt>RGB</dt><dd>245 246 244</dd><dt>Uso</dt><dd>55% · fondos</dd></dl></button>
+        <button class="sw" style="background:#111312;color:#fff" data-hex="#111312"><span class="h3">marcador</span><dl><dt>HEX</dt><dd>#111312</dd><dt>RGB</dt><dd>17 19 18</dd><dt>Uso</dt><dd>25% · texto y pie</dd></dl></button>
+        <button class="sw" style="background:#0E6B57;color:#fff" data-hex="#0E6B57"><span class="h3">jade</span><dl><dt>HEX</dt><dd>#0E6B57</dd><dt>RGB</dt><dd>14 107 87</dd><dt>Uso</dt><dd>15% · acción</dd></dl></button>
+        <button class="sw" style="background:#7FD6BE" data-hex="#7FD6BE"><span class="h3">jade claro</span><dl><dt>HEX</dt><dd>#7FD6BE</dd><dt>Uso</dt><dd>5% · resaltar</dd></dl></button>
+      </div>
+      <div class="reglas">
+        <p><b>Marcador sobre pizarra: 17.21:1</b>Todo el texto.</p>
+        <p><b>Jade sobre pizarra: 5.94:1</b>Enlaces, etiquetas y botones.</p>
+        <p><b>Blanco sobre jade: 6.44:1</b>Botones y la banda de capacitación.</p>
+        <p><b>Jade claro sobre pizarra: 1.58:1</b>Solo como resaltador detrás del texto.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-tipo">
+    <div class="wrap">
+      <div class="head"><h2 class="h2" id="h-tipo">tipografía</h2><p class="sub">Futura Bold en minúscula y apretada para titular, como letra de pizarra bien hecha. Inter para explicar.</p></div>
+      <div class="tipos">
+        <div class="tablero tipo"><span class="etq">Futura PT Bold · web: Jost 700</span><p class="m">Aa ia</p><p>Titulares en minúscula, interletra −0.03 em. Nunca en mayúsculas sostenidas.</p></div>
+        <div class="tablero tipo"><span class="etq">Inter · 400, 500, 600</span><p class="m i">Aa 68%</p><p>Texto, formularios y diagramas. Las etiquetas de los diagramas van en Inter 600.</p></div>
+      </div>
+      <div class="tablero escala">
+        <div><span>Display · 48 a 96 px</span><p class="h2" style="font-size:clamp(2.2rem,4.4vw,4rem)">la ia, explicada</p></div>
+        <div><span>H2 · 36 a 64 px</span><p class="h2" style="font-size:clamp(1.8rem,3vw,2.6rem)">cómo trabajamos</p></div>
+        <div><span>H3 · 21 a 26 px</span><p class="h3">reportería y dashboards</p></div>
+        <div><span>Texto · 17 px</span><p>Le mostramos en la pizarra qué resolvemos, con qué datos y cómo lo vamos a medir.</p></div>
+        <div><span>Etiqueta · 13 px</span><p class="etq">Su equipo aprende</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0" aria-labelledby="h-rec">
+    <div class="wrap">
+      <div class="head"><h2 class="h2" id="h-rec">recursos gráficos</h2><p class="sub">Tres gestos de pizarra que hacen reconocible la marca.</p></div>
+      <div class="recursos">
+        <div class="tablero rc"><span class="etq">Círculo de marcador</span><svg viewBox="0 0 300 120" aria-hidden="true"><text x="150" y="74" text-anchor="middle" font-family="Jost, sans-serif" font-weight="700" font-size="40" fill="#111312">resultado</text><path d="M58 88C30 66 52 24 150 20s152 14 142 46-104 42-190 34S24 70 66 34" fill="none" stroke="#0E6B57" stroke-width="3" stroke-linecap="round"/></svg><p>Encierra lo que importa. Uno por pantalla, siempre en jade.</p></div>
+        <div class="tablero rc"><span class="etq">Diagrama de cajas</span><svg viewBox="0 0 300 120" aria-hidden="true"><g fill="none" stroke="#111312" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="36" width="78" height="48" rx="8"/><path d="M88 60h22m-7-7 7 7-7 7"/><rect x="112" y="36" width="78" height="48" rx="8"/><path d="M194 60h22m-7-7 7 7-7 7"/></g><ellipse cx="256" cy="60" rx="40" ry="30" fill="none" stroke="#0E6B57" stroke-width="3"/><g font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#111312" text-anchor="middle"><text x="45" y="65">Problema</text><text x="151" y="65">Datos</text><text x="256" y="65">Resultado</text></g></svg><p>Todo proceso se explica en cajas y flechas, trazo de 2.5 px, esquinas redondeadas.</p></div>
+        <div class="tablero rc"><span class="etq">Resaltador</span><p class="muestra"><span class="resalta">68% de tickets</span> resueltos solos</p><p>El jade claro va detrás de la cifra que el lector debe recordar.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="osc sec" id="aplicaciones" aria-labelledby="h-apps">
+    <div class="wrap">
+      <div class="head"><h2 class="h2" id="h-apps" style="color:#fff">aplicaciones</h2><p class="sub">La propuesta en las piezas que un dueño de empresa ve primero: tarjeta, perfil, publicaciones, presentación, certificado y correo.</p></div>
+      <div class="apps">
+        <figure class="app a6"><div class="mesa"><div class="tj f"><img src="../../assets/logos/propuesta-b_mark_marcador.svg" alt=""></div><div class="tj b"><img src="../../assets/logos/propuesta-b_wordmark.svg" alt=""><div><p class="n">Ariel Chitay</p><p class="c">Fundador · docente<br>+502 5587 6483<br>arielchitay91@gmail.com</p></div></div></div><figcaption><b>Tarjeta de presentación</b><span>85 × 55 mm, esquinas redondeadas</span></figcaption></figure>
+        <figure class="app a6"><div class="mesa" style="grid-template-columns:1fr"><div class="mail"><p class="cuerpo">Don Carlos: ¿le parece si dibujamos juntos el problema de inventario? Se lleva el diagrama aunque no trabajemos juntos.</p><div class="firma-m"><img src="../../assets/logos/propuesta-b_mark.svg" alt=""><div><b>Ariel Chitay</b><span>Fundador · signal_ia<br>+502 5587 6483</span></div></div></div></div><figcaption><b>Firma de correo</b><span>HTML, símbolo a 44 px</span></figcaption></figure>
+        <figure class="app a12"><div class="li"><p class="t">la ia, <em>explicada</em> antes de venderla.</p><svg viewBox="0 0 520 120" aria-hidden="true"><g fill="none" stroke="#111312" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="34" width="120" height="54" rx="9"/><path d="M130 61h28m-8-8 8 8-8 8"/><rect x="162" y="34" width="120" height="54" rx="9"/><path d="M286 61h28m-8-8 8 8-8 8"/><rect x="318" y="34" width="100" height="54" rx="9"/></g><ellipse cx="470" cy="61" rx="44" ry="34" fill="none" stroke="#0E6B57" stroke-width="3.2"/><g font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#111312" text-anchor="middle"><text x="66" y="66">Problema</text><text x="222" y="66">Datos</text><text x="368" y="66">Modelo</text><text x="470" y="66">Resultado</text></g></svg></div><figcaption><b>Portada de LinkedIn</b><span>1584 × 396 px</span></figcaption></figure>
+        <figure class="app a3"><div class="ig uno"><img class="w" src="../../assets/logos/propuesta-b_wordmark.svg" alt=""><p class="q">¿qué es un <em>agente</em> de IA?</p><p>Un asistente que responde a sus clientes a las 3 de la mañana con su catálogo.</p></div><figcaption><b>Instagram · en simple</b><span>1080 × 1350</span></figcaption></figure>
+        <figure class="app a3"><div class="ig dos"><img class="w" src="../../assets/logos/propuesta-b_wordmark_marcador.svg" alt=""><p class="t">taller para gerencia: la IA sin siglas.</p><p>Casos de su industria, explicados en la pizarra.</p></div><figcaption><b>Instagram · taller</b><span>1080 × 1350</span></figcaption></figure>
+        <figure class="app a3"><div class="ig tres"><p class="t">un dashboard, dibujado</p><svg viewBox="0 0 200 150" aria-hidden="true"><g fill="none" stroke="#111312" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="188" height="130" rx="10"/><path d="M22 112V84M48 112V64M74 112V74M100 112V46"/><path d="M122 40h56M122 58h40M122 76h48"/></g><ellipse cx="100" cy="40" rx="20" ry="16" fill="none" stroke="#0E6B57" stroke-width="3"/></svg><p style="font-size:4.2cqw;color:#4A504D">La respuesta a su pregunta de cada lunes.</p></div><figcaption><b>Instagram · carrusel</b><span>Portada</span></figcaption></figure>
+        <figure class="app a3"><div class="ig cuatro"><p class="t">22<span>%</span></p><p>menos quiebres de stock con un pronóstico conectado al ERP. Manufactura.</p><img class="w" src="../../assets/logos/propuesta-b_wordmark_marcador.svg" alt=""></div><figcaption><b>Instagram · caso</b><span>1080 × 1350</span></figcaption></figure>
+        <figure class="app a8"><div class="slide"><div><h4>su inventario, en cuatro cajas</h4><p>Así se vería el proyecto antes de escribir una línea de código.</p></div><svg viewBox="0 0 320 220" aria-hidden="true"><g fill="none" stroke="#111312" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="20" width="130" height="58" rx="9"/><path d="M140 49h30m-8-8 8 8-8 8"/><rect x="174" y="20" width="130" height="58" rx="9"/><path d="M239 82v40m-8-9 8 9 8-9"/><rect x="6" y="130" width="130" height="58" rx="9"/><path d="M170 159h-30m8-8-8 8 8 8"/></g><ellipse cx="239" cy="159" rx="70" ry="40" fill="none" stroke="#0E6B57" stroke-width="3.2"/><g font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#111312" text-anchor="middle"><text x="71" y="54">Quiebres</text><text x="239" y="54">Ventas y ERP</text><text x="71" y="164">Su equipo</text><text x="239" y="164">Pronóstico</text></g></svg><div class="pie"><img src="../../assets/logos/propuesta-b_wordmark.svg" alt=""><span>Sesión de pizarra · 2 de 6</span></div></div><figcaption><b>Presentación comercial</b><span>16:9</span></figcaption></figure>
+        <figure class="app a4"><div class="cert"><img class="w" src="../../assets/logos/propuesta-b_wordmark.svg" alt=""><svg class="sello" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4C24 4 5 22 5 50s20 46 46 45 44-20 44-46S74 5 46 6" fill="none" stroke="#0E6B57" stroke-width="2.4" stroke-linecap="round"/><text x="50" y="47" text-anchor="middle" font-family="Jost, sans-serif" font-weight="700" font-size="15" fill="#0E6B57">capacidad</text><text x="50" y="64" text-anchor="middle" font-family="Jost, sans-serif" font-weight="700" font-size="15" fill="#0E6B57">instalada</text></svg><div class="c"><span>Certifica que</span><b>María López</b><em>completó el programa «Datos y dashboards para su equipo».</em></div><div class="f"><div>Ariel Chitay · Instructor</div><span>Guatemala</span></div></div><figcaption><b>Certificado de capacitación</b><span>A4 horizontal</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-sitio">
+    <div class="wrap sitio">
+      <div class="info">
+        <h2 class="h2" id="h-sitio">sitio web</h2>
+        <p class="sub">La portada se dibuja sola: el visitante ve cómo se piensa un proyecto antes de leer un servicio.</p>
+        <ul>
+          <li><b>0 a 5 s:</b> el círculo encierra «explicada» y el diagrama se traza.</li>
+          <li><b>5 a 20 s:</b> «en simple»: elija un término y se explica.</li>
+          <li><b>20 a 30 s:</b> casos de antes y después con la cifra resaltada.</li>
+          <li><b>Acción:</b> sesión de pizarra por WhatsApp.</li>
+        </ul>
+        <a class="btn" href="sitio.html">Abrir el sitio completo</a>
+      </div>
+      <div class="pantalla"><div class="barra"><i></i><i></i><i></i><span>signal_ia · propuesta B</span></div><div class="vp"><iframe src="sitio.html" title="Sitio de la propuesta B" loading="lazy" tabindex="-1"></iframe></div></div>
+    </div>
+  </section>
+</main>
+
+<footer class="osc"><div class="wrap"><a href="../04-propuesta-a/index.html">← Ver propuesta A</a><span>signal_ia · Propuesta B · Pizarra clara</span></div></footer>
+<div class="toast" role="status" aria-live="polite"></div>
+<script>
+  var t = document.querySelector('.toast'), h;
+  document.querySelectorAll('.sw').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = b.dataset.hex;
+      (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(function () { t.textContent = v + ' copiado'; }, function () { t.textContent = v; });
+      t.classList.add('on'); clearTimeout(h); h = setTimeout(function () { t.classList.remove('on'); }, 1600);
+    });
+  });
+</script>
+</body>
+</html>

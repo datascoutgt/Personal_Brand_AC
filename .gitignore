@@ -1,0 +1,13 @@
+# herramientas y notas de trabajo locales
+.claude/
+.design/
+.impeccable/
+trackers/
+
+# metadatos de Windows y descargas sueltas
+*Zone.Identifier
+assets/fotos/**/*.zip
+
+# sistema
+.DS_Store
+Thumbs.db

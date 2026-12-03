@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de marca · Signal_IA</title>
+<meta name="description" content="Guía de marca funcional de Signal_IA: esencia, voz, logotipo, color, tipografía, retícula, datos, fotografía, movimiento, componentes y aplicaciones.">
+<link rel="icon" href="../../assets/logos/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/signal.css">
+<style>
+  :root { --side: 260px; }
+  body { background: var(--tiza); }
+  body.oscuro { background: var(--tinta); color: var(--tiza); }
+  body.oscuro .muted { color: var(--niebla); }
+  body.oscuro .rule, body.oscuro .g-sec { border-color: var(--linea-oscura); }
+  .side {
+    position: fixed; inset: 0 auto 0 0; width: var(--side); z-index: 20; background: var(--tinta); color: var(--tiza);
+    display: flex; flex-direction: column; padding: 28px 24px; gap: 28px; overflow-y: auto;
+  }
+  .side .brand img { height: 20px; width: auto; }
+  .side .meta { color: var(--niebla); font-size: var(--step--1); margin-top: 10px; }
+  .side nav ol { list-style: none; display: grid; gap: 2px; counter-reset: s; }
+  .side nav a { display: flex; gap: 12px; align-items: baseline; padding: 7px 0; color: var(--niebla); text-decoration: none; font-size: 0.95rem; transition: color var(--dur-1) var(--ease-out); }
+  .side nav a::before { counter-increment: s; content: counter(s, decimal-leading-zero); font-size: var(--step--2); font-variant-numeric: tabular-nums; color: var(--linea-oscura); }
+  .side nav a:hover, .side nav a[aria-current="true"] { color: var(--tiza); }
+  .side nav a[aria-current="true"]::before { color: var(--senal); }
+  .side .tools { margin-top: auto; display: grid; gap: 8px; }
+  .side .tools button { justify-content: flex-start; min-height: 40px; font-size: 0.9rem; }
+  main { margin-left: var(--side); }
+  .g-sec { padding: clamp(64px, 9vh, 112px) clamp(24px, 5vw, 88px); border-bottom: 1px solid var(--linea); max-width: 1320px; }
+  .g-head { display: grid; gap: 18px; margin-bottom: 48px; max-width: 900px; }
+  .g-head .num { font-family: var(--font-display); color: var(--acero); font-size: var(--step-1); }
+  body.oscuro .g-head .num { color: var(--niebla); }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+  .panel { border-top: 1px solid currentColor; padding-top: 16px; display: grid; gap: 10px; align-content: start; }
+  .panel h3 { font-family: var(--font-display); font-weight: 500; font-size: var(--step-2); line-height: 1.1; }
+  .stage { background: var(--papel); color: var(--tinta); padding: clamp(20px, 3vw, 40px); }
+  body.oscuro .stage { background: var(--tinta-2); color: var(--tiza); }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border: 1px solid currentColor; border-radius: var(--radius-pill); font-size: var(--step--2); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+  .chip.si { background: var(--ok); color: #fff; border-color: var(--ok); }
+  .chip.no { background: var(--error); color: #fff; border-color: var(--error); }
+
+  /* portada */
+  .portada { min-height: 100svh; display: grid; align-content: space-between; background: var(--tinta); color: var(--tiza); max-width: none; border: 0; }
+  .portada .display { font-size: clamp(3rem, 8.6vw, 8.8rem); }
+  .portada .bottom { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; border-top: 1px solid var(--linea-oscura); padding-top: 20px; color: var(--niebla); }
+  .portada .bottom strong { display: block; color: var(--tiza); font-weight: 600; }
+
+  /* valores */
+  .valores { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid currentColor; }
+  .valor { padding: 22px 22px 22px 0; display: grid; gap: 12px; align-content: start; }
+  .valor + .valor { border-left: 1px solid var(--linea); padding-left: 22px; }
+  .valor h3 { font-family: var(--font-display); font-weight: 500; font-size: var(--step-4); line-height: 1; }
+  .valor .frase { font-weight: 600; }
+  .valor ul { list-style: none; display: grid; gap: 6px; color: var(--acero); }
+  body.oscuro .valor ul { color: var(--niebla); }
+  .statement { font-family: var(--font-display); font-weight: 500; font-size: var(--step-3); line-height: 1.15; max-width: 34ch; }
+
+  /* voz */
+  .pares { display: grid; gap: 0; border-top: 1px solid currentColor; }
+  .par { display: grid; grid-template-columns: 180px 1fr 1fr; gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--linea); align-items: start; }
+  .par .ctx { font-weight: 600; }
+  .par .si::before, .par .no::before { display: block; font-size: var(--step--2); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+  .par .si::before { content: "Así sí"; color: var(--ok); }
+  .par .no::before { content: "Así no"; color: var(--error); }
+  .par .no { color: var(--acero); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--error) 60%, transparent); }
+  .palabras { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .palabras ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+  .palabras li { padding: 6px 12px; border: 1px solid currentColor; border-radius: var(--radius-pill); font-size: var(--step--1); }
+  .revisor { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; }
+  .hallazgos { list-style: none; display: grid; gap: 10px; }
+  .hallazgos li { border-top: 1px solid var(--linea); padding-top: 10px; }
+  .hallazgos b { display: block; }
+  .veredicto { font-family: var(--font-display); font-size: var(--step-2); font-weight: 500; }
+
+  /* logo */
+  .logos { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .logo-card { display: grid; grid-template-rows: 220px auto; border: 1px solid var(--linea); }
+  .logo-card .art { display: grid; place-items: center; padding: 36px; }
+  .logo-card .art img { max-height: 120px; width: auto; max-width: 100%; }
+  .logo-card .info { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px; border-top: 1px solid var(--linea); background: var(--papel); color: var(--tinta); }
+  .logo-card .info a { font-weight: 600; font-size: var(--step--1); }
+  .on-tiza { background: var(--tiza); } .on-tinta { background: var(--tinta); } .on-senal { background: var(--senal); }
+  .zona { position: relative; display: inline-block; padding: 42px; background: repeating-linear-gradient(45deg, transparent 0 8px, color-mix(in srgb, var(--senal) 45%, transparent) 8px 9px); outline: 1px dashed var(--acero); }
+  .zona img { height: 84px; width: auto; background: var(--tiza); }
+  .probador { display: grid; grid-template-columns: 280px 1fr; gap: 24px; align-items: stretch; }
+  .probador .ctrl { display: grid; gap: 16px; align-content: start; }
+  .probador .vista { min-height: 300px; display: grid; place-items: center; position: relative; transition: background-color var(--dur-2) var(--ease-out); }
+  .probador .vista img { max-width: 70%; max-height: 110px; }
+  .probador .vista .chip { position: absolute; left: 16px; top: 16px; }
+  .bg-foto { background: linear-gradient(115deg, #232322 0%, #58585a 38%, #a3a3a1 62%, #d8d8d4 100%); }
+  .mal-uso { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .mal-uso figure { border: 1px solid var(--linea); background: var(--papel); color: var(--tinta); }
+  .mal-uso .art { height: 130px; display: grid; place-items: center; overflow: hidden; position: relative; }
+  .mal-uso .art img { height: 30px; width: auto; }
+  .mal-uso .art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top right, transparent calc(50% - 1px), var(--error) 50%, transparent calc(50% + 1px)); opacity: 0.8; }
+  .mal-uso figcaption { padding: 10px 12px; font-size: var(--step--1); border-top: 1px solid var(--linea); }
+
+  /* color */
+  .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .sw { border: 1px solid var(--linea); background: var(--papel); color: var(--tinta); display: grid; }
+  .sw .muestra { height: 140px; display: flex; align-items: flex-end; padding: 12px; font-family: var(--font-display); font-size: 1.5rem; }
+  .sw .datos { padding: 12px; display: grid; gap: 4px; font-size: var(--step--1); }
+  .sw .datos b { font-size: 1rem; }
+  .sw button { all: unset; cursor: pointer; display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; border-bottom: 1px dotted var(--linea); font-variant-numeric: tabular-nums; }
+  .sw button:hover { color: var(--acero); }
+  .sw button:focus-visible { outline: 2px solid var(--tinta); outline-offset: 2px; }
+  .proporcion { display: flex; height: 72px; border: 1px solid var(--linea); }
+  .proporcion div { display: flex; align-items: flex-end; padding: 8px; font-size: var(--step--2); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+  .contraste { display: grid; grid-template-columns: 280px 1fr; gap: 24px; }
+  .contraste .vista { padding: 32px; display: grid; gap: 12px; align-content: center; min-height: 220px; }
+  .contraste .ratio { font-family: var(--font-display); font-size: var(--step-4); line-height: 1; }
+  .resultados-c { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  /* tipografía */
+  .familias { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .familia .muestra-a { font-family: var(--font-display); font-weight: 500; font-size: clamp(5rem, 10vw, 9rem); line-height: 0.9; }
+  .familia .muestra-b { font-family: var(--font-text); font-weight: 500; font-size: clamp(5rem, 10vw, 9rem); line-height: 0.9; letter-spacing: -0.03em; }
+  .familia .glifos { font-size: 1.15rem; word-break: break-all; color: var(--acero); }
+  body.oscuro .familia .glifos { color: var(--niebla); }
+  .escala { width: 100%; border-collapse: collapse; }
+  .escala td { border-bottom: 1px solid var(--linea); padding: 14px 16px 14px 0; vertical-align: baseline; }
+  .escala td:first-child { width: 120px; font-size: var(--step--1); color: var(--acero); }
+  .escala td:last-child { width: 220px; font-size: var(--step--1); color: var(--acero); text-align: right; padding-right: 0; }
+  .tester { display: grid; grid-template-columns: 280px 1fr; gap: 24px; }
+  .tester .vista { min-height: 280px; padding: 32px; overflow: hidden; outline: none; word-break: break-word; }
+  .ctrl label { display: grid; gap: 6px; font-size: var(--step--1); font-weight: 600; }
+  .ctrl input[type="range"] { width: 100%; accent-color: var(--tinta); }
+  body.oscuro .ctrl input[type="range"] { accent-color: var(--senal); }
+  .ctrl .row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  /* retícula */
+  .grid-demo { display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; height: 120px; }
+  .grid-demo span { background: color-mix(in srgb, var(--senal) 55%, transparent); display: grid; place-items: end center; padding-bottom: 6px; font-size: 11px; font-weight: 600; }
+  .bandas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px solid var(--linea); }
+  .bandas div { padding: 18px; min-height: 180px; display: grid; align-content: space-between; gap: 12px; font-size: var(--step--1); }
+  .bandas b { font-family: var(--font-display); font-size: var(--step-2); font-weight: 500; }
+  .overlay { position: fixed; inset: 0 0 0 var(--side); pointer-events: none; z-index: 50; display: none; padding: 0 clamp(24px, 5vw, 88px); }
+  .overlay.on { display: block; }
+  .overlay .cols12 { max-width: calc(1320px - 2 * clamp(24px, 5vw, 88px)); height: 100%; display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; }
+  .overlay .cols12 span { background: color-mix(in srgb, #FF3B30 10%, transparent); border-inline: 1px solid color-mix(in srgb, #FF3B30 35%, transparent); }
+
+  /* recursos */
+  .recursos { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .recurso .art { height: 170px; display: grid; place-items: center; background: var(--papel); color: var(--tinta); border: 1px solid var(--linea); padding: 20px; }
+  .recurso .art.oscuro-art { background: var(--tinta); color: var(--tiza); border-color: var(--tinta); }
+  .recurso h3 { font-family: var(--font-display); font-weight: 500; font-size: var(--step-2); margin-top: 14px; }
+  .recurso p { margin-top: 6px; }
+  .big-u { font-family: var(--font-display); font-weight: 500; font-size: 3.4rem; line-height: 1; }
+  .big-u i { display: inline-block; width: 0.6em; height: 0.11em; background: var(--senal); margin-left: 0.05em; }
+  .total-demo { font-variant-numeric: tabular-nums; width: 220px; }
+  .total-demo div { display: flex; justify-content: space-between; padding: 4px 0; }
+  .total-demo .t { border-top: 4px double currentColor; font-weight: 700; margin-top: 4px; padding-top: 6px; }
+
+  /* datos */
+  .charts { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .charts figure { border-top: 1px solid currentColor; padding-top: 14px; display: grid; gap: 12px; }
+  .charts figcaption { font-weight: 600; }
+  .formatos { width: 100%; border-collapse: collapse; }
+  .formatos td, .formatos th { border-bottom: 1px solid var(--linea); padding: 12px 16px 12px 0; text-align: left; }
+  .formatos th { font-size: var(--step--2); letter-spacing: 0.08em; text-transform: uppercase; }
+
+  /* foto */
+  .fotos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .foto { aspect-ratio: 4 / 5; background: var(--grafito); color: var(--tiza); display: grid; align-content: end; padding: 14px; font-size: var(--step--1); position: relative; overflow: hidden; }
+  .foto b { font-family: var(--font-display); font-weight: 500; font-size: 1.25rem; display: block; }
+  .foto .encuadre { position: absolute; inset: 14px; border: 1px dashed var(--linea-oscura); }
+  .foto .encuadre::before { content: ""; position: absolute; left: 33.3%; right: 33.3%; top: 0; bottom: 0; border-inline: 1px dashed var(--linea-oscura); }
+
+  /* movimiento */
+  .motion { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .motion .demo { height: 160px; display: grid; place-items: center; background: var(--tinta); color: var(--tiza); }
+  .cursor-demo { font-family: var(--font-display); font-weight: 500; font-size: 3rem; }
+  .cursor-demo i { display: inline-block; width: 0.6em; height: 0.11em; background: var(--senal); }
+  .cursor-demo.run i { animation: parpadeo 1s steps(1) 4; }
+  @keyframes parpadeo { 50% { opacity: 0; } }
+  .resalta-demo .marca { background-image: linear-gradient(var(--senal), var(--senal)); background-color: transparent; background-repeat: no-repeat; background-size: 100% 100%; font-family: var(--font-display); font-size: 2rem; }
+  .resalta-demo.run .marca { animation: resalta 640ms var(--ease-out) both; }
+  @keyframes resalta { from { background-size: 0% 100%; color: var(--tiza); } to { background-size: 100% 100%; color: var(--tinta); } }
+  .tokens-mov { width: 100%; border-collapse: collapse; margin-top: 24px; }
+  .tokens-mov td { border-bottom: 1px solid var(--linea); padding: 10px 16px 10px 0; font-size: var(--step--1); }
+
+  /* componentes */
+  .comp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .comp { display: grid; gap: 16px; align-content: start; }
+  .fila-btn { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+
+  /* aplicaciones */
+  .apps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px; }
+  .app { display: grid; gap: 10px; align-content: start; container-type: inline-size; margin: 0; }
+  .app figcaption { font-size: var(--step--1); }
+  .app figcaption b { display: block; font-size: 1rem; }
+  .mock { position: relative; overflow: hidden; box-shadow: 0 1px 0 var(--linea), 0 18px 40px -24px rgba(11, 11, 12, 0.45); }
+  .w6 { grid-column: span 6; } .w4 { grid-column: span 4; } .w3 { grid-column: span 3; } .w2 { grid-column: span 2; }
+  .banner { aspect-ratio: 4 / 1; background: var(--tinta); color: var(--tiza); padding: 5cqw 6cqw; display: grid; grid-template-columns: 1.4fr 1fr; align-items: end; gap: 4cqw; }
+  .banner .t { font-family: var(--font-display); font-weight: 500; text-transform: uppercase; font-size: 6cqw; line-height: 0.88; }
+  .banner .t i, .post .t i { display: inline-block; width: 0.6em; height: 0.11em; background: var(--senal); margin-left: 0.04em; }
+  .banner .l { border-top: 0.15cqw solid var(--tiza); padding-top: 1.2cqw; font-size: 1.25cqw; display: grid; gap: 0.6cqw; }
+  .banner .l span { color: var(--niebla); }
+  .banner .l em { font-style: normal; font-family: var(--font-display); font-size: 2.6cqw; background: var(--senal); color: var(--tinta); justify-self: start; padding: 0 0.6cqw; }
+  .post { aspect-ratio: 1 / 1; background: var(--tiza); color: var(--tinta); padding: 8cqw; display: grid; align-content: space-between; }
+  .post .k { font-size: 3.6cqw; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+  .post .n { font-family: var(--font-display); font-weight: 500; font-size: 34cqw; line-height: 0.8; letter-spacing: -0.02em; }
+  .post .d { font-size: 5cqw; line-height: 1.25; border-top: 0.6cqw double currentColor; padding-top: 3cqw; }
+  .post .f { display: flex; justify-content: space-between; align-items: center; font-size: 3cqw; }
+  .post .f img { height: 4cqw; width: auto; }
+  .ig { aspect-ratio: 4 / 5; background: var(--papel); color: var(--tinta); padding: 8cqw; display: grid; align-content: space-between; gap: 4cqw; }
+  .ig .k { font-family: var(--font-display); font-weight: 500; font-size: 6cqw; }
+  .ig .k span { background: var(--senal); padding: 0 1.2cqw; }
+  .ig .q { font-family: var(--font-display); font-weight: 500; font-size: 11cqw; line-height: 0.98; }
+  .ig .a { font-size: 4.6cqw; line-height: 1.4; }
+  .ig .f { display: flex; justify-content: space-between; align-items: center; font-size: 3cqw; color: var(--acero); }
+  .ig .f img { height: 7cqw; }
+  .story { aspect-ratio: 9 / 16; background: var(--senal); color: var(--tinta); padding: 10cqw 9cqw; display: grid; align-content: space-between; }
+  .story .t { font-family: var(--font-display); font-weight: 500; font-size: 12.5cqw; line-height: 0.92; text-transform: uppercase; }
+  .story .s { font-size: 5.4cqw; line-height: 1.35; }
+  .story .b { background: var(--tinta); color: var(--tiza); border-radius: 999px; padding: 4cqw 5cqw; font-weight: 600; font-size: 4.6cqw; text-align: center; }
+  .mock { min-width: 0; }
+  .mock > * { min-width: 0; }
+  .mock img { justify-self: start; width: auto; }
+  .tarjeta.frente img { align-self: end; }
+  .tarjeta { aspect-ratio: 85 / 55; padding: 7cqw; display: grid; align-content: space-between; }
+  .tarjeta.frente { background: var(--tinta); }
+  .tarjeta.frente img { height: 26cqw; width: auto; }
+  .tarjeta.dorso { background: var(--tiza); color: var(--tinta); font-size: 3.6cqw; line-height: 1.45; }
+  .tarjeta.dorso b { font-family: var(--font-display); font-weight: 500; font-size: 7cqw; display: block; line-height: 1; }
+  .tarjeta.dorso img { height: 5cqw; width: auto; }
+  .portadilla { aspect-ratio: 210 / 297; background: var(--tiza); color: var(--tinta); padding: 9cqw; display: grid; align-content: space-between; }
+  .portadilla img { height: 4cqw; width: auto; }
+  .portadilla .t { font-family: var(--font-display); font-weight: 500; font-size: 11cqw; line-height: 0.95; }
+  .portadilla .r { border-top: 1.2cqw double currentColor; padding-top: 3cqw; font-size: 3.4cqw; display: flex; justify-content: space-between; }
+  .slide { aspect-ratio: 16 / 9; background: var(--tinta); color: var(--tiza); padding: 6cqw; display: grid; align-content: space-between; }
+  .slide .t { font-family: var(--font-display); font-weight: 500; font-size: 6.2cqw; line-height: 1.12; max-width: 72%; }
+  .slide .t .marca { color: var(--tinta); }
+  .slide .f { display: flex; justify-content: space-between; font-size: 1.5cqw; color: var(--niebla); }
+  .slide img { height: 2.2cqw; width: auto; }
+  .firma-box { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; }
+
+  /* harness */
+  pre.prompt { white-space: pre-wrap; background: var(--tinta); color: var(--tiza); padding: 24px; font: 400 0.9rem/1.6 ui-monospace, "Cascadia Code", Menlo, monospace; max-height: 420px; overflow: auto; }
+  .archivos { list-style: none; border-top: 1px solid currentColor; }
+  .archivos li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--linea); align-items: baseline; flex-wrap: wrap; }
+  .archivos a { font-weight: 600; }
+
+  .toast { position: fixed; right: 20px; bottom: 20px; z-index: 80; background: var(--tinta); color: var(--tiza); padding: 12px 18px; border-left: 0; font-weight: 600; transform: translateY(calc(100% + 40px)); visibility: hidden; transition: transform var(--dur-3) var(--ease-out), visibility 0s linear var(--dur-3); }
+  .toast i { display: inline-block; width: 18px; height: 3px; background: var(--senal); margin-right: 10px; vertical-align: middle; }
+  .toast.show { transform: none; visibility: visible; transition: transform var(--dur-3) var(--ease-out), visibility 0s; }
+
+  .topbar { display: none; }
+  @media (max-width: 1000px) {
+    .side { display: none; }
+    main { margin-left: 0; }
+    .overlay { left: 0; }
+    .topbar { display: flex; position: sticky; top: 0; z-index: 30; background: var(--tinta); color: var(--tiza); gap: 12px; align-items: center; padding: 10px 16px; }
+    .topbar img { height: 16px; }
+    .topbar select { margin-left: auto; max-width: 55%; min-height: 40px; background: var(--tinta); color: var(--tiza); border: 1px solid var(--linea-oscura); padding: 0 10px; }
+    .valores { grid-template-columns: 1fr; }
+    .valor + .valor { border-left: 0; padding-left: 0; border-top: 1px solid var(--linea); }
+    .par { grid-template-columns: 1fr; gap: 8px; }
+    .palabras, .revisor, .probador, .contraste, .familias, .tester, .charts, .comp-grid { grid-template-columns: 1fr; }
+    .bandas { grid-template-columns: 1fr 1fr; }
+    .fotos { grid-template-columns: 1fr 1fr; }
+    .apps { grid-template-columns: 1fr 1fr; }
+    .w6, .w4 { grid-column: 1 / -1; } .w3, .w2 { grid-column: span 1; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#esencia">Saltar al contenido</a>
+<div class="topbar">
+  <img src="../../assets/logos/signal-ia_wordmark_signal-on-ink.svg" alt="Signal_IA">
+  <label class="visually-hidden" for="salto">Ir a sección</label>
+  <select id="salto"></select>
+</div>
+<aside class="side" aria-label="Índice de la guía">
+  <div>
+    <a class="brand" href="#inicio"><img src="../../assets/logos/signal-ia_wordmark_signal-on-ink.svg" alt="Signal_IA"></a>
+    <p class="meta">Guía de marca · v1.0 · diciembre 2026</p>
+  </div>
+  <nav>
+    <ol id="indice">
+      <li><a href="#esencia">Esencia</a></li>
+      <li><a href="#voz">Voz y tono</a></li>
+      <li><a href="#logo">Logotipo</a></li>
+      <li><a href="#color">Color</a></li>
+      <li><a href="#tipografia">Tipografía</a></li>
+      <li><a href="#layout">Retícula y layout</a></li>
+      <li><a href="#recursos">Recursos gráficos</a></li>
+      <li><a href="#datos">Datos y gráficos</a></li>
+      <li><a href="#fotografia">Fotografía</a></li>
+      <li><a href="#movimiento">Movimiento</a></li>
+      <li><a href="#componentes">Componentes UI</a></li>
+      <li><a href="#aplicaciones">Aplicaciones</a></li>
+      <li><a href="#harness">Harness para IA</a></li>
+      <li><a href="#descargas">Descargas</a></li>
+    </ol>
+  </nav>
+  <div class="tools">
+    <button class="btn btn-ghost" type="button" id="tema" aria-pressed="false">Ver en fondo tinta</button>
+    <button class="btn btn-ghost" type="button" id="reticula" aria-pressed="false">Mostrar retícula</button>
+    <a class="btn btn-senal" href="../../assets/signal-ia-logos.zip" download>Descargar logos</a>
+  </div>
+</aside>
+<div class="overlay" id="overlay" aria-hidden="true"><div class="cols12"></div></div>
+
+<main id="contenido">
+  <section class="g-sec portada" id="inicio" aria-labelledby="h-inicio">
+    <h1 id="h-inicio" class="display">La señal,<br>no el ruido<span style="display:inline-block;width:.6em;height:.11em;background:var(--senal);margin-left:.05em"></span></h1>
+    <div class="bottom">
+      <p><strong>Para quién</strong>Equipo de Signal_IA, proveedores, imprentas y herramientas de IA que producen piezas de la marca.</p>
+      <p><strong>Cómo usarla</strong>Cada regla tiene su porqué. Los colores, archivos y textos se copian con un clic.</p>
+      <p><strong>Fuente de verdad</strong>Los valores viven en tokens.css, tokens.json y DESIGN.md. Si esta página y un archivo difieren, manda el archivo.</p>
+    </div>
+  </section>
+
+  <section class="g-sec" id="esencia" aria-labelledby="h-esencia">
+    <div class="g-head"><span class="num">01</span><h2 id="h-esencia" class="h2">Esencia</h2><p class="lead muted">Lo que Signal_IA cree, promete y hace. Todo lo demás en esta guía existe para que esto se note.</p></div>
+    <div class="cols" style="margin-bottom:56px">
+      <div class="panel"><p class="label muted">Propósito</p><p class="statement">Que las empresas de Guatemala decidan con evidencia, no con intuición.</p></div>
+      <div class="panel"><p class="label muted">Misión</p><p>Llevamos la inteligencia artificial y la analítica del diagnóstico a producción, con una métrica de negocio acordada desde el primer día y explicada en lenguaje de gerencia.</p></div>
+      <div class="panel"><p class="label muted">Visión</p><p>Ser la firma de IA de referencia en Centroamérica por una razón verificable: cada proyecto termina con un resultado medido.</p></div>
+    </div>
+    <div class="valores">
+      <div class="valor"><h3>Rigor</h3><p class="frase">Evidencia antes que opinión.</p><ul><li>Medimos la línea base antes de proponer.</li><li>Documentamos cada supuesto.</li><li>Decimos “no sabemos” cuando no sabemos.</li></ul></div>
+      <div class="valor"><h3>Claridad</h3><p class="frase">Si no se entiende, no se usa.</p><ul><li>Cada informe cabe en una página.</li><li>Explicamos sin siglas o las traducimos.</li><li>Una métrica por objetivo.</li></ul></div>
+      <div class="valor"><h3>Resultados</h3><p class="frase">Lo que no se mide, no se entrega.</p><ul><li>La métrica se acuerda el día uno.</li><li>Reportamos contra la línea base.</li><li>Un piloto que no llega a producción no es un resultado.</li></ul></div>
+    </div>
+    <div class="cols" style="margin-top:56px">
+      <div class="panel" style="grid-column: span 2"><p class="label muted">Posicionamiento</p><p class="lead">Para gerencias de grandes empresas y dueños de PYMEs en Guatemala que necesitan que la inteligencia artificial produzca resultados medibles, Signal_IA es la consultora de IA y analítica que lleva cada proyecto del diagnóstico a producción con una métrica de negocio acordada desde el primer día. A diferencia de las consultoras que venden tecnología o promesas, Signal_IA rinde cuentas con números y los explica en lenguaje de gerencia.</p></div>
+      <div class="panel"><p class="label muted">Tagline</p><p class="statement">IA que rinde cuentas.</p><p class="muted small">Doble sentido a propósito: rinde (da resultado) y rinde cuentas (responde por él).</p></div>
+    </div>
+  </section>
+
+  <section class="g-sec" id="voz" aria-labelledby="h-voz">
+    <div class="g-head"><span class="num">02</span><h2 id="h-voz" class="h2">Voz y tono</h2><p class="lead muted">Consultor ejecutivo: sobrio, preciso, claro. Tratamos de usted. Cifras antes que adjetivos, una idea por frase, cero hype.</p></div>
+    <div class="palabras" style="margin-bottom:48px">
+      <div class="panel"><h3>Usamos</h3><ul><li>medir</li><li>línea base</li><li>resultado</li><li>producción</li><li>decisión</li><li>evidencia</li><li>en simple</li><li>acordamos</li><li>retorno</li></ul></div>
+      <div class="panel"><h3>Evitamos</h3><ul><li>revolucionario</li><li>disruptivo</li><li>transformamos (sin cifra)</li><li>soluciones innovadoras</li><li>de clase mundial (sin prueba)</li><li>potenciar</li><li>sinergia</li><li>signos de exclamación</li><li>emojis en titulares</li></ul></div>
+    </div>
+    <div class="pares" id="pares"></div>
+    <div class="revisor" style="margin-top:56px">
+      <div class="panel">
+        <h3>Revisor de tono</h3>
+        <p class="muted">Pegue un texto. El revisor marca hype, tuteo, exclamaciones, emojis, frases largas y textos sin una sola cifra.</p>
+        <label class="visually-hidden" for="texto-tono">Texto a revisar</label>
+        <textarea class="textarea" id="texto-tono" rows="8">¡Transformamos tu empresa con soluciones innovadoras de IA de clase mundial! 🚀 Descubre cómo potenciar tu negocio hoy.</textarea>
+      </div>
+      <div class="panel" aria-live="polite">
+        <p class="veredicto" id="veredicto"></p>
+        <ul class="hallazgos" id="hallazgos"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="g-sec" id="logo" aria-labelledby="h-logo">
+    <div class="g-head"><span class="num">03</span><h2 id="h-logo" class="h2">Logotipo</h2><p class="lead muted">El nombre completo es el logotipo. La barra baja es parte del nombre: es la línea base, el cursor y la señal. El monograma S_ es la versión corta para espacios pequeños.</p></div>
+    <div class="logos" id="logos"></div>
+    <div class="cols" style="margin-top:56px">
+      <div class="panel">
+        <h3>Construcción</h3>
+        <p>Letras dibujadas sobre la geometría de Futura (contornos de Jost, licencia OFL) en peso 500 y mayúsculas, con interletra +0.048 em. La barra mide lo mismo que el trazo vertical de la I. En fondo tinta la barra puede ser amarilla; en fondo claro siempre va en tinta.</p>
+      </div>
+      <div class="panel">
+        <h3>Área de protección</h3>
+        <p>Deje alrededor del logotipo un espacio igual a la mitad de la altura de sus mayúsculas. Nada entra en esa zona: ni texto, ni bordes, ni otras marcas.</p>
+        <div class="zona" aria-label="Ejemplo de área de protección"><img src="../../assets/logos/signal-ia_wordmark_ink.svg" alt="Signal_IA con área de protección"></div>
+      </div>
+      <div class="panel">
+        <h3>Tamaño mínimo</h3>
+        <p>Logotipo: 96 px de ancho en pantalla, 25 mm en impresión. Monograma: 16 px, 6 mm. Por debajo de eso, use el monograma.</p>
+        <div style="display:flex;gap:18px;align-items:end;flex-wrap:wrap"><img src="../../assets/logos/signal-ia_wordmark_ink.svg" alt="Logotipo a 96 píxeles" style="width:96px;background:var(--tiza)"><img src="../../assets/logos/favicon.svg" alt="Monograma a 16 píxeles" style="width:16px"><img src="../../assets/logos/favicon.svg" alt="Monograma a 32 píxeles" style="width:32px"></div>
+      </div>
+    </div>
+    <div class="probador" style="margin-top:56px">
+      <div class="ctrl panel">
+        <h3>Probador de fondos</h3>
+        <label>Fondo<select class="select" id="pf-fondo"><option value="tiza">Tiza</option><option value="papel">Papel</option><option value="tinta">Tinta</option><option value="senal">Amarillo señal</option><option value="foto">Fotografía</option></select></label>
+        <label>Versión<select class="select" id="pf-version"><option value="wordmark_ink">Logotipo tinta</option><option value="wordmark_tiza">Logotipo tiza</option><option value="wordmark_signal-on-ink">Logotipo señal</option><option value="monogram_ink">Monograma tinta</option><option value="monogram_signal-on-ink">Monograma señal</option></select></label>
+        <p class="muted small" id="pf-razon"></p>
+      </div>
+      <div class="vista" id="pf-vista"><span class="chip" id="pf-chip"></span><img id="pf-img" src="../../assets/logos/signal-ia_wordmark_ink.svg" alt="Vista previa del logotipo sobre el fondo elegido"></div>
+    </div>
+    <h3 class="h3" style="margin:56px 0 20px">Usos incorrectos</h3>
+    <div class="mal-uso">
+      <figure><div class="art"><img src="../../assets/logos/signal-ia_wordmark_ink.svg" alt="" style="transform:scaleX(1.5)"></div><figcaption>No deforme ni estire.</figcaption></figure>
+      <figure><div class="art"><img src="../../assets/logos/signal-ia_wordmark_ink.svg" alt="" style="filter:invert(64%) sepia(97%) saturate(1500%) hue-rotate(3deg)"></div><figcaption>No lo ponga en amarillo sobre claro.</figcaption></figure>
+      <figure><div class="art"><img src="../../assets/logos/signal-ia_wordmark_ink.svg" alt="" style="transform:rotate(-12deg)"></div><figcaption>No lo gire.</figcaption></figure>
+      <figure><div class="art" style="background:linear-gradient(90deg,#1B2FBF,#7B2FFF,#2ECFB0)"><img src="../../assets/logos/signal-ia_wordmark_tiza.svg" alt=""></div><figcaption>Sin degradados ni el violeta de la etapa anterior.</figcaption></figure>
+      <figure><div class="art"><img src="../../assets/logos/signal-ia_wordmark_ink.svg" alt="" style="filter:drop-shadow(4px 4px 4px rgba(0,0,0,.6))"></div><figcaption>Sin sombras ni efectos.</figcaption></figure>
+      <figure><div class="art"><span style="font:700 1.6rem/1 Arial, sans-serif;letter-spacing:-.02em">Signal IA</span></div><figcaption>No lo reescriba en otra fuente ni quite la barra.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="g-sec" id="color" aria-labelledby="h-color">
+    <div class="g-head"><span class="num">04</span><h2 id="h-color" class="h2">Color</h2><p class="lead muted">Tinta y tiza son el mundo. El amarillo es la señal: marca lo único que importa en cada pantalla. Haga clic en cualquier valor para copiarlo.</p></div>
+    <div class="swatches" id="swatches"></div>
+    <h3 class="h3" style="margin:56px 0 16px">Proporción</h3>
+    <div class="proporcion" aria-label="Proporción de uso del color">
+      <div style="flex:58;background:var(--tiza);color:var(--tinta)">Tiza y papel 58%</div>
+      <div style="flex:34;background:var(--tinta);color:var(--tiza)">Tinta 34%</div>
+      <div style="flex:5;background:var(--acero);color:var(--tiza)">Grises 5%</div>
+      <div style="flex:3;background:var(--senal);color:var(--tinta)" title="Señal 3%">3%</div>
+    </div>
+    <p class="muted small" style="margin-top:10px">El amarillo nunca pasa del 5% de una pieza, salvo en la banda de conversión (una por página) y en historias de Instagram.</p>
+    <div class="contraste" style="margin-top:56px">
+      <div class="ctrl panel">
+        <h3>Verificador de contraste</h3>
+        <label>Texto<select class="select" id="c-fg"></select></label>
+        <label>Fondo<select class="select" id="c-bg"></select></label>
+        <p class="muted small">Fórmula WCAG 2.2. AA texto normal 4.5:1, texto grande 3:1, AAA 7:1.</p>
+      </div>
+      <div class="vista" id="c-vista">
+        <p class="ratio" id="c-ratio"></p>
+        <p style="font-size:1.05rem">Texto de ejemplo: 68% de tickets automatizados.</p>
+        <div class="resultados-c" id="c-res"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="g-sec" id="tipografia" aria-labelledby="h-tipografia">
+    <div class="g-head"><span class="num">05</span><h2 id="h-tipografia" class="h2">Tipografía</h2><p class="lead muted">Futura habla; Inter explica. Futura para titulares y cifras grandes, Inter para todo lo que se lee de corrido, interfaces y datos tabulares.</p></div>
+    <div class="familias">
+      <div class="familia panel"><p class="label muted">Display · Futura PT</p><p class="muestra-a">Aa 85%</p><p class="glifos">ABCDEFGHIJKLMNÑOPQRSTUVWXYZ abcdefghijklmnñopqrstuvwxyz 0123456789 ¿?¡!%Q</p><p class="small">Licencia: Futura PT de ParaType (incluida en Adobe Fonts). En web, si Futura no está disponible, el sistema carga Jost (OFL), su versión libre más cercana, ya incluida en assets/fonts.</p></div>
+      <div class="familia panel"><p class="label muted">Texto · Inter</p><p class="muestra-b">Aa 85%</p><p class="glifos" style="font-family:var(--font-text)">ABCDEFGHIJKLMNÑOPQRSTUVWXYZ abcdefghijklmnñopqrstuvwxyz 0123456789 ¿?¡!%Q</p><p class="small">Licencia OFL, gratuita. Use cifras tabulares en tablas y reportes (font-variant-numeric: tabular-nums).</p></div>
+    </div>
+    <h3 class="h3" style="margin:56px 0 16px">Escala</h3>
+    <table class="escala" id="escala"></table>
+    <div class="tester" style="margin-top:56px">
+      <div class="ctrl panel">
+        <h3>Probador</h3>
+        <label>Familia<select class="select" id="t-fam"><option value="display">Futura (display)</option><option value="text">Inter (texto)</option></select></label>
+        <label>Tamaño <span id="t-size-v">96 px</span><input type="range" id="t-size" min="12" max="180" value="96"></label>
+        <label>Peso<select class="select" id="t-peso"><option>400</option><option selected>500</option><option>600</option><option>700</option></select></label>
+        <label>Interletra <span id="t-track-v">0.000 em</span><input type="range" id="t-track" min="-40" max="120" value="0"></label>
+        <div class="row"><button class="btn btn-ghost" type="button" id="t-caps" aria-pressed="true">Mayúsculas</button></div>
+      </div>
+      <div class="vista stage" id="t-vista" contenteditable="true" spellcheck="false" aria-label="Texto editable del probador tipográfico">IA que rinde cuentas</div>
+    </div>
+  </section>
+
+  <section class="g-sec" id="layout" aria-labelledby="h-layout">
+    <div class="g-head"><span class="num">06</span><h2 id="h-layout" class="h2">Retícula y layout</h2><p class="lead muted">Doce columnas, márgenes generosos, una idea por pantalla. La página avanza en bandas completas de color: el contraste entre bandas reemplaza a las sombras.</p></div>
+    <div class="grid-demo" aria-hidden="true"></div>
+    <div class="cols" style="margin-top:24px">
+      <div class="panel"><h3>Medidas</h3><p>Contenido máximo 1440 px · margen lateral 20 a 80 px (5 vw) · medianil 24 px · separación entre secciones 80 a 136 px · línea de texto máximo 68 caracteres.</p></div>
+      <div class="panel"><h3>Una sección, una pantalla</h3><p>Cada sección ocupa una o dos pantallas y empieza con su titular. Nada de secciones a medias ni titulares que se asoman desde la siguiente.</p></div>
+      <div class="panel"><h3>Esquinas</h3><p>Fotos, tarjetas y bandas: esquinas rectas. Botones y chips: píldora completa. No hay radios intermedios.</p></div>
+    </div>
+    <h3 class="h3" style="margin:56px 0 16px">Bandas</h3>
+    <div class="bandas">
+      <div style="background:var(--tinta);color:var(--tiza)"><b>Tinta</b><span>Hero, método, pie. Afirmaciones grandes y momentos de pausa.</span></div>
+      <div style="background:var(--tiza);color:var(--tinta)"><b>Tiza</b><span>Lectura: resultados, fundador, contenido largo.</span></div>
+      <div style="background:var(--papel);color:var(--tinta)"><b>Papel</b><span>Listados, formularios y superficies sobre tiza.</span></div>
+      <div style="background:var(--senal);color:var(--tinta)"><b>Señal</b><span>Una por página: la conversión.</span></div>
+    </div>
+  </section>
+
+  <section class="g-sec" id="recursos" aria-labelledby="h-recursos">
+    <div class="g-head"><span class="num">07</span><h2 id="h-recursos" class="h2">Recursos gráficos</h2><p class="lead muted">Cinco recursos, todos derivados del nombre o del método. Ninguno es decoración: cada uno señala algo.</p></div>
+    <div class="recursos">
+      <div class="recurso"><div class="art oscuro-art"><span class="big-u">CUENTAS<i></i></span></div><h3>La barra</h3><p class="muted">El guion bajo del nombre. Cierra titulares como un cursor y parpadea solo al cargar, cuatro veces.</p></div>
+      <div class="recurso"><div class="art"><span style="font:500 1.6rem/1.3 var(--font-display)">Redujo el cierre <span class="marca">de 6 a 2 días</span></span></div><h3>El resaltado señal</h3><p class="muted">Fondo amarillo detrás de la cifra o frase que importa. Uno por pantalla.</p></div>
+      <div class="recurso"><div class="art"><div class="total-demo"><div><span>Reportes</span><span>214</span></div><div><span>Plataformas</span><span>1</span></div><div class="t"><span>Tiempo</span><span>85% menos</span></div></div></div><h3>La doble línea de total</h3><p class="muted">Del estado de cuenta: separa el resultado de todo lo demás.</p></div>
+      <div class="recurso"><div class="art oscuro-art"><svg viewBox="0 0 220 120" width="220" aria-hidden="true"><line x1="0" y1="100" x2="220" y2="100" stroke="#333333" stroke-dasharray="5 5"/><polyline points="10,98 80,92 140,60 190,32" fill="none" stroke="#F3F3F1" stroke-width="2.5"/><circle cx="190" cy="32" r="5" fill="#0B0B0C" stroke="#F3F3F1" stroke-width="2.5"/><circle cx="190" cy="32" r="20" fill="none" stroke="#FFD100" stroke-width="2.5" stroke-dasharray="118 8"/></svg></div><h3>El círculo de anotación</h3><p class="muted">Como el marcador en la pizarra del diagnóstico: encierra el dato que se discute.</p></div>
+      <div class="recurso"><div class="art"><svg viewBox="0 0 220 120" width="220" aria-hidden="true"><line x1="0" y1="90" x2="220" y2="90" stroke="#0B0B0C" stroke-dasharray="5 5"/><text x="0" y="112" font-family="Inter" font-size="11" fill="#58585A">Línea base</text><circle cx="170" cy="36" r="7" fill="#0B0B0C"/><line x1="170" y1="44" x2="170" y2="88" stroke="#0B0B0C" stroke-width="1.5"/><text x="182" y="40" font-family="Inter" font-size="12" font-weight="600" fill="#0B0B0C">+22%</text></svg></div><h3>Línea base y punto</h3><p class="muted">Todo resultado se dibuja contra su punto de partida. Sin línea base no hay gráfico.</p></div>
+    </div>
+  </section>
+
+  <section class="g-sec" id="datos" aria-labelledby="h-datos">
+    <div class="g-head"><span class="num">08</span><h2 id="h-datos" class="h2">Datos y gráficos</h2><p class="lead muted">Una sola señal por gráfico. Todo en gris, salvo la serie o el dato que responde la pregunta. El título del gráfico dice la conclusión, no el tema.</p></div>
+    <div class="charts">
+      <figure>
+        <figcaption>Así sí: el título concluye, una barra en señal</figcaption>
+        <svg viewBox="0 0 420 220" role="img" aria-label="Barras por mes, abril destacado"><g font-family="Inter" font-size="11" fill="#58585A"><text x="0" y="14" font-size="13" font-weight="600" fill="currentColor">Abril cerró con la menor tasa de quiebres</text></g><g transform="translate(0,40)"><rect x="10" y="40" width="44" height="120" fill="#A3A3A1"/><rect x="74" y="30" width="44" height="130" fill="#A3A3A1"/><rect x="138" y="52" width="44" height="108" fill="#A3A3A1"/><rect x="202" y="98" width="44" height="62" fill="#FFD100" stroke="#0B0B0C"/><rect x="266" y="60" width="44" height="100" fill="#A3A3A1"/><line x1="0" y1="160" x2="330" y2="160" stroke="#0B0B0C"/><g font-family="Inter" font-size="11" fill="#58585A"><text x="20" y="176">Ene</text><text x="84" y="176">Feb</text><text x="148" y="176">Mar</text><text x="212" y="176" fill="#0B0B0C" font-weight="700">Abr</text><text x="276" y="176">May</text></g><text x="202" y="90" font-family="Inter" font-size="12" font-weight="700" fill="#0B0B0C">4.1%</text></g></svg>
+      </figure>
+      <figure>
+        <figcaption>Así no: cinco colores, ninguna conclusión</figcaption>
+        <svg viewBox="0 0 420 220" role="img" aria-label="Ejemplo incorrecto con muchos colores"><text x="0" y="14" font-family="Inter" font-size="13" font-weight="600" fill="currentColor">Tasa de quiebres por mes</text><g transform="translate(0,40)"><rect x="10" y="40" width="44" height="120" fill="#7B2FFF"/><rect x="74" y="30" width="44" height="130" fill="#2ECFB0"/><rect x="138" y="52" width="44" height="108" fill="#1B2FBF"/><rect x="202" y="98" width="44" height="62" fill="#F55358"/><rect x="266" y="60" width="44" height="100" fill="#FFB000"/><line x1="0" y1="160" x2="330" y2="160" stroke="#0B0B0C"/></g></svg>
+      </figure>
+    </div>
+    <table class="formatos" style="margin-top:48px">
+      <thead><tr><th>Dato</th><th>Formato</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td>Moneda</td><td>Q con espacio, separador de miles con coma y decimales con punto</td><td class="tab">Q 1,250.00 · US$ 3,400</td></tr>
+        <tr><td>Porcentaje</td><td>Sin espacio; diga qué mejora</td><td class="tab">85% menos tiempo</td></tr>
+        <tr><td>Multiplicador</td><td>Número y x minúscula</td><td class="tab">3x velocidad de respuesta</td></tr>
+        <tr><td>Fecha</td><td>Día, mes abreviado, año</td><td class="tab">1 dic 2026</td></tr>
+        <tr><td>Fuente</td><td>Siempre bajo el gráfico, en texto secundario</td><td>Fuente: ERP del cliente, ene a may 2026</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="g-sec" id="fotografia" aria-labelledby="h-fotografia">
+    <div class="g-head"><span class="num">09</span><h2 id="h-fotografia" class="h2">Fotografía</h2><p class="lead muted">Blanco y negro, luz natural, trabajo real. Ariel es la cara de la marca: lo mostramos pensando, explicando y en la mesa con clientes, nunca posando con un robot.</p></div>
+    <div class="fotos">
+      <div class="foto"><span class="encuadre"></span><b>Retrato principal</b>Plano medio, mirada a cámara, fondo neutro.</div>
+      <div class="foto"><span class="encuadre"></span><b>En la pizarra</b>Explicando un diagrama de diagnóstico.</div>
+      <div class="foto"><span class="encuadre"></span><b>Detalle</b>Manos sobre un reporte impreso con resaltador.</div>
+      <div class="foto"><span class="encuadre"></span><b>En sesión</b>Conversación con un equipo, de espaldas al cliente.</div>
+    </div>
+    <div class="cols" style="margin-top:32px">
+      <div class="panel"><h3>Tratamiento</h3><p>Escala de grises con contraste +8%. En web: <code>filter: grayscale(1) contrast(1.08)</code>. El amarillo nunca tiñe una foto.</p></div>
+      <div class="panel"><h3>Fotos de Instagram</h3><p>Sirven mientras llega la sesión. Elija las de mejor luz, recorte cerrado y conviértalas con el tratamiento. Guárdelas como assets/img/ariel-retrato.jpg (4:5, 1600 px de alto).</p></div>
+      <div class="panel"><h3>Evitamos</h3><p>Manos robóticas, hologramas azules, cerebros brillantes, fondos de código verde y sonrisas de banco de imágenes.</p></div>
+    </div>
+  </section>
+
+  <section class="g-sec" id="movimiento" aria-labelledby="h-movimiento">
+    <div class="g-head"><span class="num">10</span><h2 id="h-movimiento" class="h2">Movimiento</h2><p class="lead muted">Un momento por página, no efectos repartidos. Todo entra con salida exponencial, nada se mueve por hacer scroll y todo descansa con movimiento reducido.</p></div>
+    <div class="motion">
+      <div class="panel"><div class="demo"><span class="cursor-demo" id="m-cursor">S<i></i></span></div><button class="btn btn-ghost" type="button" data-replay="m-cursor">Repetir cursor</button></div>
+      <div class="panel"><div class="demo resalta-demo" id="m-resalta"><span class="marca">85% menos tiempo</span></div><button class="btn btn-ghost" type="button" data-replay="m-resalta">Repetir resaltado</button></div>
+      <div class="panel"><div class="demo"><button class="btn btn-senal" type="button">Presione aquí</button></div><p class="muted small">Al presionar, el botón baja a 97% en 140 ms. Al soltar, vuelve.</p></div>
+    </div>
+    <table class="tokens-mov">
+      <tr><td>--ease-out</td><td class="tab">cubic-bezier(0.22, 1, 0.36, 1)</td><td>Entradas y respuestas a la mano</td></tr>
+      <tr><td>--dur-1</td><td class="tab">140 ms</td><td>Hover, press, color</td></tr>
+      <tr><td>--dur-2</td><td class="tab">220 ms</td><td>Subrayados, flechas</td></tr>
+      <tr><td>--dur-3</td><td class="tab">420 ms</td><td>Filas del libro de resultados</td></tr>
+      <tr><td>--dur-hero</td><td class="tab">900 ms</td><td>La conciliación del hero, una vez</td></tr>
+    </table>
+  </section>
+
+  <section class="g-sec" id="componentes" aria-labelledby="h-componentes">
+    <div class="g-head"><span class="num">11</span><h2 id="h-componentes" class="h2">Componentes UI</h2><p class="lead muted">Un solo par de botones, un solo estilo de campo, una sola tabla. Los verbos nombran la acción: “Agendar diagnóstico”, nunca “Enviar”.</p></div>
+    <div class="comp-grid">
+      <div class="comp stage"><p class="label muted">Botones sobre claro</p><div class="fila-btn"><a class="btn btn-tinta" href="../03-web/index.html#diagnostico">Agendar diagnóstico</a><a class="btn btn-ghost" href="../03-web/index.html#resultados">Ver resultados</a><button class="btn btn-tinta" type="button" disabled>No disponible</button></div></div>
+      <div class="comp" style="background:var(--tinta);color:var(--tiza);padding:clamp(20px,3vw,40px)"><p class="label" style="color:var(--niebla)">Botones sobre tinta</p><div class="fila-btn"><a class="btn btn-senal" href="../03-web/index.html#diagnostico">Agendar diagnóstico</a><a class="btn btn-ghost" href="../03-web/index.html#resultados">Ver resultados</a></div></div>
+      <div class="comp stage">
+        <p class="label muted">Campos</p>
+        <div class="field"><label for="d1">Empresa</label><input class="input" id="d1" placeholder="Nombre de la empresa"></div>
+        <div class="field"><label for="d2">Correo</label><input class="input" id="d2" value="ariel@" aria-invalid="true" aria-describedby="d2e"><p class="error" id="d2e">Falta el dominio del correo. Ejemplo: nombre@empresa.com</p></div>
+      </div>
+      <div class="comp stage">
+        <p class="label muted">Tabla de resultados</p>
+        <table class="ledger"><thead><tr><th>Sector</th><th class="r">Resultado</th></tr></thead><tbody><tr><td>Banca</td><td class="r">85% menos tiempo</td></tr><tr><td>Retail</td><td class="r">68% automatizado</td></tr><tr class="total"><td>Promedio de mejora</td><td class="r"><span class="marca">Por medir</span></td></tr></tbody></table>
+      </div>
+    </div>
+  </section>
+
+  <section class="g-sec" id="aplicaciones" aria-labelledby="h-aplicaciones">
+    <div class="g-head"><span class="num">12</span><h2 id="h-aplicaciones" class="h2">Aplicaciones</h2><p class="lead muted">Las piezas que más se van a producir, ya resueltas. Las cifras son las del sitio actual y deben confirmarse antes de publicar.</p></div>
+    <div class="apps">
+      <figure class="app w6"><div class="mock banner"><p class="t">IA que rinde cuentas<i></i></p><div class="l"><span>Banca · plataforma ejecutiva</span><em>85% menos tiempo</em><span>Consultoría de IA y analítica · Guatemala</span></div></div><figcaption><b>Banner de LinkedIn</b>1584 × 396 px. Deje libre el tercio izquierdo inferior: ahí cae la foto de perfil.</figcaption></figure>
+      <figure class="app w2"><div class="mock post"><p class="k">Libro de resultados · Retail</p><p class="n">68%</p><p class="d">de los tickets de primera línea, resueltos por un agente con RAG.</p><div class="f"><img src="../../assets/logos/signal-ia_wordmark_ink.svg" alt="Signal_IA"><span>Caso 02</span></div></div><figcaption><b>Post de resultados</b>1200 × 1200 px, LinkedIn e Instagram.</figcaption></figure>
+      <figure class="app w2"><div class="mock ig"><p class="k"><span>En simple</span></p><p class="q">¿Qué es RAG?</p><p class="a">Un asistente que, antes de responder, busca en los documentos de su empresa. Responde con su catálogo y sus políticas, no con lo que encontró en internet.</p><div class="f"><span>Signal_IA</span><img src="../../assets/logos/signal-ia_app-icon_ink.svg" alt=""></div></div><figcaption><b>Explicador “En simple”</b>1080 × 1350 px. Lo que la propuesta B aportó: enseñar.</figcaption></figure>
+      <figure class="app w2"><div class="mock story"><p class="t">Agende un diagnóstico</p><p class="s">Treinta minutos con Ariel. Usted trae la decisión; nosotros, las preguntas para medirla.</p><p class="b">Enlace en el sticker</p></div><figcaption><b>Historia</b>1080 × 1920 px. La única pieza con fondo amarillo completo.</figcaption></figure>
+      <figure class="app w3"><div class="mock tarjeta frente"><img src="../../assets/logos/signal-ia_monogram_signal-on-ink.svg" alt="Monograma S_"></div><figcaption><b>Tarjeta, frente</b>85 × 55 mm. Tinta con monograma, barra en amarillo Pantone 109 C.</figcaption></figure>
+      <figure class="app w3"><div class="mock tarjeta dorso"><div><b>Ariel Chitay</b>Fundador y CEO</div><div>+502 5587 6483<br>linkedin.com/in/ariel-chitay</div><img src="../../assets/logos/signal-ia_wordmark_ink.svg" alt="Signal_IA"></div><figcaption><b>Tarjeta, dorso</b>Tiza, Inter 8 pt, cifras tabulares.</figcaption></figure>
+      <figure class="app w2"><div class="mock portadilla"><img src="../../assets/logos/signal-ia_wordmark_ink.svg" alt="Signal_IA"><p class="t">Diagnóstico de IA para [Empresa]</p><div class="r"><span>Propuesta</span><span>Diciembre 2026</span></div></div><figcaption><b>Portada de propuesta</b>A4. La doble línea separa el título de los datos.</figcaption></figure>
+      <figure class="app w4"><div class="mock slide"><img src="../../assets/logos/signal-ia_wordmark_signal-on-ink.svg" alt="Signal_IA"><p class="t">El cierre mensual pasó <span class="marca">de 6 a 2 días</span>.</p><div class="f"><span>Ejemplo ilustrativo</span><span>03</span></div></div><figcaption><b>Diapositiva</b>16:9. Un titular que concluye, una cifra resaltada.</figcaption></figure>
+    </div>
+    <div class="firma-box panel" style="margin-top:56px">
+      <div>
+        <h3>Firma de correo</h3>
+        <p class="muted">Se copia lista para pegar en Gmail u Outlook. Sin imágenes, para que no la bloqueen.</p>
+        <div class="stage" style="margin-top:16px" id="firma">
+          <table cellpadding="0" cellspacing="0" style="font-family:Inter,Arial,sans-serif;color:#0B0B0C;font-size:13px;line-height:1.5">
+            <tr><td style="font-weight:700;font-size:14px">Ariel Chitay</td></tr>
+            <tr><td style="color:#58585A">Fundador y CEO</td></tr>
+            <tr><td style="padding-top:8px;font-family:Jost,'Futura',Arial,sans-serif;font-weight:500;letter-spacing:1.5px;font-size:15px">SIGNAL_IA</td></tr>
+            <tr><td style="color:#58585A">IA que rinde cuentas.</td></tr>
+            <tr><td style="padding-top:8px">+502 5587 6483 · <a href="https://www.linkedin.com/in/ariel-chitay-3953a1128" style="color:#0B0B0C">LinkedIn</a></td></tr>
+          </table>
+        </div>
+      </div>
+      <button class="btn btn-tinta" type="button" id="copiar-firma">Copiar firma</button>
+    </div>
+  </section>
+
+  <section class="g-sec" id="harness" aria-labelledby="h-harness">
+    <div class="g-head"><span class="num">13</span><h2 id="h-harness" class="h2">Harness para IA</h2><p class="lead muted">La marca también la producen herramientas de IA. Estos archivos son las riendas: cualquier agente que los lea genera piezas dentro del sistema.</p></div>
+    <ul class="archivos">
+      <li><span><b>PRODUCT.md</b> · Quién es Signal_IA, a quién sirve, qué evidencia existe y qué no se puede inventar.</span><a href="../../PRODUCT.md" download>Descargar</a></li>
+      <li><span><b>DESIGN.md</b> · El sistema visual en texto: color, tipo, retícula, componentes, reglas.</span><a href="../../DESIGN.md" download>Descargar</a></li>
+      <li><span><b>tokens.css · tokens.json</b> · Los mismos valores para código y herramientas de diseño.</span><span><a href="../../assets/tokens/tokens.css" download>CSS</a> · <a href="../../assets/tokens/tokens.json" download>JSON</a></span></li>
+    </ul>
+    <h3 class="h3" style="margin:48px 0 16px">Prompt de marca</h3>
+    <p class="muted" style="margin-bottom:16px">Péguelo al inicio de cualquier conversación con una herramienta de IA que vaya a escribir o diseñar para Signal_IA.</p>
+    <pre class="prompt" id="prompt">Usted escribe y diseña para Signal_IA, consultora guatemalteca de inteligencia artificial y analítica. Fundador visible: Ariel Chitay. Tagline: "IA que rinde cuentas."
+
+Voz: consultor ejecutivo. Trate de usted. Sobrio, preciso, claro. Cifras antes que adjetivos, una idea por frase. Prohibido: revolucionario, disruptivo, transformar sin cifra, soluciones innovadoras, de clase mundial sin prueba, potenciar, sinergia, signos de exclamación y emojis en titulares.
+
+Clientes: gerencias de grandes empresas (banca, retail, BPO, manufactura) y dueños de PYMEs en Guatemala.
+
+Datos: use solo cifras confirmadas por el cliente. Nunca invente clientes, testimonios, precios ni resultados.
+
+Visual: tinta #0B0B0C y tiza #F3F3F1 como base; amarillo señal #FFD100 solo para marcar lo único que importa (nunca como texto sobre fondo claro). Titulares en Futura PT (alternativa web: Jost) peso 500; texto en Inter. Esquinas rectas; botones en píldora. Una sola serie destacada por gráfico, el resto en gris. Sin degradados, sin violeta, sin cerebros ni redes neuronales.</pre>
+    <button class="btn btn-tinta" type="button" id="copiar-prompt" style="margin-top:16px">Copiar prompt</button>
+  </section>
+
+  <section class="g-sec" id="descargas" aria-labelledby="h-descargas">
+    <div class="g-head"><span class="num">14</span><h2 id="h-descargas" class="h2">Descargas</h2></div>
+    <ul class="archivos">
+      <li><span><b>Logos completos</b> · Logotipo, monograma, lockups e íconos en SVG.</span><a href="../../assets/signal-ia-logos.zip" download>signal-ia-logos.zip</a></li>
+      <li><span><b>Fuentes web</b> · Jost e Inter (OFL). Futura PT requiere licencia propia.</span><a href="../../assets/fonts/">assets/fonts</a></li>
+      <li><span><b>Presentación de la identidad</b> · Proceso completo, propuestas y decisión.</span><a href="../01-propuesta/index.html">Abrir</a></li>
+      <li><span><b>Sitio web</b> · Prototipo funcional de la página principal.</span><a href="../03-web/index.html">Abrir</a></li>
+    </ul>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"><i></i><span></span></div>
+
+<script>
+(function () {
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var toastT;
+  function toast(msg) { var t = $('#toast'); $('span', t).textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('show'); }, 1800); }
+  function copy(text, label) {
+    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () { toast('Copiado: ' + (label || text)); }, function () {
+      var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast('Copiado: ' + (label || text));
+    });
+  }
+
+  /* ---------- color ---------- */
+  var colores = [
+    { id: 'tinta', nombre: 'Tinta', hex: '#0B0B0C', cmyk: '60 50 40 100', pms: 'Black 6 C', uso: 'Texto, bandas oscuras, logotipo.' },
+    { id: 'tiza', nombre: 'Tiza', hex: '#F3F3F1', cmyk: '0 0 1 4', pms: 'Papel blanco, sin tinta', uso: 'Fondo principal de lectura.' },
+    { id: 'papel', nombre: 'Papel', hex: '#FFFFFF', cmyk: '0 0 0 0', pms: 'Papel sin imprimir', uso: 'Superficies y campos sobre tiza.' },
+    { id: 'senal', nombre: 'Amarillo señal', hex: '#FFD100', cmyk: '0 12 100 0', pms: '109 C', uso: 'Solo para marcar lo que importa.' },
+    { id: 'acero', nombre: 'Acero', hex: '#58585A', cmyk: '0 0 2 70', pms: 'Cool Gray 11 C', uso: 'Texto secundario sobre claro.' },
+    { id: 'niebla', nombre: 'Niebla', hex: '#A3A3A1', cmyk: '0 0 1 38', pms: 'Cool Gray 6 C', uso: 'Texto secundario sobre tinta.' },
+    { id: 'grafito', nombre: 'Grafito', hex: '#232322', cmyk: '0 0 3 88', pms: 'Black 7 C', uso: 'Superficies elevadas sobre tinta.' },
+    { id: 'linea', nombre: 'Línea', hex: '#D8D8D4', cmyk: '0 0 2 15', pms: 'Cool Gray 1 C', uso: 'Filetes y divisiones sobre claro.' },
+    { id: 'error', nombre: 'Error', hex: '#B3261E', cmyk: '0 79 83 30', pms: '1805 C', uso: 'Solo estados de error.' },
+    { id: 'ok', nombre: 'Confirmación', hex: '#1E6B47', cmyk: '72 0 33 58', pms: '7728 C', uso: 'Solo estados de éxito.' }
+  ];
+  function rgb(hex) { var h = hex.slice(1); return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
+  function lum(hex) { return rgb(hex).map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }).reduce(function (a, v, i) { return a + v * [0.2126, 0.7152, 0.0722][i]; }, 0); }
+  function ratio(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+  var sw = $('#swatches');
+  colores.forEach(function (c) {
+    var dark = lum(c.hex) < 0.3;
+    var d = document.createElement('div'); d.className = 'sw';
+    var r = rgb(c.hex).join(', ');
+    d.innerHTML = '<div class="muestra" style="background:' + c.hex + ';color:' + (dark ? '#F3F3F1' : '#0B0B0C') + '">' + c.nombre + '</div>' +
+      '<div class="datos"><b>' + c.nombre + '</b><span class="muted">' + c.uso + '</span>' +
+      '<button type="button" data-copy="' + c.hex + '"><span>HEX</span><span>' + c.hex + '</span></button>' +
+      '<button type="button" data-copy="rgb(' + r + ')"><span>RGB</span><span>' + r + '</span></button>' +
+      '<button type="button" data-copy="' + c.cmyk + '"><span>CMYK</span><span>' + c.cmyk + '</span></button>' +
+      '<button type="button" data-copy="PANTONE ' + c.pms + '"><span>Pantone aprox.</span><span>' + c.pms + '</span></button>' +
+      '<button type="button" data-copy="var(--' + c.id + ')"><span>Token</span><span>--' + c.id + '</span></button></div>';
+    sw.appendChild(d);
+  });
+  document.addEventListener('click', function (e) { var b = e.target.closest('[data-copy]'); if (b) copy(b.dataset.copy); });
+
+  var fg = $('#c-fg'), bg = $('#c-bg');
+  colores.forEach(function (c) { fg.add(new Option(c.nombre + ' ' + c.hex, c.hex)); bg.add(new Option(c.nombre + ' ' + c.hex, c.hex)); });
+  fg.value = '#0B0B0C'; bg.value = '#FFD100';
+  function contraste() {
+    var r = ratio(fg.value, bg.value), v = $('#c-vista');
+    v.style.background = bg.value; v.style.color = fg.value;
+    $('#c-ratio').textContent = r.toFixed(2) + ':1';
+    var tests = [['AA texto', 4.5], ['AA grande', 3], ['AAA', 7]];
+    $('#c-res').innerHTML = tests.map(function (t) { var ok = r >= t[1]; return '<span class="chip ' + (ok ? 'si' : 'no') + '">' + t[0] + (ok ? ' cumple' : ' no cumple') + '</span>'; }).join('');
+  }
+  fg.addEventListener('change', contraste); bg.addEventListener('change', contraste); contraste();
+
+  /* ---------- logos ---------- */
+  var logos = [
+    ['wordmark_ink', 'Logotipo · tinta', 'on-tiza'], ['wordmark_tiza', 'Logotipo · tiza', 'on-tinta'], ['wordmark_signal-on-ink', 'Logotipo · señal', 'on-tinta'],
+    ['monogram_ink', 'Monograma · tinta', 'on-tiza'], ['monogram_signal-on-ink', 'Monograma · señal', 'on-tinta'], ['app-icon_signal', 'Ícono de app · amarillo', 'on-tiza'],
+    ['lockup-descriptor_ink', 'Lockup con descriptor', 'on-tiza'], ['lockup-v_signal-on-ink', 'Lockup vertical · señal', 'on-tinta'], ['app-icon_ink', 'Ícono de app · tinta', 'on-tiza']
+  ];
+  var lg = $('#logos');
+  logos.forEach(function (l) {
+    var f = 'signal-ia_' + l[0] + '.svg';
+    var d = document.createElement('div'); d.className = 'logo-card';
+    d.innerHTML = '<div class="art ' + l[2] + '"><img src="../../assets/logos/' + f + '" alt="' + l[1] + '"></div><div class="info"><span>' + l[1] + '</span><a href="../../assets/logos/' + f + '" download>SVG</a></div>';
+    lg.appendChild(d);
+  });
+  var reglas = {
+    tiza: { wordmark_ink: 1, monogram_ink: 1 }, papel: { wordmark_ink: 1, monogram_ink: 1 },
+    tinta: { 'wordmark_tiza': 1, 'wordmark_signal-on-ink': 1, 'monogram_signal-on-ink': 1 },
+    senal: { wordmark_ink: 1, monogram_ink: 1 }, foto: { 'wordmark_tiza': 2, 'wordmark_signal-on-ink': 2 }
+  };
+  var fondos = { tiza: 'var(--tiza)', papel: 'var(--papel)', tinta: 'var(--tinta)', senal: 'var(--senal)' };
+  var razones = {
+    1: 'Permitido. Contraste suficiente y la barra se lee como parte del nombre.',
+    2: 'Permitido solo sobre zonas oscuras y planas de la foto. Pruebe el contraste en la pieza final.',
+    0: 'No permitido. El logotipo pierde contraste o la barra desaparece.'
+  };
+  function probar() {
+    var f = $('#pf-fondo').value, v = $('#pf-version').value, vista = $('#pf-vista');
+    vista.className = 'vista' + (f === 'foto' ? ' bg-foto' : ''); vista.style.background = fondos[f] || '';
+    $('#pf-img').src = '../../assets/logos/signal-ia_' + v + '.svg';
+    var ok = (reglas[f] || {})[v] || 0, chip = $('#pf-chip');
+    chip.className = 'chip ' + (ok ? 'si' : 'no'); chip.textContent = ok ? 'Permitido' : 'No permitido';
+    $('#pf-razon').textContent = razones[ok];
+  }
+  $('#pf-fondo').addEventListener('change', probar); $('#pf-version').addEventListener('change', probar); probar();
+
+  /* ---------- voz ---------- */
+  var pares = [
+    ['Titular web', 'IA que rinde cuentas.', '¡Transformamos tu empresa con el poder de la IA!'],
+    ['Post de LinkedIn', 'Un modelo que no llega a producción es un gasto. En manufactura, el pronóstico por SKU redujo 22% los quiebres de stock. Así lo medimos.', 'La IA está revolucionando la industria. ¿Estás listo para el futuro?'],
+    ['Respuesta a un prospecto', 'Gracias por escribir, licenciada [Apellido]. Para proponerle algo útil necesitamos 30 minutos y dos datos: cuántos reportes producen al mes y cuánto tardan.', '¡Hola! Claro que sí, te podemos ayudar con todo lo que necesites.'],
+    ['Propuesta', 'Métrica acordada: días de cierre mensual. Línea base: 6. Meta: 2. (ejemplo ilustrativo)', 'Implementaremos soluciones innovadoras de clase mundial para potenciar su negocio.'],
+    ['Error de formulario', 'Falta el nombre de su empresa. Lo usamos para preparar el diagnóstico.', 'Error: campo requerido.'],
+    ['WhatsApp', 'Buenas tardes, le escribe Ariel Chitay de Signal_IA. Recibí su solicitud. ¿Le parece bien el jueves a las 10:00?', 'Holaaa 👋 ¿cuándo te queda bien una llamadita?']
+  ];
+  $('#pares').innerHTML = pares.map(function (p) { return '<div class="par"><span class="ctx">' + p[0] + '</span><p class="si">' + p[1] + '</p><p class="no">' + p[2] + '</p></div>'; }).join('');
+  var reglasTono = [
+    { re: /\b(revolucion\w*|disrupt\w*|innovador\w*|clase mundial|potenci\w*|sinergi\w*|vanguardia|de punta|el futuro es|game changer|next level|incre[ií]ble\w*|m[aá]gic\w*|soluciones integrales)\b/gi, t: 'Hype', s: 'Cambie el adjetivo por la cifra que lo prueba.' },
+    { re: /\b(transform\w*)\b/gi, t: 'Transformar sin cifra', s: 'Diga qué cambia y cuánto: “redujo el cierre de 6 a 2 días”.', solo: function (txt) { return !/\d/.test(txt); } },
+    { re: /\b(t[uú]|tus|te|ti|contigo|tienes|puedes|quieres|necesitas|sabes|eres|est[aá]s|descubre|conoce|agenda|escr[ií]benos|cont[aá]ctanos|haz)\b/gi, t: 'Tuteo', s: 'Trate de usted: “Agende”, “su empresa”, “Escríbanos”.' },
+    { re: /[!¡]/g, t: 'Exclamación', s: 'Sin signos de exclamación: la cifra hace el énfasis.' },
+    { re: /\p{Extended_Pictographic}/gu, t: 'Emoji', s: 'Sin emojis en textos de marca.' },
+    { re: /—/g, t: 'Raya larga', s: 'Use punto o dos puntos.' }
+  ];
+  function revisar() {
+    var txt = $('#texto-tono').value, out = [];
+    reglasTono.forEach(function (r) {
+      var m = txt.match(r.re);
+      if (m && (!r.solo || r.solo(txt))) out.push('<li><b>' + r.t + ' (' + m.length + ')</b>' + Array.from(new Set(m.map(function (x) { return x.toLowerCase(); }))).slice(0, 6).join(', ') + '. ' + r.s + '</li>');
+    });
+    txt.split(/(?<=[.?!])\s+/).forEach(function (f) { var n = f.trim().split(/\s+/).filter(Boolean).length; if (n > 28) out.push('<li><b>Frase de ' + n + ' palabras</b>Divídala. Una idea por frase.</li>'); });
+    var palabras = txt.trim().split(/\s+/).filter(Boolean).length;
+    if (palabras > 25 && !/\d/.test(txt)) out.push('<li><b>Ninguna cifra</b>¿Qué resultado medible puede citar?</li>');
+    $('#hallazgos').innerHTML = out.join('');
+    $('#veredicto').textContent = !txt.trim() ? 'Escriba o pegue un texto.' : out.length ? out.length + (out.length === 1 ? ' ajuste antes de publicar' : ' ajustes antes de publicar') : 'Listo para publicar.';
+  }
+  $('#texto-tono').addEventListener('input', revisar); revisar();
+
+  /* ---------- tipografía ---------- */
+  var escala = [
+    ['Display', 'var(--display)', 'display', 'Futura 500 · mayúsculas · 0.9', 'IA que rinde'],
+    ['H2', 'var(--step-5)', 'display', 'Futura 500 · 0.98', 'Resultados medidos'],
+    ['H3', 'var(--step-3)', 'display', 'Futura 500 · 1.05', 'Del diagnóstico a producción'],
+    ['Lead', 'var(--step-1)', 'text', 'Inter 400 · 1.5', 'Consultoría de IA y analítica para gerencias.'],
+    ['Texto', 'var(--step-0)', 'text', 'Inter 400 · 17 px · 1.55', 'Cada proyecto termina con un resultado medido y documentado.'],
+    ['Pequeño', 'var(--step--1)', 'text', 'Inter 400 · 14 px', 'Fuente: ERP del cliente, enero a mayo 2026.'],
+    ['Etiqueta', 'var(--step--2)', 'label', 'Inter 600 · 12 px · +0.08 em', 'Resultado medido']
+  ];
+  $('#escala').innerHTML = escala.map(function (e) {
+    var st = e[2] === 'display' ? 'font-family:var(--font-display);font-weight:500;line-height:1' : e[2] === 'label' ? 'font-weight:600;letter-spacing:.08em;text-transform:uppercase' : 'font-family:var(--font-text)';
+    if (e[0] === 'Display') st += ';text-transform:uppercase;line-height:.9';
+    return '<tr><td>' + e[0] + '</td><td><span style="font-size:' + e[1] + ';' + st + '">' + e[4] + '</span></td><td>' + e[3] + '</td></tr>';
+  }).join('');
+  var tv = $('#t-vista'), caps = true;
+  function tipo() {
+    var fam = $('#t-fam').value, size = $('#t-size').value, tr = $('#t-track').value / 1000;
+    tv.style.fontFamily = fam === 'display' ? 'var(--font-display)' : 'var(--font-text)';
+    tv.style.fontSize = size + 'px'; tv.style.lineHeight = size > 48 ? '0.95' : '1.4';
+    tv.style.fontWeight = $('#t-peso').value; tv.style.letterSpacing = tr + 'em'; tv.style.textTransform = caps ? 'uppercase' : 'none';
+    $('#t-size-v').textContent = size + ' px'; $('#t-track-v').textContent = tr.toFixed(3) + ' em';
+  }
+  ['#t-fam', '#t-size', '#t-peso', '#t-track'].forEach(function (s) { $(s).addEventListener('input', tipo); });
+  $('#t-caps').addEventListener('click', function () { caps = !caps; this.setAttribute('aria-pressed', String(caps)); tipo(); });
+  tipo();
+
+  /* ---------- retícula ---------- */
+  var gd = $('.grid-demo'), ov = $('#overlay .cols12');
+  for (var i = 1; i <= 12; i++) { gd.insertAdjacentHTML('beforeend', '<span>' + i + '</span>'); ov.insertAdjacentHTML('beforeend', '<span></span>'); }
+  $('#reticula').addEventListener('click', function () { var on = $('#overlay').classList.toggle('on'); this.setAttribute('aria-pressed', String(on)); this.textContent = on ? 'Ocultar retícula' : 'Mostrar retícula'; });
+  $('#tema').addEventListener('click', function () { var on = document.body.classList.toggle('oscuro'); this.setAttribute('aria-pressed', String(on)); this.textContent = on ? 'Ver en fondo tiza' : 'Ver en fondo tinta'; });
+
+  /* ---------- movimiento ---------- */
+  $$('[data-replay]').forEach(function (b) { b.addEventListener('click', function () { var el = document.getElementById(b.dataset.replay); el.classList.remove('run'); void el.offsetWidth; el.classList.add('run'); }); });
+  if (!reduce) { $('#m-cursor').classList.add('run'); }
+
+  /* ---------- firma y prompt ---------- */
+  $('#copiar-firma').addEventListener('click', function () {
+    var html = $('#firma').innerHTML;
+    if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+      navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([$('#firma').innerText], { type: 'text/plain' }) })]).then(function () { toast('Firma copiada'); }, function () { copy(html, 'firma en HTML'); });
+    } else { copy(html, 'firma en HTML'); }
+  });
+  $('#copiar-prompt').addEventListener('click', function () { copy($('#prompt').textContent, 'prompt de marca'); });
+
+  /* ---------- índice activo y salto móvil ---------- */
+  var links = $$('#indice a'), salto = $('#salto');
+  links.forEach(function (a) { salto.add(new Option(a.textContent, a.getAttribute('href'))); });
+  salto.addEventListener('change', function () { location.hash = salto.value; });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { links.forEach(function (a) { a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + en.target.id)); }); salto.value = '#' + en.target.id; } });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    $$('main > section[id]').forEach(function (s) { io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+Logos de las organizaciones (franja "Organizaciones que han confiado...").
+Nombres: nestle, banrural, claro, telus, cdag, gobierno-gt, muni-guate, licorera,
+allied-global, solvo-global, efisa, impresos-mafer  (.svg, .png, .webp o .jpg)
+
+Dos formas de mostrarse:
+- Logo que ya trae el nombre (Nestlé, Banrural, Claro, TELUS, CDAG, Allied Global,
+  Solvo Global): se ve solo el logo.
+- Logo sin nombre (escudos de Gobierno y Municipalidad): se ve el nombre escrito
+  y el logo tenue detrás.
+Si agrega Licorera, Efisa o Impresos Mafer y su logo trae el nombre, en
+06-propuesta-c/capacitaciones.html agregue data-solo a su <li> (como en nestle).
+
+Fuentes: claro.svg, telus.svg, gobierno-gt.svg y muni-guate.svg son de dominio
+público en Wikimedia Commons. banrural.png es de Wikimedia Commons con licencia
+CC BY-SA 4.0 (pide atribución). nestle.png lo aportó usted.

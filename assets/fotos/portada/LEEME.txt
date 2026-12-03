@@ -1,0 +1,20 @@
+Fotos de la portada (fondo en movimiento). Las usa la página de Capacitaciones,
+y también la página principal si la carpeta "inicio" está vacía.
+
+Nombres: foto-1.jpg, foto-2.jpg, foto-3.jpg ... hasta foto-12 (también .jpeg, .webp o .png).
+La numeración no debe saltarse: si falta foto-2, no se lee foto-3.
+
+Cómo se ven: cada foto dura 5.5 segundos, se acerca despacio (8 %) con un leve
+desplazamiento y pasa a la siguiente con una disolvencia de 1.3 segundos.
+
+Recomendado:
+- Horizontales, 1920 x 1080 o más, en JPG de menos de 400 KB cada una.
+- Alterne fotos cerradas (Ariel hablando, un gesto) con planos abiertos
+  (escenario, público, sala de trabajo) para dar ritmo.
+- Fotos limpias, sin textos ni diapositivas legibles: compiten con el titular.
+- Lo importante de la foto, a la derecha o al centro: el texto va a la izquierda.
+
+Ajustes (en 06-propuesta-c/capacitaciones.html, en el div con data-fondo-fotos):
+  data-duracion="5500"    milisegundos que se ve cada foto (4500 a 6000 se ve bien)
+  data-transicion="1300"  milisegundos de la disolvencia (1000 a 1500)
+Zoom, desplazamiento y oscuridad del velo: al inicio de 06-propuesta-c/fondo-fotos.css.

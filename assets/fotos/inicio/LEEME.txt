@@ -1,0 +1,7 @@
+Fotos de la portada de la página principal (sitio.html), opcional.
+Si esta carpeta está vacía, la página principal usa las fotos de "portada".
+
+Mismas reglas que en la carpeta portada: foto-1.jpg, foto-2.jpg ... sin saltos,
+horizontales de 1920 x 1080 o más. En la página principal la tarjeta del caso
+va abajo a la derecha, así que conviene que lo importante quede al centro.
+Ajustes en 06-propuesta-c/sitio.html, en el div con data-fondo-fotos.

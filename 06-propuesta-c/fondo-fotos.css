@@ -1,0 +1,102 @@
+/* =====================================================================
+   Fondo de fotos en movimiento para la portada (hero)
+   HTML/CSS/JS puro. Lo usan sitio.html y capacitaciones.html.
+
+   Ajustes rápidos (en el elemento con data-fondo-fotos, o aquí):
+     --ff-izq   oscuridad del velo del lado del texto (0 a 1)
+     --ff-der   oscuridad del velo del lado opuesto  (0 a 1)
+     --ff-abajo oscuridad del velo en la parte de abajo (0 a 1)
+     --ff-zoom  cuánto se acerca cada foto (1.08 = 8 %)
+     --ff-paneo cuánto se desplaza cada foto mientras se acerca
+   La duración de cada foto y de la disolvencia se cambian en el HTML
+   con data-duracion y data-transicion (milisegundos).
+   ===================================================================== */
+
+[data-fondo-fotos] {
+  --ff-izq: .92;
+  --ff-der: .22;
+  --ff-abajo: .7;
+  --ff-zoom: 1.08;
+  --ff-paneo: 1.6%;
+}
+
+/* capa donde se apilan las fotos, detrás del texto */
+.ff-capa { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+
+/* cada foto: invisible hasta que le toca; la disolvencia es la transición de opacidad */
+.ff-foto {
+  position: absolute; inset: 0;
+  background-size: cover; background-position: center;
+  opacity: 0;
+  transition: opacity var(--ff-trans, 1300ms) ease-in-out;
+  transform: scale(1);
+  will-change: opacity, transform;
+  backface-visibility: hidden;
+}
+.ff-foto.activa { opacity: 1; z-index: 2; }
+.ff-foto.sale { z-index: 1; }
+
+/* Ken Burns: zoom lento y paneo leve. La foto que sale sigue moviéndose
+   mientras se desvanece, así no hay saltos al cambiar. */
+.ff-foto.activa, .ff-foto.sale { animation: ff-mov-a var(--ff-mov, 7000ms) linear forwards; }
+.ff-foto.m-b.activa, .ff-foto.m-b.sale { animation-name: ff-mov-b; }
+.ff-foto.m-c.activa, .ff-foto.m-c.sale { animation-name: ff-mov-c; }
+.ff-foto.m-d.activa, .ff-foto.m-d.sale { animation-name: ff-mov-d; }
+@keyframes ff-mov-a { from { transform: scale(1) translate3d(0, 0, 0); } to { transform: scale(var(--ff-zoom)) translate3d(calc(var(--ff-paneo) * -1), calc(var(--ff-paneo) * -.6), 0); } }
+@keyframes ff-mov-b { from { transform: scale(1) translate3d(0, 0, 0); } to { transform: scale(var(--ff-zoom)) translate3d(var(--ff-paneo), calc(var(--ff-paneo) * -.6), 0); } }
+@keyframes ff-mov-c { from { transform: scale(1) translate3d(0, 0, 0); } to { transform: scale(var(--ff-zoom)) translate3d(calc(var(--ff-paneo) * -1), calc(var(--ff-paneo) * .6), 0); } }
+@keyframes ff-mov-d { from { transform: scale(1) translate3d(0, 0, 0); } to { transform: scale(var(--ff-zoom)) translate3d(var(--ff-paneo), calc(var(--ff-paneo) * .6), 0); } }
+
+/* velo oscuro entre las fotos y el texto: aparece cuando hay fotos */
+.ff-velo {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(33,43,55,var(--ff-izq)) 0%, rgba(33,43,55,calc(var(--ff-izq) * .76)) 40%, rgba(33,43,55,var(--ff-der)) 100%),
+    linear-gradient(0deg, rgba(33,43,55,var(--ff-abajo)) 0%, rgba(33,43,55,0) 48%);
+  opacity: 0; transition: opacity 1.2s ease;
+}
+.ff-con-fotos .ff-velo { opacity: 1; }
+
+/* el fondo ilustrado se retira cuando llegan las fotos */
+.ff-respaldo { transition: opacity 1.2s ease; }
+.ff-con-fotos .ff-respaldo { opacity: 0; }
+
+/* controles: barras de progreso y pausa */
+/* discretos: líneas finas al pie de la portada; se aclaran al pasar el mouse o con el teclado */
+.ff-ctrl { position: absolute; z-index: 3; right: clamp(12px, 3vw, 40px); bottom: 4px; display: flex; gap: 0; align-items: center; opacity: .6; transition: opacity .3s ease; }
+[data-fondo-fotos]:hover .ff-ctrl, .ff-ctrl:focus-within, .ff-pausado .ff-ctrl { opacity: 1; }
+.ff-ctrl[hidden] { display: none; }
+.ff-punto { width: 30px; height: 44px; border: 0; padding: 0; background: transparent; cursor: pointer; display: grid; place-items: center; }
+.ff-punto i { display: block; width: 22px; height: 2px; border-radius: 1px; background: rgba(255,255,255,.3); overflow: hidden; position: relative; transition: height .2s ease; }
+.ff-punto:hover i { height: 4px; }
+.ff-punto i::after { content: ""; position: absolute; inset: 0; background: #fff; transform: scaleX(0); transform-origin: left; }
+.ff-punto[aria-current="true"] i::after { animation: ff-barra var(--ff-dur, 5500ms) linear forwards; }
+@keyframes ff-barra { to { transform: scaleX(1); } }
+.ff-pausado .ff-punto[aria-current="true"] i { background: rgba(255,255,255,.75); }
+.ff-pausa { width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: #fff; display: grid; place-items: center; cursor: pointer; opacity: .8; }
+.ff-pausa:hover { opacity: 1; background: rgba(255,255,255,.1); }
+.ff-pausa:focus-visible, .ff-punto:focus-visible { outline: 2px solid #5BFFE6; outline-offset: -4px; border-radius: 8px; }
+.ff-pausa svg { width: 12px; height: 12px; }
+.ff-pausa .r { display: none; }
+.ff-pausa[aria-pressed="true"] .p { display: none; }
+.ff-pausa[aria-pressed="true"] .r { display: block; }
+
+/* pausa: se congela el movimiento y la barra */
+.ff-pausado .ff-foto, .ff-pausado .ff-punto i::after, .ff-pausado .ff-respaldo, .ff-pausado .ff-respaldo * { animation-play-state: paused !important; }
+
+@media (max-width: 620px) {
+  /* en celular el texto ocupa todo el ancho: velo parejo */
+  [data-fondo-fotos] { --ff-der: .62; }
+  .ff-ctrl { right: 8px; bottom: 0; }
+  .ff-con-fotos { padding-bottom: 36px; }
+}
+
+/* Movimiento reducido: sin zoom ni paneo; las fotos siguen cambiando
+   con una disolvencia suave (más fuerte que la regla global de la página). */
+@media (prefers-reduced-motion: reduce) {
+  .ff-foto { transition: opacity 1.6s ease-in-out !important; }
+  .ff-velo, .ff-respaldo { transition: opacity 1.2s ease !important; }
+  .ff-foto.activa, .ff-foto.sale { animation: none !important; transform: none; }
+  .ff-punto i::after { display: none; }
+  .ff-punto[aria-current="true"] i { background: #fff; }
+}

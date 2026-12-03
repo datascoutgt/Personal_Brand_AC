@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>signal_ia · la IA, explicada antes de venderla</title>
+<meta name="description" content="Consultoría y capacitación en inteligencia artificial y datos para empresas de Guatemala. Le explicamos cada paso en la pizarra antes de construirlo.">
+<meta name="theme-color" content="#F5F6F4">
+<link rel="icon" href="../../assets/logos/propuesta-b_app-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/fonts.css">
+<style>
+  :root {
+    --pizarra: #F5F6F4; --papel: #FFFFFF; --marcador: #111312; --texto-2: #4A504D; --linea: #DCDFDB;
+    --jade: #0E6B57; --jade-osc: #0A4F40; --jade-claro: #7FD6BE;
+    --display: "Futura PT", "Futura", "Jost", sans-serif;
+    --text: "Inter", system-ui, sans-serif;
+    --gutter: clamp(20px, 5vw, 80px);
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --r: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--text); font-size: 1.0625rem; line-height: 1.6; color: var(--marcador); background: var(--pizarra); -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--jade-claro); color: var(--marcador); }
+  :focus-visible { outline: 3px solid var(--jade); outline-offset: 3px; border-radius: 4px; }
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1.5px; text-decoration-color: var(--jade); }
+  .wrap { width: 100%; max-width: 1360px; margin-inline: auto; padding-inline: var(--gutter); }
+  .sec { padding-block: clamp(80px, 11vh, 140px); }
+  .h1, .h2, .h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.03em; text-transform: lowercase; text-wrap: balance; }
+  .h1 { font-size: clamp(3rem, 6.6vw, 6rem); line-height: 0.98; }
+  .h2 { font-size: clamp(2.2rem, 4.4vw, 4rem); line-height: 1; }
+  .h3 { font-size: clamp(1.3rem, 1.8vw, 1.6rem); line-height: 1.1; letter-spacing: -0.02em; }
+  .sub { color: var(--texto-2); max-width: 54ch; font-size: 1.125rem; }
+  .resalta { background: linear-gradient(transparent 58%, var(--jade-claro) 58%, var(--jade-claro) 92%, transparent 92%); padding-inline: 0.06em; }
+
+  .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 24px; border-radius: 999px; font: 600 1rem/1 var(--text); text-decoration: none; cursor: pointer; border: 2px solid var(--jade); background: var(--jade); color: #fff; transition: background-color .2s var(--ease), border-color .2s var(--ease), transform .15s var(--ease); }
+  .btn:hover { background: var(--jade-osc); border-color: var(--jade-osc); }
+  .btn:active { transform: scale(0.97); }
+  .btn.sec-btn { background: transparent; color: var(--marcador); border-color: var(--marcador); }
+  .btn.sec-btn:hover { background: var(--marcador); color: var(--pizarra); }
+  .btn svg { width: 18px; height: 18px; }
+
+  /* trazo de marcador */
+  .trazo path, .trazo ellipse, .trazo rect, .trazo line { stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .js .dib .trazo path, .js .dib .trazo ellipse, .js .dib .trazo rect, .js .dib .trazo line { stroke-dashoffset: 1; }
+  .js .dib.ver .trazo path, .js .dib.ver .trazo ellipse, .js .dib.ver .trazo rect, .js .dib.ver .trazo line { stroke-dashoffset: 0; transition: stroke-dashoffset .9s var(--ease) calc(var(--i, 0) * 0.28s); }
+  .js .dib .rot { opacity: 0; transform: translateY(4px); }
+  .js .dib.ver .rot { opacity: 1; transform: none; transition: opacity .5s var(--ease) calc(var(--i, 0) * 0.28s + .2s), transform .5s var(--ease) calc(var(--i, 0) * 0.28s + .2s); }
+
+  /* header */
+  .top { position: sticky; top: 0; z-index: 20; background: rgba(245,246,244,.92); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--linea); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 24px; }
+  .top .logo img { height: 34px; width: auto; }
+  .nav { display: flex; align-items: center; gap: 28px; }
+  .nav a:not(.btn) { font-weight: 500; text-decoration: none; padding-block: 6px; background: linear-gradient(var(--jade), var(--jade)) left bottom / 0 2px no-repeat; transition: background-size .25s var(--ease); }
+  .nav a:not(.btn):hover { background-size: 100% 2px; }
+  .nav .btn { min-height: 44px; padding: 0 20px; font-size: 0.9375rem; }
+
+  /* hero */
+  .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: center; padding-block: clamp(56px, 10vh, 120px); min-height: calc(100svh - 77px); }
+  .hero h1 { position: relative; }
+  .hero h1 .circ { position: relative; display: inline-block; }
+  .hero h1 .circ svg { position: absolute; left: -7%; top: -6%; width: 114%; height: 118%; max-width: none; overflow: visible; pointer-events: none; }
+  .hero .sub { margin-top: 28px; }
+  .hero .acc { margin-top: 36px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero .firma { margin-top: 40px; font-size: 0.9375rem; color: var(--texto-2); display: flex; align-items: center; gap: 12px; }
+  .hero .firma i { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--jade); display: grid; place-items: center; font-style: normal; font-family: var(--display); font-weight: 700; font-size: 0.8125rem; color: var(--jade); }
+  .pizarra { background: var(--papel); border: 1px solid var(--linea); border-radius: var(--r); padding: clamp(20px, 3vw, 40px); box-shadow: 0 1px 0 rgba(17,19,18,.04), 0 24px 48px -24px rgba(17,19,18,.18); }
+  .pizarra figcaption { margin-top: 16px; display: flex; justify-content: space-between; gap: 16px; font-size: 0.875rem; color: var(--texto-2); border-top: 1px dashed var(--linea); padding-top: 14px; }
+  .pizarra svg text { font-family: var(--text); }
+
+  /* en simple */
+  .simple { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+  .simple .izq { display: grid; gap: 24px; position: sticky; top: 110px; }
+  .terminos { display: flex; flex-wrap: wrap; gap: 8px; }
+  .terminos button { font: 600 0.9375rem/1 var(--text); padding: 12px 18px; min-height: 44px; border-radius: 999px; border: 1.5px solid var(--marcador); background: transparent; color: var(--marcador); cursor: pointer; transition: background-color .2s var(--ease), color .2s var(--ease); }
+  .terminos button:hover { background: #E8EBE7; }
+  .terminos button[aria-selected="true"] { background: var(--marcador); color: var(--pizarra); }
+  .explica { display: grid; gap: 20px; }
+  .explica .def { font-family: var(--display); font-weight: 500; font-size: clamp(1.4rem, 2.2vw, 2rem); line-height: 1.25; letter-spacing: -0.01em; }
+  .explica .ej { border-top: 1px dashed var(--linea); padding-top: 16px; color: var(--texto-2); }
+  .explica .ej b { color: var(--jade); font-weight: 600; display: block; font-size: 0.875rem; margin-bottom: 4px; }
+
+  /* servicios */
+  .serv-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: end; margin-bottom: 56px; }
+  .serv { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(32px, 5vw, 80px); }
+  .serv li { padding: 28px 0; border-top: 1.5px solid var(--marcador); display: grid; gap: 10px; align-content: start; }
+  .serv li p { color: var(--texto-2); }
+  .serv li .aprende { font-size: 0.9375rem; color: var(--marcador); }
+  .serv li .aprende b { color: var(--jade); font-weight: 600; }
+
+  /* casos */
+  .casos-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 48px; }
+  .casos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .caso { background: var(--papel); border: 1px solid var(--linea); border-radius: var(--r); padding: clamp(24px, 3vw, 36px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 28px; }
+  .caso .sector { grid-column: 1 / -1; font-family: var(--display); font-weight: 700; font-size: 1.25rem; letter-spacing: -0.01em; text-transform: lowercase; display: flex; justify-content: space-between; align-items: baseline; }
+  .caso .sector small { font-family: var(--text); font-weight: 500; font-size: 0.8125rem; color: var(--texto-2); text-transform: none; }
+  .caso dl { display: grid; gap: 4px; }
+  .caso dt { font-size: 0.8125rem; font-weight: 600; color: var(--texto-2); }
+  .caso dd { font-size: 0.9875rem; }
+  .caso .res { grid-column: 1 / -1; border-top: 1px dashed var(--linea); padding-top: 18px; font-family: var(--display); font-weight: 700; font-size: clamp(1.6rem, 2.6vw, 2.3rem); letter-spacing: -0.02em; line-height: 1.1; }
+
+  /* pasos */
+  .pasos { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; position: relative; }
+  .pasos li { display: grid; gap: 12px; align-content: start; }
+  .pasos .num { width: 64px; height: 64px; position: relative; display: grid; place-items: center; font-family: var(--display); font-weight: 700; font-size: 1.6rem; }
+  .pasos .num svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .pasos p { color: var(--texto-2); font-size: 0.975rem; }
+  .pasos .lleva { font-size: 0.875rem; color: var(--marcador); border-top: 1px dashed var(--linea); padding-top: 10px; }
+  .pasos .lleva b { color: var(--jade); }
+
+  /* capacitación */
+  .cap { background: var(--jade); color: #fff; border-radius: calc(var(--r) * 2); padding: clamp(40px, 6vw, 88px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 80px); }
+  .cap ::selection { background: #fff; color: var(--jade); }
+  .cap .sub { color: #DDF2EC; }
+  .cap ul { list-style: none; }
+  .cap li { padding: 22px 0; border-top: 1px solid rgba(255,255,255,.35); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 24px; }
+  .cap li:last-child { border-bottom: 1px solid rgba(255,255,255,.35); }
+  .cap li b { font-family: var(--display); font-weight: 700; font-size: 1.35rem; letter-spacing: -0.01em; text-transform: lowercase; }
+  .cap li span { color: #DDF2EC; font-size: 0.9375rem; grid-column: 1; }
+  .cap li em { font-style: normal; font-size: 0.875rem; font-weight: 600; grid-row: 1; grid-column: 2; align-self: center; border: 1.5px solid #fff; border-radius: 999px; padding: 6px 14px; }
+  .cap .btn { background: #fff; color: var(--jade); border-color: #fff; margin-top: 32px; }
+  .cap .btn:hover { background: var(--jade-claro); border-color: var(--jade-claro); color: var(--marcador); }
+  .cap :focus-visible { outline-color: #fff; }
+
+  /* quién */
+  .quien { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+  .retrato { aspect-ratio: 1; border-radius: 50%; background: var(--papel); border: 1px solid var(--linea); display: grid; place-items: center; position: relative; max-width: 440px; width: 100%; justify-self: center; }
+  .retrato img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+  .retrato .ini { font-family: var(--display); font-weight: 700; font-size: clamp(4rem, 9vw, 8rem); color: #E2E5E1; letter-spacing: -0.03em; }
+  .retrato svg { position: absolute; left: -5%; top: -5%; width: 110%; height: 110%; max-width: none; overflow: visible; }
+  .quien .txt { display: grid; gap: 22px; }
+  .quien .txt p { color: var(--texto-2); max-width: 56ch; font-size: 1.125rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips span { border: 1.5px solid var(--marcador); border-radius: 999px; padding: 8px 14px; font-size: 0.875rem; font-weight: 600; }
+
+  /* sesión */
+  .sesion { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+  .sesion .izq { display: grid; gap: 24px; }
+  .sesion ol { list-style: none; display: grid; gap: 14px; counter-reset: p; }
+  .sesion ol li { counter-increment: p; display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: start; color: var(--texto-2); }
+  .sesion ol li::before { content: counter(p); width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--jade); color: var(--jade); display: grid; place-items: center; font-weight: 700; font-size: 0.875rem; }
+  form.f { background: var(--papel); border: 1px solid var(--linea); border-radius: var(--r); padding: clamp(24px, 3.4vw, 44px); display: grid; grid-template-columns: 1fr 1fr; gap: 20px; box-shadow: 0 24px 48px -28px rgba(17,19,18,.2); }
+  .campo { display: grid; gap: 6px; }
+  .campo.full { grid-column: 1 / -1; }
+  .campo label { font-size: 0.9375rem; font-weight: 600; }
+  .campo input, .campo select, .campo textarea { font: inherit; color: var(--marcador); background: var(--pizarra); border: 1.5px solid #C9CEC8; border-radius: 10px; padding: 12px 14px; min-height: 50px; width: 100%; caret-color: var(--jade); transition: border-color .2s, box-shadow .2s; }
+  .campo textarea { min-height: 110px; resize: vertical; }
+  .campo select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230E6B57' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; background-size: 12px; padding-right: 40px; }
+  .campo input::placeholder, .campo textarea::placeholder { color: #6A706C; }
+  .campo input:focus, .campo select:focus, .campo textarea:focus { outline: none; border-color: var(--jade); box-shadow: 0 0 0 3px rgba(14,107,87,.18); }
+  .campo [aria-invalid="true"] { border-color: #A4262C; }
+  .campo .err { font-size: 0.8125rem; color: #A4262C; min-height: 1.1em; }
+  .f .envio { grid-column: 1 / -1; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin-top: 4px; }
+  .f .envio small { color: var(--texto-2); font-size: 0.875rem; }
+
+  footer { background: var(--marcador); color: #E8EBE7; padding-block: 64px 36px; }
+  footer .g { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 32px; }
+  footer .g > img { width: min(100%, 340px); height: auto; }
+  footer .col { display: grid; gap: 8px; align-content: start; font-size: 0.9375rem; }
+  footer .col b { color: var(--jade-claro); font-weight: 600; font-size: 0.875rem; margin-bottom: 4px; }
+  footer .col a { text-decoration: none; }
+  footer .col a:hover { text-decoration: underline; text-decoration-color: var(--jade-claro); }
+  footer .legal { margin-top: 56px; padding-top: 20px; border-top: 1px solid #2B302D; display: flex; justify-content: space-between; gap: 16px; font-size: 0.875rem; color: #A9B0AB; flex-wrap: wrap; }
+  footer :focus-visible { outline-color: var(--jade-claro); }
+
+  @media (max-width: 980px) {
+    .nav a:not(.btn) { display: none; }
+    .hero, .simple, .serv-head, .quien, .sesion, .cap { grid-template-columns: 1fr; }
+    .simple .izq { position: static; }
+    .casos { grid-template-columns: 1fr; }
+    .pasos { grid-template-columns: 1fr 1fr; row-gap: 40px; }
+    footer .g { grid-template-columns: 1fr 1fr; }
+    footer .g > img { grid-column: 1 / -1; }
+  }
+  @media (max-width: 620px) {
+    .top .logo img { height: 28px; }
+    .serv { grid-template-columns: 1fr; }
+    .caso { grid-template-columns: 1fr; }
+    .pasos { grid-template-columns: 1fr; }
+    form.f { grid-template-columns: 1fr; }
+    .cap li { grid-template-columns: 1fr; } .cap li em { grid-row: auto; grid-column: 1; justify-self: start; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    .js .dib .trazo path, .js .dib .trazo ellipse, .js .dib .trazo rect, .js .dib .trazo line { stroke-dashoffset: 0; }
+    .js .dib .rot { opacity: 1; transform: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');</script>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="signal_ia, inicio"><img src="../../assets/logos/propuesta-b_wordmark.svg" alt="signal_ia"></a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#en-simple">En simple</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#casos">Casos</a>
+      <a href="#capacitacion">Capacitación</a>
+      <a class="btn" href="#sesion">Agendar sesión</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="wrap hero">
+    <div class="dib" id="hero-txt">
+      <h1 class="h1">la ia, <span class="circ">explicada<svg class="trazo" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" style="--i:1" d="M30 70C10 50 30 14 140 10s160 12 152 44-120 44-206 36S8 60 44 30" fill="none" stroke="#0E6B57" stroke-width="3" stroke-linecap="round"/></svg></span> antes de venderla.</h1>
+      <p class="sub">Consultoría y capacitación en inteligencia artificial y datos para empresas de Guatemala. Le mostramos en la pizarra qué resolvemos, con qué datos y cómo lo vamos a medir.</p>
+      <div class="acc">
+        <a class="btn" href="#sesion">Agendar una sesión de pizarra <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 5l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn sec-btn" href="#en-simple">Ver cómo explicamos</a>
+      </div>
+      <p class="firma"><i aria-hidden="true">AC</i>Ariel Chitay, docente universitario y AWS Community Builder</p>
+    </div>
+    <figure class="pizarra dib" id="hero-board">
+      <svg viewBox="0 0 520 380" role="img" aria-labelledby="diag-t">
+        <title id="diag-t">Diagrama: problema, datos y modelo llevan a un resultado medido.</title>
+        <g class="trazo" fill="none" stroke="#111312" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect pathLength="1" style="--i:0" x="16" y="40" width="140" height="74" rx="10"/>
+          <path pathLength="1" style="--i:1" d="M160 77h34m-10-9 10 9-10 9"/>
+          <rect pathLength="1" style="--i:1" x="196" y="40" width="130" height="74" rx="10"/>
+          <path pathLength="1" style="--i:2" d="M330 77h34m-10-9 10 9-10 9"/>
+          <rect pathLength="1" style="--i:2" x="366" y="40" width="138" height="74" rx="10"/>
+          <path pathLength="1" style="--i:3" d="M435 118v96m-9-12 9 12 9-12"/>
+        </g>
+        <g class="trazo"><ellipse pathLength="1" style="--i:4" cx="435" cy="282" rx="78" ry="52" fill="none" stroke="#0E6B57" stroke-width="3.5" stroke-linecap="round"/></g>
+        <g font-size="17" fill="#111312">
+          <text class="rot" style="--i:0" x="86" y="83" text-anchor="middle" font-weight="600">Problema</text>
+          <text class="rot" style="--i:1" x="261" y="83" text-anchor="middle" font-weight="600">Datos</text>
+          <text class="rot" style="--i:2" x="435" y="83" text-anchor="middle" font-weight="600">Modelo</text>
+          <text class="rot" style="--i:4" x="435" y="277" text-anchor="middle" font-weight="700" font-size="19">Resultado</text>
+          <text class="rot" style="--i:4" x="435" y="300" text-anchor="middle" font-size="14" fill="#0E6B57" font-weight="600">medido</text>
+        </g>
+        <g font-size="14" fill="#4A504D">
+          <text class="rot" style="--i:0" x="16" y="146">«Cerramos el mes</text>
+          <text class="rot" style="--i:0" x="16" y="166">en seis días»</text>
+          <text class="rot" style="--i:1" x="196" y="146">Ventas, ERP,</text>
+          <text class="rot" style="--i:1" x="196" y="166">hojas de cálculo</text>
+          <text class="rot" style="--i:3" x="16" y="282">Antes de construir,</text>
+          <text class="rot" style="--i:3" x="16" y="302">acordamos esta cifra.</text>
+        </g>
+      </svg>
+      <figcaption><span>Así empieza cada proyecto: en una pizarra, con su equipo.</span><span>1 de 4</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="sec" id="en-simple" style="background:var(--papel)" aria-labelledby="h-simple">
+    <div class="wrap simple">
+      <div class="izq">
+        <h2 class="h2" id="h-simple">en simple</h2>
+        <p class="sub">Las palabras que más escucha sobre IA, explicadas como se las explicaríamos en una reunión. Elija una.</p>
+        <div class="terminos" role="tablist" aria-label="Términos">
+          <button role="tab" aria-selected="true" aria-controls="explica" data-t="agente">agente de IA</button>
+          <button role="tab" aria-selected="false" aria-controls="explica" data-t="dashboard">dashboard</button>
+          <button role="tab" aria-selected="false" aria-controls="explica" data-t="rag">RAG</button>
+          <button role="tab" aria-selected="false" aria-controls="explica" data-t="ml">machine learning</button>
+          <button role="tab" aria-selected="false" aria-controls="explica" data-t="pipeline">pipeline</button>
+        </div>
+      </div>
+      <div class="pizarra explica" id="explica" role="tabpanel" aria-live="polite">
+        <p class="def" id="ex-def">Un asistente que responde a sus clientes a las 3 de la mañana con la información de su catálogo.</p>
+        <div class="dib ver" id="ex-dib">
+          <svg viewBox="0 0 520 150" aria-hidden="true">
+            <g class="trazo" fill="none" stroke="#111312" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect pathLength="1" style="--i:0" x="8" y="30" width="140" height="70" rx="10"/>
+              <path pathLength="1" style="--i:1" d="M152 65h40m-10-9 10 9-10 9"/>
+              <rect pathLength="1" style="--i:1" x="196" y="30" width="140" height="70" rx="10"/>
+              <path pathLength="1" style="--i:2" d="M340 65h40m-10-9 10 9-10 9"/>
+            </g>
+            <g class="trazo"><ellipse pathLength="1" style="--i:3" cx="446" cy="65" rx="66" ry="44" fill="none" stroke="#0E6B57" stroke-width="3.5"/></g>
+            <g font-size="16" font-weight="600" fill="#111312" text-anchor="middle">
+              <text class="rot" style="--i:0" x="78" y="70" id="ex-a">Pregunta</text>
+              <text class="rot" style="--i:1" x="266" y="70" id="ex-b">Su catálogo</text>
+              <text class="rot" style="--i:3" x="446" y="70" id="ex-c">Respuesta</text>
+            </g>
+          </svg>
+        </div>
+        <p class="ej" id="ex-ej"><b>En su empresa</b>Un cliente escribe por WhatsApp a medianoche y recibe precio, existencias y tiempo de entrega sin esperar al lunes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="servicios" aria-labelledby="h-serv">
+    <div class="wrap">
+      <div class="serv-head"><h2 class="h2" id="h-serv">lo que dejamos funcionando</h2><p class="sub">Siete servicios. En todos, su equipo aprende a operar lo que construimos.</p></div>
+      <ul class="serv">
+        <li><h3 class="h3">consultoría estratégica</h3><p>Qué conviene hacer primero con IA en su empresa, ordenado por retorno.</p><p class="aprende"><b>Su equipo aprende:</b> a evaluar un caso de uso antes de pagarlo.</p></li>
+        <li><h3 class="h3">reportería y dashboards</h3><p>Los números de cada lunes en una sola pantalla, en Power BI o Tableau.</p><p class="aprende"><b>Su equipo aprende:</b> a actualizar y leer sus propios tableros.</p></li>
+        <li><h3 class="h3">automatizaciones y agentes</h3><p>Las tareas repetitivas las hace un agente; su gente decide.</p><p class="aprende"><b>Su equipo aprende:</b> a supervisar y ajustar al agente.</p></li>
+        <li><h3 class="h3">modelos de machine learning</h3><p>Pronósticos y clasificaciones funcionando en su nube, Azure o AWS.</p><p class="aprende"><b>Su equipo aprende:</b> a saber cuándo el modelo se equivoca.</p></li>
+        <li><h3 class="h3">ia generativa</h3><p>Asistentes que responden con la información de su empresa, no con la de internet.</p><p class="aprende"><b>Su equipo aprende:</b> a cargar y cuidar esa información.</p></li>
+        <li><h3 class="h3">información para decidir</h3><p>Reportes de datos de su sector, explicados para su junta directiva.</p><p class="aprende"><b>Su equipo aprende:</b> a usar los datos en la reunión, no después.</p></li>
+        <li><h3 class="h3">capacitación y upskilling</h3><p>Talleres y programas para que la IA no dependa de un proveedor.</p><p class="aprende"><b>Su equipo aprende:</b> a operar y mejorar sus propias soluciones.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="casos" style="background:#ECEFEB" aria-labelledby="h-casos">
+    <div class="wrap">
+      <div class="casos-head"><h2 class="h2" id="h-casos">antes y después</h2><p class="sub">Cuatro proyectos contados como se los contaríamos a usted: qué pasaba, qué hicimos y qué cambió.</p></div>
+      <div class="casos">
+        <article class="caso"><p class="sector">banca <small>SQL y Power BI</small></p><dl><dt>Antes</dt><dd>Más de 200 reportes dispersos que nadie terminaba de leer.</dd></dl><dl><dt>Hicimos</dt><dd>Una sola plataforma para la alta gerencia.</dd></dl><p class="res"><span class="resalta">85% menos tiempo</span> armando reportes</p></article>
+        <article class="caso"><p class="sector">retail <small>RAG en AWS</small></p><dl><dt>Antes</dt><dd>El equipo respondía las mismas consultas todo el día.</dd></dl><dl><dt>Hicimos</dt><dd>Un agente que responde con el catálogo y las políticas.</dd></dl><p class="res"><span class="resalta">68% de tickets</span> resueltos solos</p></article>
+        <article class="caso"><p class="sector">manufactura <small>Azure ML</small></p><dl><dt>Antes</dt><dd>La demanda por producto y región se adivinaba.</dd></dl><dl><dt>Hicimos</dt><dd>Un pronóstico conectado al ERP.</dd></dl><p class="res"><span class="resalta">22% menos quiebres</span> de stock</p></article>
+        <article class="caso"><p class="sector">bpo <small>NLP y speech</small></p><dl><dt>Antes</dt><dd>Solo se revisaba una muestra pequeña de llamadas.</dd></dl><dl><dt>Hicimos</dt><dd>Transcripción y análisis de sentimiento de cada llamada.</dd></dl><p class="res"><span class="resalta">31% mejor</span> calificación de calidad</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-pasos">
+    <div class="wrap">
+      <div class="casos-head"><h2 class="h2" id="h-pasos">cómo trabajamos</h2><p class="sub">Cuatro pasos. En cada uno usted sabe qué se hizo y qué sigue.</p></div>
+      <ol class="pasos dib" id="pasos">
+        <li><span class="num"><svg class="trazo" viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" style="--i:0" d="M32 4C14 4 4 16 5 33s14 27 29 26 26-12 25-28S46 5 28 6" fill="none" stroke="#0E6B57" stroke-width="2.5" stroke-linecap="round"/></svg>1</span><h3 class="h3">pizarra</h3><p>Entendemos el problema con su equipo y lo dibujamos.</p><p class="lleva"><b>Se lleva:</b> el diagrama y la cifra a mover.</p></li>
+        <li><span class="num"><svg class="trazo" viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" style="--i:1" d="M32 4C14 4 4 16 5 33s14 27 29 26 26-12 25-28S46 5 28 6" fill="none" stroke="#0E6B57" stroke-width="2.5" stroke-linecap="round"/></svg>2</span><h3 class="h3">piloto</h3><p>Lo probamos con sus datos reales, en pequeño.</p><p class="lleva"><b>Se lleva:</b> el resultado frente a cómo estaba.</p></li>
+        <li><span class="num"><svg class="trazo" viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" style="--i:2" d="M32 4C14 4 4 16 5 33s14 27 29 26 26-12 25-28S46 5 28 6" fill="none" stroke="#0E6B57" stroke-width="2.5" stroke-linecap="round"/></svg>3</span><h3 class="h3">puesta en marcha</h3><p>Lo dejamos funcionando en su nube, documentado.</p><p class="lleva"><b>Se lleva:</b> la solución operando y su tablero.</p></li>
+        <li><span class="num"><svg class="trazo" viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" style="--i:3" d="M32 4C14 4 4 16 5 33s14 27 29 26 26-12 25-28S46 5 28 6" fill="none" stroke="#0E6B57" stroke-width="2.5" stroke-linecap="round"/></svg>4</span><h3 class="h3">su equipo lo opera</h3><p>Capacitamos a quienes lo van a usar todos los días.</p><p class="lleva"><b>Se lleva:</b> un equipo que no depende de nosotros.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap" id="capacitacion" aria-labelledby="h-cap" style="padding-bottom:clamp(80px,11vh,140px)">
+    <div class="cap">
+      <div>
+        <h2 class="h2" id="h-cap">su equipo, capaz de operarlo</h2>
+        <p class="sub" style="margin-top:20px">La IA que nadie en su empresa entiende se apaga cuando se va el proveedor. Por eso enseñamos.</p>
+        <a class="btn" href="#sesion">Consultar un programa</a>
+      </div>
+      <ul>
+        <li><b>taller para gerencia</b><span>Qué puede y qué no puede hacer la IA en su industria.</span><em>Gerencia</em></li>
+        <li><b>programa para equipos</b><span>Datos, dashboards y automatización con casos de su empresa.</span><em>Equipos</em></li>
+        <li><b>acompañamiento</b><span>Su equipo construye; nosotros revisamos a su lado.</span><em>Proyecto</em></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" style="background:var(--papel)" aria-labelledby="h-quien">
+    <div class="wrap quien">
+      <div class="retrato dib" id="retrato"><span class="ini" aria-hidden="true">ac</span><svg class="trazo" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" style="--i:0" d="M50 3C22 3 4 22 4 50s20 47 47 46 45-20 45-47S74 4 44 5" fill="none" stroke="#0E6B57" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+      <div class="txt">
+        <h2 class="h2" id="h-quien">quién le explica</h2>
+        <p>Ariel Chitay es docente universitario y AWS Community Builder. Desde hace más de cinco años lidera equipos y soluciones de IA y analítica en Guatemala, Colombia y Estados Unidos. Enseñar es parte de cómo trabaja: cada proyecto termina con su equipo capaz de operarlo.</p>
+        <div class="chips"><span>MSc Ciencia de Datos, U. Galileo</span><span>MicroMasters MITx</span><span>AWS Community Builder</span><span>Docente universitario</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="sesion" aria-labelledby="h-sesion">
+    <div class="wrap sesion">
+      <div class="izq">
+        <h2 class="h2" id="h-sesion">agende una sesión de pizarra</h2>
+        <p class="sub">Una conversación con Ariel sobre un problema concreto de su empresa.</p>
+        <ol>
+          <li>Usted nos cuenta qué le quita tiempo o dinero.</li>
+          <li>Lo dibujamos juntos: problema, datos, resultado.</li>
+          <li>Se lleva el diagrama, aunque no trabajemos juntos.</li>
+        </ol>
+      </div>
+      <form class="f" id="form" novalidate>
+        <div class="campo"><label for="nombre">Su nombre</label><input id="nombre" name="nombre" autocomplete="name" required><span class="err" id="e-nombre" aria-live="polite"></span></div>
+        <div class="campo"><label for="empresa">Empresa</label><input id="empresa" name="empresa" autocomplete="organization" required><span class="err" id="e-empresa" aria-live="polite"></span></div>
+        <div class="campo"><label for="tam">Tamaño del equipo</label><select id="tam" name="tam"><option>1 a 10 personas</option><option>11 a 50 personas</option><option>51 a 200 personas</option><option>Más de 200 personas</option></select></div>
+        <div class="campo"><label for="tema">Tema</label><select id="tema" name="tema"><option>Aún no lo sé</option><option>Reportería y dashboards</option><option>Automatización y agentes</option><option>IA generativa</option><option>Machine learning</option><option>Capacitación</option><option>Información para decidir</option></select></div>
+        <div class="campo full"><label for="problema">¿Qué le quita tiempo o dinero?</label><textarea id="problema" name="problema" placeholder="Por ejemplo: respondemos las mismas preguntas de clientes todo el día."></textarea></div>
+        <div class="envio"><button class="btn" type="submit">Enviar por WhatsApp</button><small>O escriba a <a href="mailto:arielchitay91@gmail.com">arielchitay91@gmail.com</a></small></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="g">
+      <img src="../../assets/logos/propuesta-b_wordmark_marcador.svg" alt="signal_ia">
+      <div class="col"><b>Sitio</b><a href="#en-simple">En simple</a><a href="#servicios">Servicios</a><a href="#casos">Casos</a></div>
+      <div class="col"><b>Contacto</b><a href="https://wa.me/50255876483">WhatsApp</a><a href="mailto:arielchitay91@gmail.com">Correo</a></div>
+      <div class="col"><b>Redes</b><a href="https://www.linkedin.com/in/ariel-chitay-3953a1128">LinkedIn</a><a href="https://www.instagram.com/datascoutgt">Instagram</a></div>
+    </div>
+    <div class="legal"><span>signal_ia · Ciudad de Guatemala</span><span>La IA, explicada antes de venderla.</span></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // trazos: se dibujan al entrar en pantalla
+  var dibs = document.querySelectorAll('.dib:not(.ver)');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('ver'); io.unobserve(e.target); } });
+    }, { threshold: 0.35 });
+    dibs.forEach(function (d) { io.observe(d); });
+  } else { dibs.forEach(function (d) { d.classList.add('ver'); }); }
+
+  // en simple
+  var T = {
+    agente: { def: 'Un asistente que responde a sus clientes a las 3 de la mañana con la información de su catálogo.', a: 'Pregunta', b: 'Su catálogo', c: 'Respuesta', ej: 'Un cliente escribe por WhatsApp a medianoche y recibe precio, existencias y tiempo de entrega sin esperar al lunes.' },
+    dashboard: { def: 'La respuesta a una pregunta que usted se hace cada lunes, siempre actualizada en una pantalla.', a: 'Sus sistemas', b: 'Un modelo', c: 'Una pantalla', ej: 'El gerente abre el teléfono y ve ventas por tienda de ayer, sin pedirle a nadie un Excel.' },
+    rag: { def: 'Una forma de que la IA conteste usando sus documentos y no lo que encontró en internet.', a: 'Pregunta', b: 'Sus documentos', c: 'Respuesta citada', ej: 'Recursos humanos pregunta por la política de vacaciones y la respuesta cita el reglamento interno.' },
+    ml: { def: 'Un programa que aprende de su historial para anticipar lo que probablemente pasará.', a: 'Su historial', b: 'Patrones', c: 'Pronóstico', ej: 'Compras sabe cuánto pedir de cada producto el próximo mes, por región.' },
+    pipeline: { def: 'La tubería que mueve sus datos todos los días del sistema donde nacen al lugar donde se usan.', a: 'ERP y ventas', b: 'Limpieza', c: 'Datos listos', ej: 'A las 6 de la mañana los números de ayer ya están cuadrados y listos para el reporte.' }
+  };
+  var tabs = document.querySelectorAll('.terminos button'), dib = document.getElementById('ex-dib');
+  function mostrar(btn) {
+    var d = T[btn.dataset.t];
+    tabs.forEach(function (b) { b.setAttribute('aria-selected', b === btn ? 'true' : 'false'); b.tabIndex = b === btn ? 0 : -1; });
+    document.getElementById('ex-def').textContent = d.def;
+    document.getElementById('ex-a').textContent = d.a;
+    document.getElementById('ex-b').textContent = d.b;
+    document.getElementById('ex-c').textContent = d.c;
+    document.getElementById('ex-ej').innerHTML = '<b>En su empresa</b>' + d.ej;
+    dib.classList.remove('ver'); void dib.offsetWidth; dib.classList.add('ver');
+  }
+  tabs.forEach(function (b, i) {
+    b.tabIndex = i === 0 ? 0 : -1;
+    b.addEventListener('click', function () { mostrar(b); });
+    b.addEventListener('keydown', function (e) {
+      var k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!k) return;
+      var n = tabs[(i + k + tabs.length) % tabs.length]; n.focus(); mostrar(n);
+    });
+  });
+
+  // formulario
+  var f = document.getElementById('form');
+  function marcar(id, msg) {
+    var el = document.getElementById(id), e = document.getElementById('e-' + id);
+    el.setAttribute('aria-invalid', msg ? 'true' : 'false'); e.textContent = msg || '';
+    return !msg;
+  }
+  f.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var ok = marcar('nombre', f.nombre.value.trim() ? '' : 'Escriba su nombre.');
+    ok = marcar('empresa', f.empresa.value.trim() ? '' : 'Escriba el nombre de su empresa.') && ok;
+    if (!ok) { f.querySelector('[aria-invalid="true"]').focus(); return; }
+    var msg = 'Sesión de pizarra\nNombre: ' + f.nombre.value.trim() + '\nEmpresa: ' + f.empresa.value.trim() + '\nEquipo: ' + f.tam.value + '\nTema: ' + f.tema.value + '\nProblema: ' + f.problema.value.trim();
+    window.open('https://wa.me/50255876483?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+  });
+})();
+</script>
+</body>
+</html>

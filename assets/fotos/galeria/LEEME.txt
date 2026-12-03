@@ -1,0 +1,5 @@
+Fotos de la galeria "En el aula" de Capacitaciones (hasta 12).
+Nombres: foto-1.jpg, foto-2.jpg ... (tambien .webp o .png).
+La primera sale grande. Al aparecer en pantalla hacen un acercamiento suave.
+Si no hay fotos, la seccion no se muestra.
+La numeracion no debe saltarse.

@@ -1,0 +1,46 @@
+/* Signal_IA · tokens "Señal clara" v1.0 · extraídos de assets/css/signal.css */
+:root {
+  /* Color: tinta y tiza son el mundo; el amarillo es la señal y aparece una vez por pantalla. */
+  --tinta: #0B0B0C;
+  --tinta-2: #161615;
+  --grafito: #232322;
+  --linea-oscura: #333333;
+  --acero: #58585A;      /* texto secundario sobre tiza: 6.39:1 */
+  --niebla: #A3A3A1;     /* texto secundario sobre tinta: 7.79:1 */
+  --linea: #D8D8D4;
+  --tiza: #F3F3F1;
+  --papel: #FFFFFF;
+  --senal: #FFD100;      /* nunca como texto sobre tiza (1.32:1) */
+  --senal-hover: #FFDC3B;
+  --error: #B3261E;
+  --ok: #1E6B47;
+
+  --font-display: "Futura PT", "Futura", "Jost", "Century Gothic", sans-serif;
+  --font-text: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --step--2: 0.75rem;
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.25rem;
+  --step-2: 1.625rem;
+  --step-3: clamp(1.9rem, 2.6vw, 2.4rem);
+  --step-4: clamp(2.3rem, 4.2vw, 3.6rem);
+  --step-5: clamp(2.8rem, 6vw, 5.5rem);
+  --display: clamp(3.3rem, 9.4vw, 9.6rem);
+
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px;
+  --sp-6: 32px; --sp-7: 48px; --sp-8: 64px; --sp-9: 96px; --sp-10: 128px;
+  --section: clamp(80px, 11vh, 136px);
+
+  --wrap: 1440px;
+  --gutter: clamp(20px, 5vw, 80px);
+  --col-gap: 24px;
+  --radius-pill: 999px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-1: 140ms;
+  --dur-2: 220ms;
+  --dur-3: 420ms;
+  --dur-hero: 900ms;
+}

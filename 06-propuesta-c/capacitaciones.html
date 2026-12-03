@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ariel Chitay · Capacitación corporativa en IA y datos</title>
+<meta name="description" content="Ariel Chitay forma a gerencias y equipos en inteligencia artificial y datos en Guatemala. Más de 2,500 personas formadas con DataScout.">
+<meta name="theme-color" content="#212B37">
+<link rel="icon" href="../assets/logos/ariel-chitay_icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<style>
+  :root {
+    --fondo: #F5F7FA; --papel: #FFFFFF; --bosque: #212B37; --verde: #1E9E8E; --verde-t: #0B7466; --lima: #5BFFE6; --menta: #CDF5EF; --menta-2: #EAF8F6;
+    --texto: #17202B; --texto-2: #4A5566; --linea: #D9E0E8;
+    --display: "Futura PT", "Futura", "Jost", sans-serif;
+    --text: "Inter", system-ui, sans-serif;
+    --gutter: clamp(16px, 4vw, 64px);
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --r: 24px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--text); font-size: 1.0625rem; line-height: 1.6; color: var(--texto); background: var(--fondo); -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--lima); color: var(--bosque); }
+  :focus-visible { outline: 3px solid var(--verde); outline-offset: 3px; border-radius: 6px; }
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; }
+  .wrap { width: 100%; max-width: 1400px; margin-inline: auto; padding-inline: var(--gutter); }
+  .sec { padding-block: clamp(72px, 10vh, 128px); }
+  .etq { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+  .h1 { font-family: var(--display); font-weight: 400; letter-spacing: -0.02em; line-height: 1.02; font-size: clamp(2.6rem, 5vw, 4.9rem); text-wrap: balance; }
+  .h2 { font-family: var(--display); font-weight: 400; letter-spacing: -0.02em; line-height: 1.05; font-size: clamp(2rem, 4vw, 3.6rem); text-wrap: balance; }
+  .h3 { font-family: var(--display); font-weight: 500; letter-spacing: -0.01em; line-height: 1.15; font-size: clamp(1.3rem, 1.8vw, 1.65rem); }
+  .sub { color: var(--texto-2); max-width: 58ch; font-size: 1.125rem; }
+  .btn { display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 26px; border-radius: 12px; border: 0; font: 700 0.875rem/1 var(--text); letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; cursor: pointer; background: var(--lima); color: var(--bosque); transition: background-color .2s var(--ease), transform .15s var(--ease); }
+  .btn:hover { background: #9BFFF0; }
+  .btn:active { transform: scale(0.97); }
+  .btn svg { width: 18px; height: 18px; transition: transform .2s var(--ease); }
+  .btn:hover svg { transform: translateX(3px); }
+  .btn.osc { background: var(--bosque); color: #fff; }
+  .btn.osc:hover { background: #2E3B4C; }
+  .enlace { font-weight: 700; font-size: 0.875rem; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 2px; text-decoration-color: var(--verde); }
+  .enlace:hover { text-decoration-color: var(--bosque); }
+
+  /* barra flotante */
+  .barra { position: sticky; top: 12px; z-index: 30; padding-inline: var(--gutter); }
+  .barra .in { max-width: calc(1400px - 2 * var(--gutter)); margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; padding: 0 12px 0 22px; border-radius: 18px; background: rgba(255,255,255,.86); backdrop-filter: saturate(1.6) blur(14px); box-shadow: 0 1px 0 rgba(33,43,55,.06), 0 12px 32px -18px rgba(33,43,55,.35); }
+  .barra .logo { display: block; flex: none; }
+  .barra .logo img { height: 20px; width: auto; max-width: none; }
+  .barra nav { display: flex; align-items: center; gap: 26px; }
+  .barra nav a:not(.btn) { font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; padding-block: 6px; border-bottom: 2px solid transparent; transition: border-color .2s; }
+  .barra nav a:not(.btn):hover { border-color: var(--verde); }
+  .barra .btn { min-height: 44px; padding: 0 18px; font-size: 0.8125rem; }
+
+  /* hero */
+  .hero { margin-top: -80px; padding-top: 92px; }
+  .panel { position: relative; overflow: hidden; border-radius: var(--r); background: var(--bosque); color: #fff; min-height: min(760px, calc(100svh - 24px)); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: end; }
+  .panel .txt { position: relative; z-index: 2; padding: clamp(28px, 5vw, 72px); display: grid; gap: 28px; align-content: end; }
+  .panel .txt .sub { color: #D3DCE6; }
+  .panel .acc { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+  .panel .acc .enlace { color: #fff; text-decoration-color: var(--lima); }
+  .arte { position: absolute; inset: 0; z-index: 1; }
+  .arte svg { width: 100%; height: 100%; }
+  .arte .orb { transform-box: fill-box; transform-origin: center; animation: flota 14s var(--ease) infinite alternate; }
+  .arte .orb.b { animation-duration: 18s; animation-delay: -6s; }
+  @keyframes flota { from { transform: translate(0, 0) scale(1); } to { transform: translate(-3%, 2%) scale(1.04); } }
+  .ficha-caso { position: relative; z-index: 2; align-self: end; justify-self: end; margin: clamp(20px, 4vw, 56px); width: min(380px, 100%); border-radius: 18px; padding: 22px; background: rgba(255,255,255,.14); backdrop-filter: blur(18px) saturate(1.3); border: 1px solid rgba(255,255,255,.22); display: grid; gap: 14px; }
+  .ficha-caso .cifra { font-family: var(--display); font-size: 3.4rem; line-height: 1; }
+  .ficha-caso p { color: #E4EAF1; font-size: 0.9375rem; }
+  .ficha-caso a { color: #fff; }
+
+  /* temas */
+  .temas { margin-top: 20px; display: flex; justify-content: center; }
+  .temas .in { display: flex; align-items: center; gap: 28px; padding: 14px 26px; border-radius: 16px; background: var(--papel); box-shadow: 0 10px 30px -20px rgba(33,43,55,.4); flex-wrap: wrap; justify-content: center; }
+  .temas span { font-size: 0.8125rem; color: var(--texto-2); letter-spacing: 0.06em; text-transform: uppercase; }
+  .temas a { font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; text-underline-offset: 0.3em; }
+
+  /* pregúntenos */
+  .preg { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 72px); align-items: start; background: var(--menta-2); border-radius: var(--r); padding: clamp(28px, 5vw, 64px); }
+  .preg .izq { display: grid; gap: 22px; }
+  .chat { background: var(--papel); border-radius: 18px; padding: clamp(20px, 3vw, 32px); display: grid; gap: 18px; box-shadow: 0 20px 40px -28px rgba(33,43,55,.35); }
+  .chat form { display: flex; gap: 10px; }
+  .chat input { flex: 1; min-width: 0; font: inherit; padding: 14px 16px; min-height: 52px; border-radius: 12px; border: 1.5px solid var(--linea); background: var(--fondo); color: var(--texto); caret-color: var(--verde); }
+  .chat input:focus { outline: none; border-color: var(--verde); box-shadow: 0 0 0 3px rgba(30,158,142,.18); }
+  .chat input::placeholder { color: #64707F; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips button { font: 600 0.875rem/1.2 var(--text); padding: 10px 14px; min-height: 40px; border-radius: 10px; border: 1.5px solid var(--linea); background: var(--papel); color: var(--texto); cursor: pointer; text-align: left; transition: border-color .2s, background-color .2s; }
+  .chips button:hover { border-color: var(--verde); background: var(--menta-2); }
+  .resp { border-top: 1px solid var(--linea); padding-top: 18px; min-height: 150px; display: grid; gap: 10px; align-content: start; }
+  .resp .q { font-weight: 700; }
+  .resp .a { color: var(--texto-2); }
+  .resp .a.escribe::after { content: ""; display: inline-block; width: 8px; height: 1.05em; margin-left: 3px; vertical-align: -0.15em; background: var(--verde); animation: parp 1s steps(2) infinite; }
+  @keyframes parp { 50% { opacity: 0; } }
+  .resp small { font-size: 0.8125rem; color: #64707F; }
+
+  /* impacto */
+  .imp-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 40px; }
+  .carril { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(300px, 1fr); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; scrollbar-width: thin; scrollbar-color: var(--verde) transparent; }
+  .carril::-webkit-scrollbar { height: 6px; } .carril::-webkit-scrollbar-thumb { background: var(--verde); border-radius: 3px; }
+  .caso { scroll-snap-align: start; position: relative; border-radius: 20px; overflow: hidden; min-height: 520px; display: grid; align-content: space-between; padding: 18px; color: var(--bosque); }
+  .caso .fondo { position: absolute; inset: 0; z-index: 0; }
+  .caso > *:not(.fondo) { position: relative; z-index: 1; }
+  .caso .chip { width: fit-content; border-radius: 14px; padding: 14px 18px; background: rgba(255,255,255,.72); backdrop-filter: blur(12px); text-align: center; }
+  .caso .chip b { display: block; font-family: var(--display); font-weight: 400; font-size: 2.4rem; line-height: 1; }
+  .caso .chip span { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .caso .cuerpo { border-radius: 16px; padding: 20px; background: rgba(255,255,255,.86); backdrop-filter: blur(12px); display: grid; gap: 10px; }
+  .caso .cuerpo p { font-size: 0.9375rem; color: var(--texto-2); }
+
+  /* hombro a hombro */
+  .celula { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+  .celula .txt { display: grid; gap: 22px; }
+  .roles { list-style: none; display: grid; gap: 10px; }
+  .roles li { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 16px 18px; border-radius: 14px; background: var(--papel); border: 1px solid var(--linea); }
+  .roles b { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--verde-t); padding-top: 2px; }
+  .venn { position: relative; aspect-ratio: 1.25; }
+  .venn svg { width: 100%; height: 100%; }
+
+  /* capacidades */
+  .caps { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+  .caps .izq { position: sticky; top: 110px; display: grid; gap: 22px; }
+  .acc-lista { border-top: 1px solid var(--texto); }
+  details { border-bottom: 1px solid var(--linea); }
+  summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 4px; }
+  summary::-webkit-details-marker { display: none; }
+  summary .h3 { transition: color .2s; }
+  summary:hover .h3 { color: var(--verde-t); }
+  summary i { width: 36px; height: 36px; border-radius: 10px; background: var(--menta-2); display: grid; place-items: center; flex: none; transition: background-color .2s; }
+  summary i svg { width: 16px; height: 16px; }
+  details[open] summary i { background: var(--lima); }
+  summary i svg { transition: transform .3s var(--ease); }
+  details[open] summary i svg { transform: rotate(45deg); }
+  details .det { padding: 0 4px 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  details .det p { color: var(--texto-2); font-size: 0.975rem; }
+  details .det b { display: block; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--verde-t); margin-bottom: 4px; }
+
+  /* fundador */
+  .fund { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+  .foto { aspect-ratio: 4 / 5; border-radius: var(--r); overflow: hidden; position: relative; background: var(--bosque); display: grid; place-items: center; }
+  .foto svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .foto .ini { position: relative; font-family: var(--display); font-size: clamp(4rem, 9vw, 7.5rem); color: rgba(255,255,255,.18); }
+  .foto .nombre { position: absolute; left: 16px; bottom: 16px; right: 16px; border-radius: 14px; padding: 14px 16px; background: rgba(255,255,255,.86); backdrop-filter: blur(10px); font-size: 0.875rem; color: var(--texto-2); }
+  .foto .nombre b { display: block; color: var(--bosque); font-size: 1rem; }
+  .fund .txt { display: grid; gap: 22px; }
+  .fund .txt > p { color: var(--texto-2); font-size: 1.125rem; max-width: 58ch; }
+  .datos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .datos div { border-radius: 14px; background: var(--papel); border: 1px solid var(--linea); padding: 16px; }
+  .datos dt { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--verde-t); }
+  .datos dd { font-weight: 600; margin-top: 4px; font-size: 0.9375rem; }
+
+  /* contacto */
+  .contacto { background: var(--bosque); color: #fff; border-radius: var(--r); padding: clamp(28px, 5vw, 72px); display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 72px); position: relative; overflow: hidden; }
+  .contacto .sub { color: #D3DCE6; }
+  .contacto .izq { display: grid; gap: 22px; align-content: start; position: relative; z-index: 1; }
+  form.f { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; background: var(--papel); color: var(--texto); border-radius: 18px; padding: clamp(20px, 3vw, 36px); }
+  .campo { display: grid; gap: 6px; }
+  .campo.full { grid-column: 1 / -1; }
+  .campo label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .campo input, .campo select, .campo textarea { font: inherit; color: var(--texto); background: var(--fondo); border: 1.5px solid var(--linea); border-radius: 12px; padding: 12px 14px; min-height: 50px; width: 100%; caret-color: var(--verde); }
+  .campo select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232E8B57' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; background-size: 12px; padding-right: 40px; }
+  .campo textarea { min-height: 104px; resize: vertical; }
+  .campo input:focus, .campo select:focus, .campo textarea:focus { outline: none; border-color: var(--verde); box-shadow: 0 0 0 3px rgba(30,158,142,.18); }
+  .campo [aria-invalid="true"] { border-color: #B42318; }
+  .campo .err { font-size: 0.8125rem; color: #B42318; min-height: 1.1em; }
+  .f .envio { grid-column: 1 / -1; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .f .envio small { color: var(--texto-2); font-size: 0.875rem; }
+
+  footer { padding-block: 56px 40px; }
+  footer .g { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 32px; }
+  footer .g > img { width: min(100%, 300px); height: auto; }
+  footer .col { display: grid; gap: 8px; align-content: start; font-size: 0.9375rem; }
+  footer .col b { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--verde-t); margin-bottom: 4px; }
+  footer .col a { text-decoration: none; } footer .col a:hover { text-decoration: underline; text-decoration-color: var(--verde); }
+  footer .legal { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--linea); display: flex; justify-content: space-between; gap: 16px; font-size: 0.875rem; color: var(--texto-2); flex-wrap: wrap; }
+
+  @media (max-width: 1000px) {
+    .barra nav a:not(.btn) { display: none; }
+    .panel, .preg, .celula, .caps, .fund, .contacto { grid-template-columns: 1fr; }
+    .panel { min-height: 0; }
+    .panel .txt { padding-top: 140px; }
+    .ficha-caso { justify-self: stretch; width: auto; margin: 0 clamp(16px, 4vw, 56px) clamp(16px, 4vw, 56px); }
+    .caps .izq { position: static; }
+    footer .g { grid-template-columns: 1fr 1fr; } footer .g > img { grid-column: 1 / -1; }
+  }
+  @media (max-width: 620px) {
+    .chat form { flex-direction: column; }
+    .roles li { grid-template-columns: 1fr; gap: 4px; }
+    details .det { grid-template-columns: 1fr; }
+    .datos { grid-template-columns: 1fr; }
+    form.f { grid-template-columns: 1fr; }
+    .temas .in { gap: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+  /* seguir */
+  .seguir { display: flex; gap: 10px; flex-wrap: wrap; }
+  .seguir a { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 18px; border-radius: 12px; border: 1px solid rgba(255,255,255,.35); color: #fff; text-decoration: none; font-weight: 600; transition: background-color .2s, color .2s; }
+  .seguir a:hover { background: #fff; color: var(--bosque); }
+  .seguir svg { width: 20px; height: 20px; }
+
+  /* pestaña de capacitaciones */
+  .barra nav a.tab { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 1.5px solid var(--bosque); border-radius: 999px; }
+  .barra nav a.tab:hover { background: var(--bosque); color: #fff; }
+  .barra nav a.tab[aria-current="page"] { background: var(--bosque); color: var(--lima); }
+  @media (max-width: 1000px) { .barra nav a.tab { display: inline-flex; } }
+  @media (max-width: 620px) { .barra nav .btn { display: none; } .barra nav a.tab { font-size: 0.75rem; } }
+  /* ===== Dominio y capacitaciones · paleta DataScout ===== */
+  .ds { --esp: #212B37; --esp-2: #2A3646; --esp-3: #344255; --cian: #5BFFE6; --sandia: #F4718E; --gris-ds: #C3CBD6;
+    position: relative; overflow: hidden; border-radius: var(--r); background: var(--esp); color: #fff; padding: clamp(28px, 5vw, 72px); display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(48px, 7vw, 88px); }
+  .ds ::selection { background: var(--cian); color: var(--esp); }
+  .ds :focus-visible { outline-color: var(--cian); }
+  .ds-fondo { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .ds > *:not(.ds-fondo) { position: relative; }
+  .ds .h3 { color: #fff; }
+  .ds-head { display: grid; grid-template-columns: minmax(0, 1.4fr) auto; gap: 32px; align-items: end; }
+  .ds-head .h2 { color: #fff; }
+  .ds-sub { color: var(--gris-ds); font-size: 1.125rem; max-width: 60ch; margin-top: 18px; }
+  .ds-btn { background: var(--cian); color: var(--esp); }
+  .ds-btn:hover { background: #9BFFF0; }
+  .ds-cifras { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .ds-cifras div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px; padding: 20px; border-radius: 18px; background: rgba(255,255,255,.05); border: 1px solid rgba(91,255,230,.18); }
+  .ds-cifras dd { font-family: var(--display); font-size: clamp(2.4rem, 4.4vw, 3.8rem); line-height: 1; color: var(--cian); font-variant-numeric: tabular-nums; }
+  .ds-cifras dt { color: var(--gris-ds); font-size: 0.9375rem; }
+  .ds-bloque { display: grid; gap: 24px; }
+  .ds-bloque-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; border-top: 1px solid rgba(255,255,255,.14); padding-top: 20px; }
+  .ds-nota { color: var(--gris-ds); font-size: 0.875rem; }
+  .ds-link { color: var(--cian); font-weight: 700; font-size: 0.875rem; letter-spacing: 0.06em; text-transform: uppercase; text-underline-offset: 0.3em; }
+
+  /* logos */
+  @font-face { font-family: "Comfortaa"; font-weight: 300 700; font-display: swap; src: url("../assets/fonts/comfortaa-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Comfortaa"; font-weight: 300 700; font-display: swap; src: url("../assets/fonts/comfortaa-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  .mlogo { list-style: none; position: relative; display: grid; place-items: center; align-content: center; gap: 2px; height: 104px; padding: 14px 20px; border-radius: 16px; background: #fff; color: var(--esp); text-align: center; }
+  .mlogo .n { font-family: var(--display); font-weight: 600; font-size: 1.35rem; line-height: 1.05; letter-spacing: -0.01em; }
+  .mlogo .s { font-size: 0.75rem; color: #4A5566; line-height: 1.2; }
+  .mlogo img { position: absolute; inset: 14px 20px; width: calc(100% - 40px); height: calc(100% - 28px); object-fit: contain; }
+  .mlogo.con-img .n, .mlogo.con-img .s { visibility: hidden; }
+  .ds-ctrl { display: flex; gap: 8px; }
+  .ds-ctrl button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.3); background: transparent; color: #fff; display: grid; place-items: center; cursor: pointer; transition: background-color .2s, border-color .2s, color .2s; }
+  .ds-ctrl button:hover { background: var(--cian); border-color: var(--cian); color: var(--esp); }
+  .ds-ctrl svg { width: 20px; height: 20px; }
+  .ds-pausa .r { display: none; } .ds-pausa[aria-pressed="true"] .p { display: none; } .ds-pausa[aria-pressed="true"] .r { display: block; }
+  .ds-marquee { overflow: hidden; margin-inline: calc(-1 * clamp(28px, 5vw, 72px)); padding-inline: clamp(28px, 5vw, 72px); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+  .ds-pista { display: flex; gap: 14px; width: max-content; will-change: transform; }
+  .ds-pista .mlogo { width: 210px; flex: none; overflow: hidden; }
+  .ds-pista .mlogo .n { font-family: "Comfortaa", var(--display); font-weight: 700; font-size: 1.2rem; letter-spacing: -0.01em; position: relative; z-index: 1; }
+  .ds-pista .mlogo .s { font-family: "Comfortaa", var(--text); font-weight: 600; font-size: 0.75rem; position: relative; z-index: 1; }
+  .ds-pista .mlogo.con-img .n, .ds-pista .mlogo.con-img .s { visibility: visible; }
+  .ds-pista .mlogo.con-img img { inset: 10px 14px; width: calc(100% - 28px); height: calc(100% - 20px); opacity: .2; filter: saturate(.6); }
+  .ds-pista .mlogo.solo.con-img .n, .ds-pista .mlogo.solo.con-img .s { visibility: hidden; }
+  .ds-pista .mlogo.solo.con-img img { inset: 18px 24px; width: calc(100% - 48px); height: calc(100% - 36px); opacity: 1; filter: none; }
+  .ds-unis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; padding: 0; }
+  .ds-unis .mlogo { transition: transform .3s var(--ease); }
+  .ds-unis .mlogo:hover { transform: translateY(-4px); }
+  /* universidades: logo arriba y nombre debajo */
+  .ds-unis .mlogo { height: auto; min-height: 168px; padding: 18px 14px 16px; gap: 12px; align-content: start; grid-template-rows: 88px auto; }
+  .ds-unis .mlogo img { position: static; inset: auto; width: 100%; height: 88px; object-fit: contain; order: -1; }
+  .ds-unis .mlogo.con-img .n { display: none; }
+  .ds-unis .mlogo.con-img .s { visibility: visible; font-size: 0.8125rem; font-weight: 600; color: var(--esp); line-height: 1.25; }
+
+  /* dominio */
+  .ds-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .ds-tabs button { font: 600 0.9375rem/1.2 var(--text); padding: 12px 18px; min-height: 44px; border-radius: 12px; border: 1px solid rgba(255,255,255,.25); background: transparent; color: #fff; cursor: pointer; transition: background-color .2s, color .2s, border-color .2s; }
+  .ds-tabs button:hover { border-color: var(--cian); }
+  .ds-tabs button[aria-selected="true"] { background: var(--cian); border-color: var(--cian); color: var(--esp); }
+  .ds-panel { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(24px, 4vw, 56px); padding: clamp(22px, 3vw, 36px); border-radius: 20px; background: var(--esp-2); border: 1px solid rgba(255,255,255,.08); }
+  .ds-panel > div { transition: opacity .35s var(--ease), transform .35s var(--ease); }
+  .ds-panel.cambia > div { opacity: 0; transform: translateY(8px); }
+  .ds-panel-t { font-family: var(--display); font-size: clamp(1.4rem, 2.3vw, 2rem); line-height: 1.2; }
+  .ds-ej { margin-top: 18px; color: var(--gris-ds); border-left: 0; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.12); }
+  .ds-mini { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sandia); margin-bottom: 8px; }
+  .ds-temas { list-style: none; display: grid; gap: 8px; margin-bottom: 22px; }
+  .ds-temas li { display: grid; grid-template-columns: 14px 1fr; gap: 10px; align-items: baseline; }
+  .ds-temas li::before { content: ""; width: 10px; height: 10px; background: var(--cian); clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
+  .ds-donde { display: flex; gap: 6px; flex-wrap: wrap; }
+  .ds-donde span { font-size: 0.8125rem; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: rgba(244,113,142,.14); color: #FFC2CF; }
+
+  /* medallas */
+  .ds-medallas { list-style: none; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 12px; }
+  .med { width: 100%; aspect-ratio: 1 / 1.1; position: relative; border: 0; background: transparent; color: inherit; cursor: pointer; font: inherit; perspective: 700px; }
+  .med .hex, .med .det { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 4px; padding: 14%; text-align: center; clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%); backface-visibility: hidden; transition: transform .6s var(--ease); }
+  .med .hex { background: var(--cian); isolation: isolate; }
+  .med .hex::before { content: ""; position: absolute; inset: 3px; background: linear-gradient(160deg, #344255, #26303E); clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%); z-index: -1; }
+  .med .hex b { font-family: var(--display); font-size: clamp(1rem, 1.6vw, 1.4rem); color: var(--cian); line-height: 1; }
+  .med .hex i { font-style: normal; font-size: clamp(0.6rem, 0.8vw, 0.75rem); color: var(--gris-ds); line-height: 1.2; }
+  .med .det { background: var(--cian); color: var(--esp); font-size: clamp(0.62rem, 0.82vw, 0.78rem); font-weight: 600; line-height: 1.25; transform: rotateY(180deg); }
+  .med .det small { font-weight: 500; font-size: 0.92em; }
+  .med:hover .hex, .med[aria-expanded="true"] .hex { transform: rotateY(-180deg); }
+  .med:hover .det, .med[aria-expanded="true"] .det { transform: rotateY(0); }
+  .js .ds-medallas li { opacity: 0; transform: translateY(14px) scale(.96); transition: opacity .5s var(--ease), transform .5s var(--ease); transition-delay: calc(var(--i, 0) * 70ms); }
+  .js .ds-medallas.ver li { opacity: 1; transform: none; }
+
+  /* trayectoria */
+  .ds-linea { list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(240px, 1fr); gap: 0; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 14px; scrollbar-width: thin; scrollbar-color: var(--cian) transparent; cursor: grab; }
+  .ds-linea::-webkit-scrollbar { height: 6px; } .ds-linea::-webkit-scrollbar-thumb { background: var(--cian); border-radius: 3px; }
+  .ds-linea.arrastra { cursor: grabbing; scroll-snap-type: none; }
+  .ds-linea li { scroll-snap-align: start; position: relative; display: grid; gap: 6px; align-content: start; padding: 34px 24px 0 0; border-top: 2px solid rgba(91,255,230,.35); }
+  .ds-linea li::before { content: ""; position: absolute; left: 0; top: -9px; width: 18px; height: 16px; background: var(--cian); clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
+  .ds-linea li.hito::before { background: var(--sandia); }
+  .ds-linea .a { font-family: var(--display); font-size: 1.6rem; color: var(--cian); line-height: 1; }
+  .ds-linea li.hito .a { color: var(--sandia); }
+  .ds-linea b { font-size: 1.0625rem; }
+  .ds-linea span:not(.a) { color: var(--gris-ds); font-size: 0.9375rem; }
+
+  /* posts */
+  .ds-posts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .post { display: grid; gap: 10px; align-content: start; padding: 22px; border-radius: 18px; background: var(--esp-2); border: 1px solid rgba(255,255,255,.08); text-decoration: none; transition: border-color .25s var(--ease), transform .25s var(--ease); }
+  .post:hover { border-color: var(--cian); transform: translateY(-3px); }
+  .post .tag { width: fit-content; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--esp); background: var(--sandia); padding: 4px 10px; border-radius: 999px; }
+  .post b { font-family: var(--display); font-weight: 500; font-size: 1.3rem; line-height: 1.2; }
+  .post span:not(.tag) { color: var(--gris-ds); font-size: 0.9375rem; }
+
+
+  @media (max-width: 1000px) {
+    .ds-head { grid-template-columns: 1fr; }
+    .ds-cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ds-cifras dd { font-size: 2.1rem; }
+    .ds-unis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ds-panel { grid-template-columns: 1fr; }
+    .ds-medallas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .ds-posts { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 620px) {
+    .ds-unis { grid-template-columns: 1fr 1fr; }
+    .ds-medallas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .med .det { font-size: 0.8rem; } .med .hex i { font-size: 0.75rem; }
+    .ds-pista .mlogo { width: 170px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .js .ds-medallas li { opacity: 1; transform: none; } }
+
+  /* ===== Capacitaciones: portada con fotos en movimiento ===== */
+  .cap-hero { grid-template-columns: minmax(0, 1fr); background: #212B37; }
+  .cap-fondo { position: absolute; inset: -6%; width: 112%; height: 112%; max-width: none; animation: deriva 22s ease-in-out infinite alternate; }
+  @keyframes deriva { from { transform: scale(1) translate3d(0, 0, 0); } to { transform: scale(1.12) translate3d(-3%, 2%, 0); } }
+  .cap-respaldo { position: absolute; inset: 0; overflow: hidden; }
+  .cap-hero .txt { max-width: 860px; padding-bottom: clamp(40px, 7vw, 96px); }
+  .cap-nombre { font-family: var(--display); font-weight: 600; letter-spacing: -0.03em; line-height: 0.95; font-size: clamp(3.4rem, 8.4vw, 7.6rem); }
+  .cap-hero .sub { color: #D3DCE6; font-size: clamp(1.125rem, 1.6vw, 1.375rem); max-width: 40ch; }
+  .cap-hero .btn { background: #5BFFE6; color: #212B37; }
+  .cap-hero .btn:hover { background: #9BFFF0; }
+  .cap-hero .enlace { color: #fff; text-decoration-color: #5BFFE6; }
+
+  /* ===== En el aula ===== */
+  .aula[hidden] { display: none; }
+  .aula .head { display: grid; gap: 14px; margin-bottom: 36px; }
+  .aula-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(160px, 17vw, 240px); gap: 14px; }
+  .aula-grid figure { position: relative; overflow: hidden; border-radius: 18px; background: #212B37; }
+  .aula-grid figure:first-child { grid-column: span 2; grid-row: span 2; }
+  .aula-grid figure:not(:first-child) { grid-column: span var(--s4, 1); }
+  @media (max-width: 1000px) { .aula-grid figure:not(:first-child) { grid-column: span var(--s2, 1); } }
+  .aula-grid img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.16); transition: transform 2.6s var(--ease), opacity 1s ease; opacity: 0; }
+  .aula-grid figure.ver img { transform: scale(1); opacity: 1; }
+  .aula-grid figure.ver:hover img { transform: scale(1.07); transition-duration: 1.2s; }
+
+  @media (max-width: 1000px) {
+    .cap-hero .txt { padding-top: 160px; }
+    .aula-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 620px) {
+    .cap-hero .txt { padding-bottom: 20px; }
+    .aula-grid { grid-auto-rows: 150px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .aula-grid img { transform: none; opacity: 1; } }
+
+  /* portada a todo el ancho con fotos en movimiento (fondo-fotos.css) */
+  .hero { max-width: none; padding-inline: 0; }
+  .hero > .panel { border-radius: 0; min-height: max(600px, 86svh); }
+  .hero .temas { padding-inline: var(--gutter); }
+  .ff-con-fotos .ficha-caso { background: rgba(33,43,55,.5); }
+  @media (max-width: 1000px) { .hero > .panel { min-height: 0; } }
+
+  /* marca personal: nombre como logotipo */
+  .barra .logo { text-decoration: none; }
+  .marca { font-family: var(--display); font-weight: 600; font-size: 1.375rem; letter-spacing: -0.015em; line-height: 1; color: var(--bosque); white-space: nowrap; }
+  .marca i { display: inline-block; width: .32em; height: .32em; margin-left: .12em; border-radius: 2px; background: #1E9E8E; vertical-align: baseline; }
+  footer .g > .marca { font-size: 1.75rem; align-self: start; }
+</style>
+<link rel="stylesheet" href="fondo-fotos.css">
+</head>
+<body>
+<script>document.documentElement.classList.add('js');</script>
+
+<div class="barra"><div class="in">
+  <a class="logo" href="sitio.html" aria-label="Ariel Chitay, página principal"><span class="marca">Ariel Chitay<i aria-hidden="true"></i></span></a>
+  <nav aria-label="Principal"><a href="sitio.html#impacto">Impacto</a><a href="sitio.html#como">Cómo trabajamos</a><a href="sitio.html#capacidades">Capacidades</a><a href="sitio.html#nosotros">Sobre Ariel</a><a class="tab" href="capacitaciones.html" aria-current="page">Capacitaciones</a><a class="btn" href="#contacto">Hablemos</a></nav>
+</div></div>
+
+<main id="inicio">
+  <section class="wrap hero">
+    <div class="panel cap-hero" id="cap-hero" data-fondo-fotos data-carpetas="portada" data-duracion="5500" data-transicion="1300">
+      <div class="cap-respaldo ff-respaldo" aria-hidden="true">
+        <svg class="cap-fondo" viewBox="0 0 1400 800" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <radialGradient id="cf1" cx=".5" cy=".5"><stop offset="0" stop-color="#5BFFE6" stop-opacity=".55"/><stop offset=".6" stop-color="#1E9E8E" stop-opacity=".25"/><stop offset="1" stop-color="#212B37" stop-opacity="0"/></radialGradient>
+            <radialGradient id="cf2" cx=".5" cy=".5"><stop offset="0" stop-color="#F4718E" stop-opacity=".5"/><stop offset="1" stop-color="#212B37" stop-opacity="0"/></radialGradient>
+          </defs>
+          <circle cx="1040" cy="260" r="420" fill="url(#cf1)"/>
+          <circle cx="1260" cy="660" r="300" fill="url(#cf2)"/>
+          <g fill="none" stroke="#5BFFE6" stroke-opacity=".14" stroke-width="1.5"><path d="M760 0l120 70v140l-120 70-120-70V70z"/><path d="M1000 300l120 70v140l-120 70-120-70V370z"/><path d="M1240 160l120 70v140l-120 70-120-70V230z"/></g>
+        </svg>
+      </div>
+      <div class="txt">
+        <h1 class="cap-nombre">Ariel Chitay</h1>
+        <p class="sub">Capacitación corporativa en inteligencia artificial y datos para gerencias y equipos en Guatemala.</p>
+        <div class="acc"><a class="btn" href="#contacto">Llevar una capacitación a su equipo <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 5l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="enlace" href="#temas">Ver temas</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Dominio y capacitaciones ===== -->
+  <section class="sec" id="dominio" aria-labelledby="h-dom">
+    <div class="wrap">
+      <div class="ds">
+        <svg class="ds-fondo" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="dsg" cx=".5" cy=".5"><stop offset="0" stop-color="#5BFFE6" stop-opacity=".22"/><stop offset="1" stop-color="#5BFFE6" stop-opacity="0"/></radialGradient></defs><circle cx="1050" cy="80" r="380" fill="url(#dsg)"/><g fill="none" stroke="#5BFFE6" stroke-opacity=".12"><circle cx="1050" cy="80" r="220"/><circle cx="1050" cy="80" r="300"/></g></svg>
+
+        <div class="ds-head">
+          <div>
+            <h2 class="h2" id="h-dom">Dominio y capacitaciones</h2>
+            <p class="ds-sub">Ariel Chitay forma a gerencias y equipos en inteligencia artificial y datos. Con DataScout, su iniciativa educativa, ha contribuido a formar a más de 2,500 personas en gobierno, empresas, universidades y escuelas de negocios.</p>
+          </div>
+          <a class="btn ds-btn" href="#contacto" data-cap>Llevar una capacitación a su equipo <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 5l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+
+        <dl class="ds-cifras">
+          <div><dt>personas formadas</dt><dd><span data-cuenta="2500">2,500</span>+</dd></div>
+          <div><dt>organizaciones atendidas</dt><dd><span data-cuenta="12">12</span></dd></div>
+          <div><dt>universidades donde ha enseñado</dt><dd><span data-cuenta="5">5</span></dd></div>
+          <div><dt>enseñando desde</dt><dd><span data-cuenta="2015" data-sin-coma>2015</span></dd></div>
+        </dl>
+
+        <div class="ds-bloque">
+          <div class="ds-bloque-head"><h3 class="h3">Organizaciones que han confiado en su formación y consultoría</h3>
+            <div class="ds-ctrl"><button type="button" class="ds-flecha" data-dir="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button type="button" class="ds-pausa" aria-pressed="false" aria-label="Pausar movimiento"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.4"/><path class="r" d="M7 5l12 7-12 7z" fill="currentColor"/></svg></button><button type="button" class="ds-flecha" data-dir="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
+          </div>
+          <div class="ds-marquee" id="ds-marquee">
+            <ul class="ds-pista" id="ds-pista">
+              <li class="mlogo" data-logo="nestle" data-solo><span class="n">Nestlé</span></li>
+              <li class="mlogo" data-logo="banrural" data-solo><span class="n">Banrural</span></li>
+              <li class="mlogo" data-logo="claro" data-solo><span class="n">Claro</span></li>
+              <li class="mlogo" data-logo="telus" data-solo><span class="n">TELUS</span><span class="s">International</span></li>
+              <li class="mlogo" data-logo="cdag" data-solo><span class="n">CDAG</span><span class="s">Confederación Deportiva</span></li>
+              <li class="mlogo" data-logo="gobierno-gt"><span class="n">Gobierno</span><span class="s">de Guatemala</span></li>
+              <li class="mlogo" data-logo="muni-guate"><span class="n">Municipalidad</span><span class="s">de Guatemala</span></li>
+              <li class="mlogo" data-logo="licorera" data-solo><span class="n">Licorera</span><span class="s">de Guatemala</span></li>
+              <li class="mlogo" data-logo="allied-global"><span class="n">Allied Global</span></li>
+              <li class="mlogo" data-logo="solvo-global" data-solo><span class="n">Solvo Global</span></li>
+              <li class="mlogo" data-logo="efisa" data-solo><span class="n">Efisa</span></li>
+              <li class="mlogo" data-logo="impresos-mafer" data-solo><span class="n">Impresos</span><span class="s">Mafer</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="ds-bloque">
+          <div class="ds-bloque-head"><h3 class="h3">Universidades donde ha impartido clases</h3></div>
+          <ul class="ds-unis">
+            <li class="mlogo" data-dir="universidades" data-logo="usac"><span class="n">USAC</span><span class="s">Universidad de San Carlos de Guatemala</span></li>
+            <li class="mlogo" data-dir="universidades" data-logo="galileo"><span class="n">Galileo</span><span class="s">Universidad Galileo</span></li>
+            <li class="mlogo" data-dir="universidades" data-logo="uvg"><span class="n">UVG</span><span class="s">Universidad del Valle de Guatemala</span></li>
+            <li class="mlogo" data-dir="universidades" data-logo="pbs"><span class="n">PBS</span><span class="s">Panamerican Business School</span></li>
+            <li class="mlogo" data-dir="universidades" data-logo="upana"><span class="n">UPANA</span><span class="s">Universidad Panamericana</span></li>
+          </ul>
+        </div>
+
+        <div class="ds-bloque ds-dominio" id="temas">
+          <div class="ds-bloque-head"><h3 class="h3">Temas que domina y enseña</h3></div>
+          <div class="ds-tabs" role="tablist" aria-label="Áreas de dominio">
+            <button role="tab" aria-selected="true" aria-controls="ds-panel" data-t="genai">IA generativa</button>
+            <button role="tab" aria-selected="false" aria-controls="ds-panel" data-t="ml">IA y machine learning</button>
+            <button role="tab" aria-selected="false" aria-controls="ds-panel" data-t="bi">Datos y BI</button>
+            <button role="tab" aria-selected="false" aria-controls="ds-panel" data-t="nube">Nube</button>
+            <button role="tab" aria-selected="false" aria-controls="ds-panel" data-t="trans">Transformación digital</button>
+          </div>
+          <div class="ds-panel" id="ds-panel" role="tabpanel" aria-live="polite">
+            <div class="ds-panel-izq"><p class="ds-panel-t" id="ds-t">Cómo aplicar IA generativa en el trabajo diario del equipo, con criterio y sin exponer información.</p><p class="ds-ej" id="ds-ej">Ejemplo: con la CDAG trabajó con personal administrativo y gerencial para explorar cómo aplicar IA en sus tareas diarias.</p></div>
+            <div class="ds-panel-der"><p class="ds-mini">Contenidos</p><ul class="ds-temas" id="ds-temas"><li>Diseño de proyectos con IA generativa</li><li>IA aplicada a tareas administrativas y gerenciales</li><li>Agentes de voz y automatización de procesos</li></ul><p class="ds-mini">Lo ha enseñado en</p><p class="ds-donde" id="ds-donde"><span>PBS</span><span>CDAG</span></p></div>
+          </div>
+        </div>
+
+        <div class="ds-bloque">
+          <div class="ds-bloque-head"><h3 class="h3">Credenciales</h3><p class="ds-nota">Pase el cursor o toque una medalla para ver el detalle.</p></div>
+          <ul class="ds-medallas">
+            <li><button type="button" class="med" aria-expanded="false"><span class="hex"><b>AWS</b><i>AI Business Strategist</i></span><span class="det">AWS Certified AI Business Strategist<br><small>Amazon Web Services</small></span></button></li>
+            <li><button type="button" class="med" aria-expanded="false"><span class="hex"><b>AWS</b><i>Machine Learning Specialty</i></span><span class="det">AWS Certified Machine Learning – Specialty<br><small>Amazon Web Services</small></span></button></li>
+            <li><button type="button" class="med" aria-expanded="false"><span class="hex"><b>Azure</b><i>Data Fundamentals</i></span><span class="det">Microsoft Certified: Azure Data Fundamentals<br><small>Microsoft</small></span></button></li>
+            <li><button type="button" class="med" aria-expanded="false"><span class="hex"><b>MITx</b><i>MicroMasters</i></span><span class="det">MicroMasters en Estadística y Ciencia de Datos<br><small>MITx · 2020 a 2021</small></span></button></li>
+            <li><button type="button" class="med" aria-expanded="false"><span class="hex"><b>MSc</b><i>Ciencia de Datos</i></span><span class="det">Maestría en Ciencia de Datos<br><small>Universidad Galileo · 2019 a 2020</small></span></button></li>
+            <li><button type="button" class="med" aria-expanded="false"><span class="hex"><b>Ing.</b><i>Electrónica</i></span><span class="det">Ingeniería Electrónica<br><small>Universidad de San Carlos · 2020</small></span></button></li>
+            <li><button type="button" class="med" aria-expanded="false"><span class="hex"><b>AWS</b><i>Community Builder</i></span><span class="det">AWS Community Builder<br><small>Amazon Web Services</small></span></button></li>
+            <li><button type="button" class="med" aria-expanded="false"><span class="hex"><b>CCNA</b><i>Routing &amp; Switching</i></span><span class="det">CCNA Routing and Switching<br><small>Cisco Networking Academy</small></span></button></li>
+          </ul>
+        </div>
+
+        <div class="ds-bloque">
+          <div class="ds-bloque-head"><h3 class="h3">Trayectoria</h3><p class="ds-nota">Deslice para recorrerla.</p></div>
+          <ol class="ds-linea" tabindex="0" aria-label="Trayectoria profesional, desplazable">
+            <li><span class="a">2015</span><b>Universidad de San Carlos</b><span>Auxiliar de Física y de Electrónica aplicada</span></li>
+            <li><span class="a">2018</span><b>Universidad Galileo</b><span>Catedrático: Power BI, Tableau, MySQL, nube AWS, Scrum</span></li>
+            <li><span class="a">2019</span><b>BAC Credomatic</b><span>Científico de datos: modelos predictivos y tableros para la Gerencia General</span></li>
+            <li><span class="a">2021</span><b>Allied Global</b><span>De científico de datos a líder de analítica y gerente de Data Analytics</span></li>
+            <li class="hito"><span class="a">2023</span><b>Funda DataScout</b><span>Formación en datos e IA para más de 2,500 personas</span></li>
+            <li><span class="a">2023</span><b>Solvo Global</b><span>Líder de análisis de datos, Colombia</span></li>
+            <li><span class="a">2024</span><b>Panamerican Business School</b><span>Docente: ciencia de datos, machine learning, IA generativa, transformación digital</span></li>
+            <li><span class="a">2025</span><b>Steamops</b><span>Líder de ingeniería de IA</span></li>
+          </ol>
+        </div>
+
+        <div class="ds-bloque">
+          <div class="ds-bloque-head"><h3 class="h3">Destacados en LinkedIn</h3><a class="ds-link" href="https://www.linkedin.com/in/ariel-chitay-3953a1128/recent-activity/all/">Ver toda la actividad</a></div>
+          <div class="ds-posts">
+            <a class="post" href="https://www.linkedin.com/in/ariel-chitay-3953a1128/recent-activity/all/"><span class="tag">Conferencia</span><b>IA en Derecho: usarla exige criterio profesional</b><span>La IA ya está en las aulas y en los bufetes. Aprender a usarla bien es parte del oficio.</span></a>
+            <a class="post" href="https://www.linkedin.com/in/ariel-chitay-3953a1128/recent-activity/all/"><span class="tag">Certificación</span><b>La certificación de IA que recomienda a CAIOs y CTOs</b><span>De la IA al impacto empresarial: AWS Certified AI Business Strategist.</span></a>
+            <a class="post" href="https://www.linkedin.com/in/ariel-chitay-3953a1128/recent-activity/all/"><span class="tag">Taller</span><b>¿Cómo puede ayudar la IA al deporte guatemalteco?</b><span>IA aplicada con el equipo de la CDAG.</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec aula" id="aula" aria-labelledby="h-aula" hidden>
+    <div class="wrap">
+      <div class="head"><h2 class="h2" id="h-aula">En el aula</h2><p class="sub">Cursos, talleres y conferencias con equipos de empresas, gobierno y universidades.</p></div>
+      <div class="aula-grid" id="aula-grid"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="contacto" aria-labelledby="h-con">
+    <div class="wrap">
+      <div class="contacto">
+        <div class="izq">
+          <h2 class="h2" id="h-con">Lleve una capacitación a su equipo</h2>
+          <p class="sub">Cuéntenos quién va a participar y qué necesita su equipo. Ariel le responde con una propuesta adaptada al trabajo de su empresa.</p>
+          <div style="display:grid;gap:12px;margin-top:8px"><p style="font-weight:700;font-size:.8125rem;letter-spacing:.1em;text-transform:uppercase;color:var(--lima)">Siga a Ariel</p>
+          <div class="seguir"><a href="https://www.instagram.com/datascoutgt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>Instagram @datascoutgt</a><a href="https://www.linkedin.com/in/ariel-chitay-3953a1128"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>LinkedIn</a></div></div>
+        </div>
+        <form class="f" id="form" novalidate>
+          <div class="campo"><label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="name" required><span class="err" id="e-nombre" aria-live="polite"></span></div>
+          <div class="campo"><label for="empresa">Empresa o institución</label><input id="empresa" name="empresa" autocomplete="organization" required><span class="err" id="e-empresa" aria-live="polite"></span></div>
+          <div class="campo"><label for="cargo">Cargo</label><input id="cargo" name="cargo" autocomplete="organization-title"></div>
+          <div class="campo"><label for="personas">Personas a capacitar</label><input id="personas" name="personas" type="number" min="1" inputmode="numeric" placeholder="Aproximado"></div>
+          <div class="campo"><label for="formato">Formato</label><select id="formato" name="formato"><option>Aún no lo sé</option><option>Curso</option><option>Taller</option><option>Programa de capacitación</option></select></div>
+          <div class="campo"><label for="tema">Tema</label><select id="tema" name="tema"><option>Aún no lo sé</option><option>IA generativa</option><option>IA y machine learning</option><option>Datos y BI</option><option>Nube</option><option>Transformación digital</option></select></div>
+          <div class="campo full"><label for="reto">Qué necesita su equipo</label><textarea id="reto" name="reto" placeholder="Por ejemplo: que la gerencia sepa dónde aplicar IA en sus procesos."></textarea></div>
+          <div class="envio"><button class="btn osc" type="submit">Enviar por WhatsApp</button><small>O escriba a <a href="mailto:arielchitay91@gmail.com">arielchitay91@gmail.com</a></small></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="g">
+      <span class="marca">Ariel Chitay<i aria-hidden="true"></i></span>
+      <div class="col"><b>Sitio</b><a href="sitio.html">Inicio</a><a href="sitio.html#capacidades">Capacidades</a><a href="#temas">Temas</a></div>
+      <div class="col"><b>Contacto</b><a href="https://wa.me/50255876483">WhatsApp</a><a href="mailto:arielchitay91@gmail.com">Correo</a></div>
+      <div class="col"><b>Redes</b><a href="https://www.linkedin.com/in/ariel-chitay-3953a1128">LinkedIn</a><a href="https://www.instagram.com/datascoutgt">Instagram</a></div>
+    </div>
+    <div class="legal"><span>Ariel Chitay · Ciudad de Guatemala</span><span>Formación en IA y datos para gerencias.</span></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var f = document.getElementById('form');
+  function marcar(id, msg) { var el = document.getElementById(id), e = document.getElementById('e-' + id); el.setAttribute('aria-invalid', msg ? 'true' : 'false'); e.textContent = msg || ''; return !msg; }
+  f.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var ok = marcar('nombre', f.nombre.value.trim() ? '' : 'Escriba su nombre.');
+    ok = marcar('empresa', f.empresa.value.trim() ? '' : 'Escriba el nombre de su empresa o institución.') && ok;
+    if (!ok) { f.querySelector('[aria-invalid="true"]').focus(); return; }
+    var msg = 'Capacitación con Ariel Chitay\nNombre: ' + f.nombre.value.trim() + '\nEmpresa: ' + f.empresa.value.trim() + '\nCargo: ' + f.cargo.value.trim() + '\nPersonas: ' + f.personas.value.trim() + '\nFormato: ' + f.formato.value + '\nTema: ' + f.tema.value + '\nNecesidad: ' + f.reto.value.trim();
+    window.open('https://wa.me/50255876483?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+  });
+})();
+  // ===== Dominio y capacitaciones =====
+  (function () {
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // la marquesina se duplica antes de cargar los logos, para que la copia también los tenga
+    var pista0 = document.getElementById('ds-pista');
+    if (pista0) pista0.innerHTML += pista0.innerHTML.replace(/<li /g, '<li aria-hidden="true" ');
+    // logos: assets/logos/<clientes|universidades>/<nombre>.svg|png|webp|jpg; con data-solo el logo reemplaza al nombre, sin él va detrás
+    document.querySelectorAll('.mlogo[data-logo]').forEach(function (li) {
+      var base = '../assets/logos/' + (li.dataset.dir || 'clientes') + '/' + li.dataset.logo, exts = ['svg', 'png', 'webp', 'jpg'], k = 0;
+      (function probar() {
+        if (k >= exts.length) return;
+        var img = new Image(); img.alt = li.dataset.dir === 'universidades' ? '' : li.textContent.trim();
+        img.onload = function () { if (li.dataset.dir !== 'universidades') img.alt = li.hasAttribute('data-solo') ? li.textContent.trim() : ''; li.appendChild(img); li.classList.add('con-img'); if (li.hasAttribute('data-solo')) li.classList.add('solo'); };
+        img.onerror = function () { k++; probar(); };
+        img.src = base + '.' + exts[k];
+      })();
+    });
+    // marquesina continua con flechas y pausa
+    var pista = document.getElementById('ds-pista'), caja = document.getElementById('ds-marquee');
+    if (pista) {
+      var x = 0, vel = 0.45, pausado = reduce, objetivo = null, ancho = 0;
+      var pausa = document.querySelector('.ds-pausa');
+      if (reduce) pausa.setAttribute('aria-pressed', 'true');
+      function medir() { ancho = pista.scrollWidth / 2; }
+      medir(); addEventListener('resize', medir);
+      caja.addEventListener('mouseenter', function () { caja.dataset.hover = 1; });
+      caja.addEventListener('mouseleave', function () { delete caja.dataset.hover; });
+      pausa.addEventListener('click', function () { pausado = !pausado; pausa.setAttribute('aria-pressed', pausado); pausa.setAttribute('aria-label', pausado ? 'Reanudar movimiento' : 'Pausar movimiento'); });
+      document.querySelectorAll('.ds-flecha').forEach(function (b) {
+        b.addEventListener('click', function () { objetivo = (objetivo == null ? x : objetivo) + (+b.dataset.dir) * 224; });
+      });
+      (function paso() {
+        if (objetivo != null) { x += (objetivo - x) * 0.14; if (Math.abs(objetivo - x) < 0.5) { x = objetivo; objetivo = null; } }
+        else if (!pausado && !caja.dataset.hover) x += vel;
+        if (ancho) { if (x >= ancho) { x -= ancho; if (objetivo != null) objetivo -= ancho; } if (x < 0) { x += ancho; if (objetivo != null) objetivo += ancho; } }
+        pista.style.transform = 'translate3d(' + (-x) + 'px,0,0)';
+        requestAnimationFrame(paso);
+      })();
+    }
+    // contadores
+    var cifras = document.querySelectorAll('[data-cuenta]:not([data-sin-coma])');
+    var vistos = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return; vistos.unobserve(e.target);
+        var el = e.target, fin = +el.dataset.cuenta, t0 = null;
+        if (reduce) return;
+        (function anim(t) { if (!t0) t0 = t; var p = Math.min((t - t0) / 1400, 1), v = Math.round(fin * (1 - Math.pow(1 - p, 3))); el.textContent = v.toLocaleString('en-US'); if (p < 1) requestAnimationFrame(anim); })(performance.now());
+      });
+    }, { threshold: 0.6 });
+    cifras.forEach(function (c) { vistos.observe(c); });
+    // medallas: entrada escalonada y toque para voltear
+    var med = document.querySelector('.ds-medallas');
+    if (med) {
+      med.querySelectorAll('li').forEach(function (li, i) { li.style.setProperty('--i', i); });
+      new IntersectionObserver(function (es, o) { es.forEach(function (e) { if (e.isIntersecting) { med.classList.add('ver'); o.disconnect(); } }); }, { threshold: 0.3 }).observe(med);
+      med.querySelectorAll('.med').forEach(function (b) { b.addEventListener('click', function () { b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') === 'true' ? 'false' : 'true'); }); });
+    }
+    // trayectoria: arrastrar con el mouse
+    var linea = document.querySelector('.ds-linea');
+    if (linea) {
+      var abajo = false, sx = 0, sl = 0;
+      linea.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') return; abajo = true; sx = e.clientX; sl = linea.scrollLeft; linea.classList.add('arrastra'); });
+      addEventListener('pointerup', function () { abajo = false; linea.classList.remove('arrastra'); });
+      linea.addEventListener('pointermove', function (e) { if (abajo) linea.scrollLeft = sl - (e.clientX - sx); });
+    }
+    // temas
+    var T = {
+      genai: { t: 'Cómo aplicar IA generativa en el trabajo diario del equipo, con criterio y sin exponer información.', ej: 'Ejemplo: con la CDAG trabajó con personal administrativo y gerencial para explorar cómo aplicar IA en sus tareas diarias.', temas: ['Diseño de proyectos con IA generativa', 'IA aplicada a tareas administrativas y gerenciales', 'Agentes de voz y automatización de procesos'], donde: ['PBS', 'CDAG'] },
+      ml: { t: 'Qué puede predecir un modelo, cuánto confiar en él y cómo se decide si vale la inversión.', ej: 'Ejemplo: en BAC Credomatic desarrolló modelos predictivos en R y Python para la Gerencia General.', temas: ['Principios de inteligencia artificial e IoT', 'Machine learning', 'Modelos de datos para la toma de decisiones'], donde: ['PBS', 'USAC'] },
+      bi: { t: 'Una sola versión de los números: del dato disperso al tablero que usa la gerencia.', ej: 'Ejemplo: en BAC Credomatic integró datos de AS400 y SQL Server en tableros ejecutivos de Power BI.', temas: ['Power BI y Tableau', 'Bases de datos con MySQL y Excel', 'Introducción a ciencia de datos y big data'], donde: ['Universidad Galileo', 'PBS'] },
+      nube: { t: 'Qué conviene llevar a la nube, en AWS o Azure, y qué decisiones de negocio dependen de eso.', ej: 'Respaldo: AWS Certified AI Business Strategist, AWS Machine Learning Specialty y Azure Data Fundamentals.', temas: ['Fundamentos de nube en AWS', 'Datos en Azure', 'Estrategia de negocio con IA en AWS'], donde: ['Universidad Galileo', 'AWS Community'] },
+      trans: { t: 'Cómo una organización adopta tecnologías nuevas sin perder el control del proyecto.', ej: 'Ejemplo: lideró equipos de analítica en Guatemala y América Latina, de científico de datos a gerente.', temas: ['Transformación digital', 'Tecnologías emergentes', 'Gestión ágil de proyectos con Scrum'], donde: ['PBS', 'Universidad Galileo'] }
+    };
+    var tabs = document.querySelectorAll('.ds-tabs button'), panel = document.getElementById('ds-panel'), tocado = false;
+    function mostrar(b) {
+      var d = T[b.dataset.t];
+      tabs.forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); x.tabIndex = x === b ? 0 : -1; });
+      panel.classList.add('cambia');
+      setTimeout(function () {
+        document.getElementById('ds-t').textContent = d.t;
+        document.getElementById('ds-ej').textContent = d.ej;
+        document.getElementById('ds-temas').innerHTML = d.temas.map(function (s) { return '<li>' + s + '</li>'; }).join('');
+        document.getElementById('ds-donde').innerHTML = d.donde.map(function (s) { return '<span>' + s + '</span>'; }).join('');
+        panel.classList.remove('cambia');
+      }, reduce ? 0 : 180);
+    }
+    tabs.forEach(function (b, i) {
+      b.tabIndex = i ? -1 : 0;
+      b.addEventListener('click', function () { tocado = true; mostrar(b); });
+      b.addEventListener('keydown', function (e) { var k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!k) return; var n = tabs[(i + k + tabs.length) % tabs.length]; n.focus(); mostrar(n); });
+    });
+    // botón que preselecciona Capacitación en el formulario
+    document.querySelectorAll('[data-cap]').forEach(function (a) { a.addEventListener('click', function () { var s = document.getElementById('tema'), t = document.querySelector('.ds-tabs [aria-selected="true"]'); if (s && t && tocado) s.value = t.textContent; }); });
+  })();
+  // ===== Fotos: portada en movimiento y galería =====
+  (function () {
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var EXT = ['jpg', 'jpeg', 'webp', 'png'];
+    // prueba todas las extensiones a la vez y se queda con la primera que exista
+    function probar(base, exts, ok, no) {
+      var pend = exts.length, hecho = false;
+      exts.forEach(function (e) {
+        var img = new Image();
+        img.onload = function () { if (!hecho) { hecho = true; ok(img.src); } };
+        img.onerror = function () { if (--pend === 0 && !hecho && no) no(); };
+        img.src = base + '.' + e;
+      });
+    }
+    // foto-1, foto-2, ... se entregan una a una apenas cargan; se detiene en el primer número que falte
+    function cargar(dir, max, cada, fin) {
+      (function sig(n) {
+        if (n > max) { if (fin) fin(); return; }
+        probar('../assets/fotos/' + dir + '/foto-' + n, EXT, function (src) { cada(src, n); sig(n + 1); }, fin);
+      })(1);
+    }
+
+    // galería
+    var sec = document.getElementById('aula'), grid = document.getElementById('aula-grid');
+    var obs = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('ver'); obs.unobserve(e.target); } }); }, { threshold: 0.25 });
+    cargar('galeria', 12, function (src, n) {
+      var f = document.createElement('figure'), img = new Image(); img.src = src; img.alt = ''; f.appendChild(img); grid.appendChild(f);
+      img.style.transitionDelay = ((n - 1) % 4) * 90 + 'ms'; sec.hidden = false; obs.observe(f);
+      // la última foto se estira para que no quede hueco al final del mosaico (4 o 2 columnas)
+      var celdas = 4 + (grid.children.length - 1), ult = grid.lastElementChild;
+      [].forEach.call(grid.children, function (x) { x.style.removeProperty('--s4'); x.style.removeProperty('--s2'); });
+      if (grid.children.length > 1) { ult.style.setProperty('--s4', 1 + (4 - celdas % 4) % 4); ult.style.setProperty('--s2', 1 + (2 - celdas % 2) % 2); }
+    });
+  })();
+</script>
+<script src="fondo-fotos.js" defer></script>
+</body>
+</html>

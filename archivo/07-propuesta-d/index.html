@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuesta D · IA de confianza · Signal_IA</title>
+<link rel="icon" href="../../assets/logos/propuesta-d_app-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/fonts.css">
+<style>
+  :root {
+    --negro: #111111; --papel: #FFFFFF; --durazno: #FFF4EB; --naranja: #FF7A2F; --naranja-t: #B93D07; --mandarina: #FFA866;
+    --texto: #111111; --texto-2: #4A4A4A; --linea: #E4E0DC; --claro: #D6D6D6;
+    --display: "Futura PT", "Futura", "Jost", sans-serif;
+    --text: "Inter", system-ui, sans-serif;
+    --gutter: clamp(20px, 4vw, 56px);
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--text); font-size: 1rem; line-height: 1.6; color: var(--texto); background: var(--papel); -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--mandarina); color: var(--negro); }
+  :focus-visible { outline: 2px solid var(--naranja-t); outline-offset: 3px; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { width: 100%; max-width: 1400px; margin-inline: auto; padding-inline: var(--gutter); }
+  .sec { padding-block: clamp(72px, 10vh, 120px); }
+  .dz { background: var(--durazno); }
+  .ng { background: var(--negro); color: #fff; }
+  .ng .sub { color: var(--claro); }
+  .ng :focus-visible { outline-color: var(--mandarina); }
+  .h2 { font-family: var(--display); font-weight: 700; letter-spacing: -0.025em; line-height: 1.05; font-size: clamp(2.2rem, 4.2vw, 3.8rem); text-wrap: balance; }
+  .h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.015em; line-height: 1.15; font-size: 1.45rem; }
+  .sub { color: var(--texto-2); max-width: 56ch; font-size: 1.0625rem; }
+  .et { font-size: 0.875rem; font-weight: 600; color: var(--naranja-t); }
+  .ng .et { color: var(--mandarina); }
+  .head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: end; margin-bottom: 48px; }
+  .btn { display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 22px; font: 500 1.0625rem/1 var(--text); background: var(--mandarina); color: var(--negro); transition: background-color .2s var(--ease); }
+  .btn:hover { background: var(--naranja); }
+  .btn svg { width: 22px; height: 22px; }
+
+  /* portada */
+  .portada { position: relative; overflow: hidden; }
+  .portada .arte { position: absolute; inset: 0; }
+  .portada .arte svg { width: 100%; height: 100%; }
+  .portada .wrap { position: relative; min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto; gap: 32px; padding-block: 28px 40px; }
+  .portada .top { display: flex; justify-content: space-between; align-items: center; gap: 16px; border-bottom: 1px solid #333; padding-bottom: 20px; }
+  .portada .top a { font-size: 1rem; }
+  .portada .top a:hover { color: var(--mandarina); }
+  .portada .top nav { display: flex; gap: 28px; }
+  .portada .centro { align-self: center; display: grid; gap: 32px; }
+  .portada .centro img { width: min(100%, 780px); }
+  .portada h1 { font-family: var(--display); font-weight: 700; font-size: clamp(2.4rem, 5vw, 4.6rem); line-height: 1.02; letter-spacing: -0.025em; }
+  .portada h1 span { color: var(--mandarina); display: block; }
+  .portada .pie { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; border-top: 1px solid #333; padding-top: 20px; font-size: 0.9375rem; color: var(--claro); }
+  .portada .pie b { display: block; color: #fff; font-weight: 600; margin-bottom: 4px; }
+
+  /* interior */
+  .decl { display: grid; grid-template-columns: 240px 1fr; border-top: 2px solid var(--negro); }
+  .decl dt, .decl dd { padding: 26px 0; border-bottom: 1px solid var(--linea); }
+  .decl dt { font-weight: 600; color: var(--naranja-t); padding-top: 32px; }
+  .decl dd { font-family: var(--display); font-weight: 500; font-size: clamp(1.4rem, 2.2vw, 2rem); line-height: 1.3; max-width: 42ch; }
+  .valores { margin-top: 56px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+  .valores div { background: var(--durazno); padding: 28px 24px; display: grid; gap: 12px; align-content: start; }
+  .valores .h3 { font-size: 1.9rem; }
+  .valores p { color: var(--texto-2); }
+  .valores .se { font-size: 0.9375rem; color: var(--texto); border-top: 1px solid #F0D9C6; padding-top: 12px; }
+
+  /* tono */
+  .tono { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(32px, 5vw, 80px); }
+  .rasgos { list-style: none; }
+  .rasgos li { padding: 18px 0; border-top: 1px solid #333; display: grid; gap: 2px; }
+  .rasgos b { font-family: var(--display); font-weight: 700; font-size: 1.3rem; }
+  .rasgos span { color: var(--claro); font-size: 0.9375rem; }
+  table.pares { width: 100%; border-collapse: collapse; }
+  .pares th { text-align: left; font-size: 0.875rem; font-weight: 600; color: var(--mandarina); padding: 0 16px 12px 0; border-bottom: 1px solid #555; }
+  .pares td { padding: 18px 16px 18px 0; border-bottom: 1px solid #333; vertical-align: top; font-size: 0.9375rem; }
+  .pares td:first-child { color: var(--claro); width: 16%; font-size: 0.875rem; }
+  .pares td.no { color: #A3A3A3; }
+
+  /* logo */
+  .logos { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+  .lf { display: grid; place-items: center; min-height: 260px; padding: 40px; position: relative; border: 1px solid var(--linea); }
+  .lf .et { position: absolute; left: 18px; top: 14px; }
+  .lf.ng { border-color: var(--negro); }
+  .lf.dz { border-color: var(--durazno); }
+  .lf.nar { background: var(--mandarina); border-color: var(--mandarina); }
+  .lf.nar .et { color: var(--negro); }
+  .w8 { grid-column: span 8; } .w4 { grid-column: span 4; } .w6 { grid-column: span 6; } .w3 { grid-column: span 3; }
+  .lf .wm { width: 80%; }
+  .lf .ic { width: 130px; height: 130px; }
+  .lf .mk { width: 140px; }
+  .fila { display: flex; gap: 32px; align-items: end; flex-wrap: wrap; justify-content: center; }
+  .fila div { display: grid; gap: 8px; justify-items: center; font-size: 0.8125rem; color: var(--texto-2); text-align: center; max-width: 170px; }
+
+  /* color */
+  .colores { display: grid; grid-template-columns: 2.4fr 1.6fr 1.1fr 1.1fr 1.1fr 1fr; min-height: 320px; }
+  .sw { padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; border: 1px solid transparent; cursor: copy; text-align: left; font: inherit; color: inherit; }
+  .sw .h3 { font-size: 1.35rem; }
+  .sw dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: 0.8125rem; }
+  .sw dt { opacity: .75; }
+  .reglas { margin-top: 24px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .reglas p { border-top: 2px solid var(--negro); padding-top: 12px; font-size: 0.9375rem; color: var(--texto-2); }
+  .reglas b { display: block; color: var(--texto); }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, calc(100% + 40px)); visibility: hidden; background: var(--negro); color: #fff; padding: 12px 22px; font-size: 0.9375rem; transition: transform .35s var(--ease), visibility .35s; z-index: 50; }
+  .toast.on { transform: translate(-50%, 0); visibility: visible; }
+
+  /* tipo */
+  .tipos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+  .tipo { border-top: 2px solid var(--negro); padding-top: 20px; display: grid; gap: 16px; align-content: start; }
+  .tipo .m { font-family: var(--display); font-weight: 700; letter-spacing: -0.03em; font-size: clamp(3.6rem, 7.5vw, 6.4rem); line-height: 1; }
+  .tipo .m.i { font-family: var(--text); font-weight: 400; letter-spacing: -0.02em; }
+  .tipo p { color: var(--texto-2); font-size: 0.9375rem; }
+  .escala { margin-top: 40px; border-top: 2px solid var(--negro); }
+  .escala div { display: grid; grid-template-columns: 170px 1fr; gap: 24px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--linea); }
+  .escala span { font-size: 0.8125rem; color: var(--texto-2); }
+
+  /* recursos */
+  .recursos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+  .rc { display: grid; gap: 14px; align-content: start; }
+  .rc .demo { aspect-ratio: 16 / 10; position: relative; overflow: hidden; display: grid; place-items: center; }
+  .rc .demo svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .rc p { color: var(--texto-2); font-size: 0.9375rem; }
+
+  /* aplicaciones */
+  .apps { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+  .app { container-type: inline-size; margin: 0; display: grid; gap: 10px; align-content: start; }
+  .app figcaption { font-size: 0.875rem; color: var(--texto-2); display: flex; justify-content: space-between; gap: 12px; }
+  .app figcaption b { color: var(--texto); font-weight: 600; }
+  .a6 { grid-column: span 6; } .a12 { grid-column: span 12; } .a3 { grid-column: span 3; } .a4 { grid-column: span 4; } .a8 { grid-column: span 8; }
+  .mesa { background: #EDE6DF; padding: 5cqw; display: grid; grid-template-columns: 1fr 1fr; gap: 3cqw; }
+  .tj { aspect-ratio: 85 / 55; padding: 3.6cqw; display: grid; align-content: space-between; box-shadow: 0 1.2cqw 3cqw rgba(17,17,17,.22); position: relative; overflow: hidden; }
+  .tj.f { background: var(--negro); place-items: center; align-content: center; }
+  .tj.f img { width: 30%; position: relative; }
+  .tj.f svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .tj.b { background: var(--papel); color: var(--texto); }
+  .tj.b img { width: 46%; }
+  .tj.b .n { font-family: var(--display); font-weight: 700; font-size: 2.5cqw; line-height: 1.1; }
+  .tj.b .c { font-size: 1.3cqw; line-height: 1.5; color: var(--texto-2); }
+  .mail { background: var(--papel); color: var(--texto); padding: 4cqw; font-size: max(13px, 2.2cqw); }
+  .mail .cuerpo { color: var(--texto-2); border-bottom: 1px solid var(--linea); padding-bottom: 3cqw; margin-bottom: 3cqw; }
+  .firma-m { display: grid; grid-template-columns: auto 1fr; gap: 3cqw; align-items: center; }
+  .firma-m img { width: max(48px, 10cqw); }
+  .firma-m b { font-family: var(--display); font-weight: 700; font-size: 1.15em; display: block; }
+  .firma-m span { color: var(--texto-2); }
+  .li { aspect-ratio: 1584 / 396; background: var(--negro); color: #fff; position: relative; overflow: hidden; display: grid; grid-template-columns: 1.3fr 1fr; align-items: center; padding: 0 5cqw; gap: 4cqw; }
+  .li svg.fondo { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .li > *:not(.fondo) { position: relative; }
+  .li .t { font-family: var(--display); font-weight: 700; font-size: 3.8cqw; line-height: 1.04; letter-spacing: -0.02em; }
+  .ig { aspect-ratio: 4 / 5; padding: 7cqw; display: grid; align-content: space-between; position: relative; overflow: hidden; }
+  .ig svg.fondo { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ig > *:not(.fondo) { position: relative; }
+  .ig .w { width: 50%; }
+  .ig.uno { background: var(--negro); color: #fff; }
+  .ig.uno .n { font-family: var(--display); font-weight: 700; font-size: 30cqw; line-height: .9; letter-spacing: -0.03em; }
+  .ig.uno p { font-size: 4.2cqw; color: var(--claro); }
+  .ig.dos { background: var(--durazno); color: var(--texto); }
+  .ig.dos .t { font-family: var(--display); font-weight: 700; font-size: 9cqw; line-height: 1.05; letter-spacing: -0.02em; }
+  .ig.dos svg.fl { width: 14cqw; height: 14cqw; color: var(--naranja-t); }
+  .ig.tres { background: var(--papel); color: var(--texto); border: 1px solid var(--linea); }
+  .ig.tres .t { font-family: var(--display); font-weight: 700; font-size: 8cqw; line-height: 1.06; }
+  .ig.tres ul { list-style: none; border-top: 0.6cqw solid var(--negro); }
+  .ig.tres li { padding: 2.6cqw 0; border-bottom: 1px solid var(--linea); font-size: 3.8cqw; display: flex; gap: 3cqw; align-items: center; }
+  .ig.tres li i { width: 6cqw; height: 2.4cqw; background: var(--naranja); clip-path: polygon(30% 0, 100% 0, 70% 100%, 0 100%); flex: none; }
+  .ig.cuatro { background: var(--mandarina); color: var(--negro); }
+  .ig.cuatro .t { font-family: var(--display); font-weight: 700; font-size: 10cqw; line-height: 1.02; letter-spacing: -0.02em; }
+  .ig.cuatro p { font-size: 4cqw; }
+  .slide { aspect-ratio: 16 / 9; background: var(--papel); border: 1px solid var(--linea); color: var(--texto); padding: 4.5cqw 5cqw; display: grid; grid-template-rows: auto 1fr auto; gap: 3cqw; position: relative; overflow: hidden; }
+  .slide .hd { display: flex; justify-content: space-between; font-size: 1.3cqw; color: var(--texto-2); border-bottom: 1px solid var(--linea); padding-bottom: 1.4cqw; }
+  .slide .bd { display: grid; grid-template-columns: 1fr 1.1fr; gap: 5cqw; align-items: center; }
+  .slide h4 { font-family: var(--display); font-weight: 700; font-size: 3.8cqw; line-height: 1.06; letter-spacing: -0.02em; }
+  .slide .pil { display: grid; gap: 1.4cqw; }
+  .slide .pil div { background: var(--durazno); padding: 1.8cqw 2.2cqw; display: grid; gap: 0.4cqw; font-size: 1.4cqw; color: var(--texto-2); }
+  .slide .pil b { font-family: var(--display); font-size: 1.9cqw; color: var(--texto); }
+  .slide .ft { display: flex; justify-content: space-between; align-items: center; font-size: 1.1cqw; color: var(--texto-2); }
+  .slide .ft img { height: 1.6cqw; width: auto; }
+  .rep { aspect-ratio: 210 / 297; background: var(--negro); color: #fff; padding: 8cqw; display: grid; grid-template-rows: auto 1fr auto; position: relative; overflow: hidden; }
+  .rep img.w { width: 56%; }
+  .rep svg.fondo { position: absolute; left: 0; right: 0; bottom: 18%; width: 100%; height: auto; }
+  .rep h4 { position: relative; font-family: var(--display); font-weight: 700; font-size: 9cqw; line-height: 1.04; margin-top: 8cqw; letter-spacing: -0.02em; }
+  .rep .ft { position: relative; display: flex; justify-content: space-between; font-size: 2.8cqw; color: var(--claro); border-top: 1px solid #444; padding-top: 3cqw; }
+
+  /* sitio */
+  .sitio { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+  .sitio .info { display: grid; gap: 22px; }
+  .sitio ul { list-style: none; border-top: 2px solid var(--negro); }
+  .sitio li { padding: 12px 0; border-bottom: 1px solid var(--linea); color: var(--texto-2); }
+  .sitio li b { color: var(--texto); }
+  .pantalla { container-type: inline-size; border: 1px solid var(--linea); box-shadow: 0 24px 48px -28px rgba(17,17,17,.35); }
+  .pantalla .barra { height: 36px; display: flex; align-items: center; gap: 8px; padding: 0 14px; font-size: 0.8125rem; color: var(--texto-2); border-bottom: 1px solid var(--linea); }
+  .pantalla .barra i { width: 10px; height: 10px; border-radius: 50%; background: var(--linea); }
+  .pantalla .vp { height: 62.5cqw; position: relative; overflow: hidden; }
+  .pantalla iframe { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; border: 0; transform-origin: 0 0; transform: scale(calc(100cqw / 1440px)); }
+  footer { padding-block: 40px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 0.9375rem; color: var(--claro); }
+  footer a { color: #fff; } footer a:hover { color: var(--mandarina); }
+
+  @media (max-width: 1000px) {
+    .head, .tono, .sitio { grid-template-columns: 1fr; }
+    .portada .pie { grid-template-columns: 1fr 1fr; }
+    .portada .top nav a:not(:last-child) { display: none; }
+    .w8, .w4, .w6 { grid-column: 1 / -1; } .w3 { grid-column: span 6; }
+    .colores { grid-template-columns: 1fr 1fr; } .reglas { grid-template-columns: 1fr 1fr; }
+    .tipos, .recursos, .valores { grid-template-columns: 1fr; }
+    .a6, .a8, .a4 { grid-column: 1 / -1; } .a3 { grid-column: span 6; }
+  }
+  @media (max-width: 640px) {
+    .decl { grid-template-columns: 1fr; } .decl dt { border-bottom: 0; padding-bottom: 0; }
+    .reglas, .colores, .portada .pie { grid-template-columns: 1fr; }
+    .a3 { grid-column: 1 / -1; }
+    .escala div { grid-template-columns: 1fr; gap: 4px; }
+    .pares td:first-child { width: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="ng portada">
+  <div class="arte" aria-hidden="true"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#222" stroke-width="1"><path d="M840 0v900M960 0v900M1080 0v900M1200 0v900M1320 0v900M720 150h720M720 300h720M720 450h720M720 600h720M720 750h720"/></g><g fill="#FF7A2F"><rect x="980" y="480" width="60" height="200" opacity=".5"/><rect x="1100" y="380" width="60" height="300" opacity=".7"/><rect x="1220" y="260" width="60" height="420"/></g><polygon points="920,420 1500,420 1440,490 860,490" fill="#FF7A2F" opacity=".9"/></svg></div>
+  <div class="wrap">
+    <div class="top"><a href="../index.html">← Entregables</a><nav><a href="#interior">Mundo interior</a><a href="#visual">Mundo visual</a><a href="#aplicaciones">Aplicaciones</a><a href="sitio.html">Ver sitio</a></nav></div>
+    <div class="centro">
+      <img src="../../assets/logos/propuesta-d_wordmark_claro.svg" alt="Signal_IA, logotipo de la propuesta D">
+      <h1>IA de confianza<span>Propuesta D, terminada</span></h1>
+    </div>
+    <div class="pie">
+      <p><b>Idea</b>La IA solo escala cuando la empresa confía en ella.</p>
+      <p><b>Para quién</b>Gerencias de sectores regulados: banca, seguros, BPO.</p>
+      <p><b>Prioriza</b>Gobierno de datos, IA responsable y valor sostenido.</p>
+      <p><b>Inspiración</b>Firma global de servicios profesionales: negro, naranja, esquinas rectas, titulares gruesos.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="sec" id="interior" aria-labelledby="h-int">
+    <div class="wrap">
+      <div class="head"><h2 class="h2" id="h-int">Mundo interior</h2><p class="sub">Esta propuesta convierte la confianza en el producto: lo que el cliente compra es poder poner la IA en el centro del negocio sin miedo.</p></div>
+      <dl class="decl">
+        <dt>Propósito</dt><dd>Que las empresas de Guatemala puedan confiar en la inteligencia artificial que usan.</dd>
+        <dt>Misión</dt><dd>Gobernamos datos, implementamos IA responsable y medimos su valor, para que cada solución sea segura, explicable y rentable.</dd>
+        <dt>Visión</dt><dd>Ser la firma que los directorios de Centroamérica llaman cuando la IA tiene que pasar una auditoría.</dd>
+        <dt>Posicionamiento</dt><dd>Para gerencias de sectores regulados que necesitan usar IA sin poner en riesgo sus datos ni su reputación, Signal_IA diseña soluciones gobernadas y medibles desde el primer día. A diferencia de quien promete velocidad, entrega confianza que se sostiene.</dd>
+      </dl>
+      <div class="valores">
+        <div><p class="h3">Confianza</p><p>Se gana con cada entrega cumplida, no con una presentación.</p><p class="se">Se ve en: «IA en la que su empresa puede confiar», la promesa del sitio.</p></div>
+        <div><p class="h3">Transparencia</p><p>El cliente sabe qué datos usa cada modelo y por qué decide lo que decide.</p><p class="se">Se ve en: los cuatro principios de IA responsable.</p></div>
+        <div><p class="h3">Valor sostenido</p><p>Un resultado que dura vale más que uno que impresiona.</p><p class="se">Se ve en: monitoreo continuo del resultado acordado.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec ng" aria-labelledby="h-tono">
+    <div class="wrap">
+      <div class="head"><h2 class="h2" id="h-tono">Tono de voz</h2><p class="sub">Asesor de confianza. Directo, seguro y sin jerga: habla de riesgo y de valor con la misma calma.</p></div>
+      <div class="tono">
+        <ul class="rasgos">
+          <li><b>Directo</b><span>La conclusión primero, el detalle después.</span></li>
+          <li><b>Seguro, no alarmista</b><span>Nombra el riesgo y cómo se controla.</span></li>
+          <li><b>Responsable</b><span>Promete solo lo que se puede medir.</span></li>
+          <li><b>De usted</b><span>Formal, sin rigidez.</span></li>
+        </ul>
+        <table class="pares">
+          <thead><tr><th scope="col">Pieza</th><th scope="col">Así sí</th><th scope="col">Así no</th></tr></thead>
+          <tbody>
+            <tr><td>Titular</td><td>IA en la que su empresa puede confiar.</td><td class="no">Revolucione su negocio con IA de última generación.</td></tr>
+            <tr><td>Riesgo</td><td>Sus datos se quedan en su nube, con accesos controlados y registro de uso.</td><td class="no">No se preocupe, la IA es totalmente segura.</td></tr>
+            <tr><td>LinkedIn</td><td>Antes de conectar un agente a sus clientes, pregunte quién lo supervisa. Esta es nuestra respuesta.</td><td class="no">Los hackers ya usan IA. ¿Y su empresa?</td></tr>
+            <tr><td>Correo</td><td>Le propongo revisar con su equipo de riesgo cómo se gobernaría el piloto antes de empezarlo.</td><td class="no">Podemos tenerlo funcionando la próxima semana.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="visual" aria-labelledby="h-logo">
+    <div class="wrap">
+      <div class="head"><h2 class="h2" id="h-logo">Logotipo</h2><p class="sub">SIGNAL_IA en Futura Medium, en negro. El guion bajo se inclina y se vuelve naranja: la señal que avanza. El símbolo es la S con esa misma barra.</p></div>
+      <div class="logos">
+        <div class="lf w8"><span class="et">Principal</span><img class="wm" src="../../assets/logos/propuesta-d_wordmark.svg" alt="Logotipo SIGNAL_IA con guion bajo naranja inclinado"></div>
+        <div class="lf w4 dz"><span class="et">Ícono de app</span><img class="ic" src="../../assets/logos/propuesta-d_app-icon.svg" alt="Ícono: S con barra naranja sobre negro"></div>
+        <div class="lf w6 ng"><span class="et">Sobre negro</span><img class="wm" src="../../assets/logos/propuesta-d_wordmark_claro.svg" alt="Logotipo blanco sobre negro"></div>
+        <div class="lf w3"><span class="et">Símbolo</span><img class="mk" src="../../assets/logos/propuesta-d_mark.svg" alt="Símbolo S con barra naranja"></div>
+        <div class="lf w3 nar"><span class="et">Sobre mandarina</span><img class="mk" src="../../assets/logos/propuesta-d_mark.svg" alt="Símbolo sobre mandarina"></div>
+        <div class="lf w6"><span class="et">La barra</span><div class="fila"><div><svg viewBox="0 0 120 40" width="120" aria-hidden="true"><polygon points="14,0 120,0 106,40 0,40" fill="#FF7A2F"/></svg>Inclinación de 20 grados, siempre hacia adelante</div><div><svg viewBox="0 0 120 40" width="120" aria-hidden="true"><rect width="120" height="40" fill="#111"/><polygon points="40,8 104,8 96,32 32,32" fill="#FF7A2F"/></svg>Una por composición</div></div></div>
+        <div class="lf w6"><span class="et">Tamaño mínimo</span><div class="fila"><div><img src="../../assets/logos/propuesta-d_wordmark.svg" alt="" style="width:120px">Pantalla: 120 px</div><div><img src="../../assets/logos/propuesta-d_wordmark.svg" alt="" style="width:96px">Impreso: 25 mm</div><div><img src="../../assets/logos/propuesta-d_mark.svg" alt="" style="width:36px">Símbolo: 36 px</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dz" aria-labelledby="h-color">
+    <div class="wrap">
+      <div class="head"><h2 class="h2" id="h-color">Color</h2><p class="sub">Blanco y negro para la seriedad, naranja para la señal, durazno para dar calidez a los bloques. Toque una muestra para copiar su HEX.</p></div>
+      <div class="colores">
+        <button class="sw" style="background:#FFFFFF;border-color:#E4E0DC" data-hex="#FFFFFF"><span class="h3">Blanco</span><dl><dt>HEX</dt><dd>#FFFFFF</dd><dt>Uso</dt><dd>Base</dd></dl></button>
+        <button class="sw" style="background:#111111;color:#fff" data-hex="#111111"><span class="h3">Negro</span><dl><dt>HEX</dt><dd>#111111</dd><dt>Uso</dt><dd>Texto y bandas</dd></dl></button>
+        <button class="sw" style="background:#FF7A2F;color:#111" data-hex="#FF7A2F"><span class="h3">Naranja</span><dl><dt>HEX</dt><dd>#FF7A2F</dd><dt>Uso</dt><dd>Barra y gráficos</dd></dl></button>
+        <button class="sw" style="background:#FFA866;color:#111" data-hex="#FFA866"><span class="h3">Mandarina</span><dl><dt>HEX</dt><dd>#FFA866</dd><dt>Uso</dt><dd>Botones</dd></dl></button>
+        <button class="sw" style="background:#B93D07;color:#fff" data-hex="#B93D07"><span class="h3">Óxido</span><dl><dt>HEX</dt><dd>#B93D07</dd><dt>Uso</dt><dd>Texto naranja</dd></dl></button>
+        <button class="sw" style="background:#FFF4EB;border-color:#F0D9C6" data-hex="#FFF4EB"><span class="h3">Durazno</span><dl><dt>HEX</dt><dd>#FFF4EB</dd><dt>Uso</dt><dd>Bloques</dd></dl></button>
+      </div>
+      <div class="reglas">
+        <p><b>Negro sobre blanco: 18.88:1</b>Todo el texto.</p>
+        <p><b>Negro sobre mandarina: 9.93:1</b>Botones principales.</p>
+        <p><b>Óxido sobre durazno: 5.19:1</b>Etiquetas y flechas en texto.</p>
+        <p><b>Naranja #E8590C sobre blanco: 3.58:1</b>Por eso el naranja vivo nunca va como texto.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-tipo">
+    <div class="wrap">
+      <div class="head"><h2 class="h2" id="h-tipo">Tipografía</h2><p class="sub">Futura Bold, apretada, para titulares con peso de firma establecida. Inter Regular para leer con calma.</p></div>
+      <div class="tipos">
+        <div class="tipo"><span class="et">Futura PT Bold · web: Jost 700</span><p class="m">Aa confíe</p><p>Titulares en tipo oración, interletra −0.025 em.</p></div>
+        <div class="tipo"><span class="et">Inter · 400, 500, 600</span><p class="m i">Aa 85%</p><p>Texto a 17 px, botones en Inter 500 sin mayúsculas.</p></div>
+      </div>
+      <div class="escala">
+        <div><span>Display · 45 a 90 px</span><p class="h2" style="font-size:clamp(2rem,4vw,3.6rem)">IA en la que puede confiar</p></div>
+        <div><span>H2 · 34 a 58 px</span><p class="h2" style="font-size:clamp(1.6rem,2.6vw,2.4rem)">Historias reales. Resultados medidos.</p></div>
+        <div><span>H3 · 22 a 30 px</span><p class="h3">Escale con IA responsable</p></div>
+        <div><span>Texto · 17 px</span><p>Gobernamos sus datos e implementamos IA responsable.</p></div>
+        <div><span>Etiqueta · 14 px</span><p class="et">Manufactura</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0" aria-labelledby="h-rec">
+    <div class="wrap">
+      <div class="head"><h2 class="h2" id="h-rec">Recursos gráficos</h2><p class="sub">Tres piezas que reemplazan la fotografía de archivo y hacen reconocible la propuesta.</p></div>
+      <div class="recursos">
+        <div class="rc"><div class="demo" style="background:var(--negro)"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#FF7A2F"><rect x="190" y="90" width="24" height="80" opacity=".5"/><rect x="226" y="60" width="24" height="110" opacity=".75"/><rect x="262" y="30" width="24" height="140"/></g><polygon points="0,90 200,90 180,118 -20,118" fill="#FF7A2F"/></svg></div><p class="h3">Barra inclinada</p><p>Cruza la imagen una sola vez. Es el guion bajo del logotipo a gran escala.</p></div>
+        <div class="rc"><div class="demo dz"><svg viewBox="0 0 320 200" aria-hidden="true"><text x="30" y="80" font-family="Jost, sans-serif" font-weight="700" font-size="34" fill="#111">Gobierne</text><text x="30" y="118" font-family="Jost, sans-serif" font-weight="700" font-size="34" fill="#111">sus datos</text><path d="M30 160h50M68 150l12 10-12 10" fill="none" stroke="#B93D07" stroke-width="2.5"/></svg></div><p class="h3">Bloque durazno con flecha</p><p>Tarjeta sin borde ni radio. La flecha naranja es la única acción.</p></div>
+        <div class="rc"><div class="demo" style="background:#2A1A10"><svg viewBox="0 0 320 200" aria-hidden="true"><circle cx="160" cy="100" r="62" fill="none" stroke="#4A2E1C" stroke-width="16"/><circle cx="160" cy="100" r="62" fill="none" stroke="#FF7A2F" stroke-width="16" stroke-dasharray="265 390" transform="rotate(-90 160 100)"/><text x="160" y="112" text-anchor="middle" font-family="Jost, sans-serif" font-weight="700" font-size="34" fill="#fff">68%</text></svg></div><p class="h3">Dato en naranja</p><p>Gráficos de una sola serie, en naranja sobre fondo oscuro.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dz" id="aplicaciones" aria-labelledby="h-apps">
+    <div class="wrap">
+      <div class="head"><h2 class="h2" id="h-apps">Aplicaciones</h2><p class="sub">Tarjeta, firma, perfil, publicaciones, presentación y la portada del informe de gobierno de IA.</p></div>
+      <div class="apps">
+        <figure class="app a6"><div class="mesa"><div class="tj f"><svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><polygon points="0,150 200,150 180,175 -20,175" fill="#FF7A2F"/></svg><img src="../../assets/logos/propuesta-d_mark_claro.svg" alt=""></div><div class="tj b"><img src="../../assets/logos/propuesta-d_wordmark.svg" alt=""><div><p class="n">Ariel Chitay</p><p class="c">Fundador<br>+502 5587 6483<br>arielchitay91@gmail.com</p></div></div></div><figcaption><b>Tarjeta de presentación</b><span>85 × 55 mm</span></figcaption></figure>
+        <figure class="app a6"><div class="mesa" style="grid-template-columns:1fr"><div class="mail"><p class="cuerpo">Licenciada Castillo: le propongo revisar con su equipo de riesgo cómo se gobernaría el piloto antes de empezarlo.</p><div class="firma-m"><img src="../../assets/logos/propuesta-d_mark.svg" alt=""><div><b>Ariel Chitay</b><span>Fundador · Signal_IA<br>+502 5587 6483</span></div></div></div></div><figcaption><b>Firma de correo</b><span>HTML, símbolo a 48 px</span></figcaption></figure>
+        <figure class="app a12"><div class="li"><svg class="fondo" viewBox="0 0 1584 396" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#FF7A2F"><rect x="1160" y="180" width="50" height="160" opacity=".5"/><rect x="1240" y="120" width="50" height="220" opacity=".75"/><rect x="1320" y="60" width="50" height="280"/></g><polygon points="900,170 1600,170 1570,220 870,220" fill="#FF7A2F"/></svg><p class="t">IA en la que su empresa puede confiar.</p></div><figcaption><b>Portada de LinkedIn</b><span>1584 × 396 px</span></figcaption></figure>
+        <figure class="app a3"><div class="ig uno"><svg class="fondo" viewBox="0 0 300 375" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><polygon points="0,120 190,120 170,145 -20,145" fill="#FF7A2F"/></svg><img class="w" src="../../assets/logos/propuesta-d_wordmark_claro.svg" alt=""><p class="n">85%</p><p>menos tiempo de reportería para la alta gerencia. Banca.</p></div><figcaption><b>Instagram · historia</b><span>1080 × 1350</span></figcaption></figure>
+        <figure class="app a3"><div class="ig dos"><img class="w" src="../../assets/logos/propuesta-d_wordmark.svg" alt=""><p class="t">Gobierne sus datos antes de pedirle algo a la IA.</p><svg class="fl" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h30M24 10l10 10-10 10" fill="none" stroke="currentColor" stroke-width="2"/></svg></div><figcaption><b>Instagram · enfoque</b><span>1080 × 1350</span></figcaption></figure>
+        <figure class="app a3"><div class="ig tres"><img class="w" src="../../assets/logos/propuesta-d_wordmark.svg" alt=""><p class="t">IA responsable, en cuatro principios</p><ul><li><i></i>Transparencia</li><li><i></i>Seguridad</li><li><i></i>Supervisión humana</li><li><i></i>Valor medido</li></ul></div><figcaption><b>Instagram · carrusel</b><span>Portada</span></figcaption></figure>
+        <figure class="app a3"><div class="ig cuatro"><img class="w" src="../../assets/logos/propuesta-d_wordmark.svg" alt=""><p class="t">¿Quién supervisa a su agente de IA?</p><p>Conversemos sobre su próximo paso.</p></div><figcaption><b>Instagram · pregunta</b><span>1080 × 1350</span></figcaption></figure>
+        <figure class="app a8"><div class="slide"><div class="hd"><span>Propuesta de diagnóstico</span><span>Confidencial</span></div><div class="bd"><h4>Pase de la prueba a la confianza</h4><div class="pil"><div><b>Gobierne sus datos</b>Inventario, dueños y calidad medida.</div><div><b>Escale con IA responsable</b>Supervisión, seguridad y explicación.</div><div><b>Mida el valor real</b>Línea base y métrica auditable.</div></div></div><div class="ft"><img src="../../assets/logos/propuesta-d_wordmark.svg" alt=""><span>3 de 10</span></div></div><figcaption><b>Presentación comercial</b><span>16:9</span></figcaption></figure>
+        <figure class="app a4"><div class="rep"><img class="w" src="../../assets/logos/propuesta-d_wordmark_claro.svg" alt=""><svg class="fondo" viewBox="0 0 300 80" aria-hidden="true"><polygon points="0,20 230,20 205,60 -25,60" fill="#FF7A2F"/></svg><h4>Informe de gobierno de IA</h4><div class="ft"><span>Ejemplo de portada</span><span>Confidencial</span></div></div><figcaption><b>Portada de informe</b><span>A4</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-sitio">
+    <div class="wrap sitio">
+      <div class="info">
+        <h2 class="h2" id="h-sitio">Sitio web</h2>
+        <p class="sub">Un sitio de firma establecida: promesa clara, tres frentes de trabajo y pruebas antes de pedir el contacto.</p>
+        <ul>
+          <li><b>0 a 5 s:</b> titular sobre negro y la barra naranja que cruza la pantalla.</li>
+          <li><b>5 a 15 s:</b> tres bloques durazno: datos, IA responsable, valor.</li>
+          <li><b>15 a 30 s:</b> historias reales con su cifra, en cuadrícula escalonada.</li>
+          <li><b>Acción:</b> «Conversemos sobre su próximo paso» por WhatsApp.</li>
+        </ul>
+        <a class="btn" href="sitio.html" style="width:fit-content">Abrir el sitio completo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+      </div>
+      <div class="pantalla"><div class="barra"><i></i><i></i><i></i><span>signal-ia · propuesta D</span></div><div class="vp"><iframe src="sitio.html" title="Sitio de la propuesta D" loading="lazy" tabindex="-1"></iframe></div></div>
+    </div>
+  </section>
+</main>
+
+<footer class="ng"><div class="wrap"><a href="../06-propuesta-c-identidad/index.html">← Propuesta C</a><span>Signal_IA · Propuesta D · IA de confianza</span><a href="../index.html">Entregables</a></div></footer>
+<div class="toast" role="status" aria-live="polite"></div>
+<script>
+  var t = document.querySelector('.toast'), h;
+  document.querySelectorAll('.sw').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = b.dataset.hex;
+      (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(function () { t.textContent = v + ' copiado'; }, function () { t.textContent = v; });
+      t.classList.add('on'); clearTimeout(h); h = setTimeout(function () { t.classList.remove('on'); }, 1600);
+    });
+  });
+</script>
+</body>
+</html>
