@@ -5,11 +5,11 @@ en inteligencia artificial y datos en Guatemala.
 
 ## Páginas
 
-- `index.html`: redirige al sitio.
-- `06-propuesta-c/sitio.html`: página principal.
-- `06-propuesta-c/capacitaciones.html`: capacitación corporativa (dominio, organizaciones,
-  universidades, temas, trayectoria, galería y contacto).
-- `archivo/`: propuestas anteriores de Signal_IA, solo como registro.
+- `index.html`: página principal (`/`).
+- `capacitaciones/index.html`: capacitación corporativa (`/capacitaciones/`): dominio,
+  organizaciones, universidades, temas, trayectoria, galería y contacto.
+- `assets/css/fondo-fotos.css` y `assets/js/fondo-fotos.js`: fondo de fotos en movimiento.
+- `amplify.yml` y `customHttp.yml`: publicación en AWS Amplify Hosting (sin build) y headers.
 
 ## Cómo cambiar fotos y logos
 
@@ -25,9 +25,9 @@ Cada carpeta trae un `LEEME.txt` con los nombres exactos.
 | `assets/logos/universidades/` | Logos de universidades |
 
 Las fotos se leen en orden (`foto-1`, `foto-2`...) hasta el primer número que falte.
-La duración y el efecto del fondo están en `06-propuesta-c/fondo-fotos.css` y en los
+La duración y el efecto del fondo están en `assets/css/fondo-fotos.css` y en los
 atributos `data-duracion` y `data-transicion` de cada página.
 
 ## Verlo en local
 
-Abra `index.html` en el navegador.
+Desde la carpeta del proyecto: `python -m http.server 8000` y abra http://localhost:8000

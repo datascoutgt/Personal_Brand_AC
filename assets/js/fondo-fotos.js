@@ -20,7 +20,8 @@
    ===================================================================== */
 (function () {
   var EXT = ['jpg', 'jpeg', 'webp', 'png'];
-  var RAIZ = '../assets/fotos/';
+  // carpeta de fotos relativa a este script (assets/js/ -> assets/fotos/), sirve desde cualquier página
+  var RAIZ = new URL('../fotos/', (document.currentScript && document.currentScript.src) || location.href).href;
   var MOVS = ['', 'm-b', 'm-c', 'm-d']; // cuatro direcciones de paneo que se alternan
 
   // prueba todas las extensiones a la vez; ok(src) con la primera que cargue, no() si ninguna
