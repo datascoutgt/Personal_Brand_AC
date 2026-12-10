@@ -285,6 +285,14 @@
   .med:hover .hex, .med[aria-expanded="true"] .hex { transform: rotateY(-180deg); }
   .med:hover .det, .med[aria-expanded="true"] .det { transform: rotateY(0); }
   .med .hex b.largo { font-size: clamp(0.8rem, 1.15vw, 1.05rem); }
+  .ds-cred { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 48px); }
+  .ds-cred-g { display: grid; gap: 14px; align-content: start; padding: clamp(18px, 2vw, 26px); border-radius: 20px; background: var(--esp-2); border: 1px solid rgba(255,255,255,.08); }
+  .ds-cred-g .ds-grupo { margin: 0; }
+  .ds-cred-g .ds-medallas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; }
+  .ds-cred-g .med .hex b { font-size: clamp(1rem, 1.5vw, 1.35rem); }
+  .ds-cred-g .med .hex i, .ds-cred-g .med .det { font-size: clamp(0.66rem, 0.85vw, 0.8rem); }
+  @media (max-width: 900px) { .ds-cred { grid-template-columns: 1fr; } .ds-cred-g .ds-medallas { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 620px) { .ds-cred-g .ds-medallas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .ds-grupo { margin: 6px 0 -10px; color: var(--cian); }
   .ds-medallas.comunidad .med .hex { background: var(--sandia); }
   .ds-medallas.comunidad .med .hex b { color: var(--sandia); }
@@ -483,6 +491,8 @@
 
         <div class="ds-bloque">
           <div class="ds-bloque-head"><h3 class="h3">Credenciales</h3><p class="ds-nota">Pase el cursor o toque una medalla para ver el detalle.</p></div>
+          <div class="ds-cred">
+            <div class="ds-cred-g">
           <p class="ds-mini ds-grupo">Formación académica</p>
           <ul class="ds-medallas">
             <li><button type="button" class="med" aria-expanded="false"><span class="hex"><b>Ing.</b><i>Electrónica</i></span><span class="det">Ingeniería en Electrónica<br><small>Universidad de San Carlos de Guatemala</small></span></button></li>
@@ -490,6 +500,8 @@
             <li><button type="button" class="med" aria-expanded="false"><span class="hex"><b>MSc</b><i>Data Science</i></span><span class="det">Maestría en Data Science<br><small>Universidad Galileo</small></span></button></li>
             <li><button type="button" class="med" aria-expanded="false"><span class="hex"><b>MITx</b><i>MicroMasters</i></span><span class="det">MicroMasters en Estadística y Ciencia de Datos<br><small>MITx · Massachusetts Institute of Technology</small></span></button></li>
           </ul>
+            </div>
+            <div class="ds-cred-g">
           <p class="ds-mini ds-grupo">Certificaciones</p>
           <ul class="ds-medallas">
             <li><button type="button" class="med" aria-expanded="false"><span class="hex"><b>AWS</b><i>Cloud Practitioner</i></span><span class="det">AWS Certified Cloud Practitioner<br><small>Amazon Web Services</small></span></button></li>
@@ -497,12 +509,16 @@
             <li><button type="button" class="med" aria-expanded="false"><span class="hex"><b>AWS</b><i>Machine Learning Specialty</i></span><span class="det">AWS Certified Machine Learning – Specialty<br><small>Amazon Web Services</small></span></button></li>
             <li><button type="button" class="med" aria-expanded="false"><span class="hex"><b>Azure</b><i>Data Fundamentals</i></span><span class="det">Microsoft Certified: Azure Data Fundamentals<br><small>Microsoft</small></span></button></li>
           </ul>
+            </div>
+            <div class="ds-cred-g">
           <p class="ds-mini ds-grupo">Comunidad</p>
           <ul class="ds-medallas comunidad">
             <li><button type="button" class="med" aria-expanded="false"><span class="hex"><b>AWS</b><i>Community Builder</i></span><span class="det">AWS Community Builder<br><small>Amazon Web Services</small></span></button></li>
             <li><button type="button" class="med" aria-expanded="false"><span class="hex"><b>AWS</b><i>User Group Leader</i></span><span class="det">AWS User Group Leader<br><small>AWS User Group Guatemala</small></span></button></li>
             <li><button type="button" class="med" aria-expanded="false"><span class="hex"><b>Python</b><i>Guatemala</i></span><span class="det">Co-líder de la comunidad<br><small>Python Guatemala</small></span></button></li>
           </ul>
+            </div>
+          </div>
         </div>
 
         <div class="ds-bloque">
