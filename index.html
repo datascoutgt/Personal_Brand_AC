@@ -215,7 +215,8 @@
   /* marca personal: nombre como logotipo */
   .barra .logo { text-decoration: none; }
   .marca { font-family: var(--display); font-weight: 600; font-size: 1.375rem; letter-spacing: -0.015em; line-height: 1; color: var(--bosque); white-space: nowrap; }
-  .marca i { display: inline-block; width: .32em; height: .32em; margin-left: .12em; border-radius: 2px; background: #1E9E8E; vertical-align: baseline; }
+  .marca { display: inline-flex; align-items: center; gap: .45em; }
+  .barra .marca .mono, .marca .mono { height: 1.5em; width: auto; max-width: none; flex: none; border-radius: 22%; }
   footer .g > .marca { font-size: 1.75rem; align-self: start; }
 </style>
 <link rel="stylesheet" href="assets/css/fondo-fotos.css">
@@ -223,7 +224,7 @@
 <body>
 
 <div class="barra"><div class="in">
-  <a class="logo" href="#inicio" aria-label="Ariel Chitay, inicio"><span class="marca">Ariel Chitay<i aria-hidden="true"></i></span></a>
+  <a class="logo" href="#inicio" aria-label="Ariel Chitay, inicio"><span class="marca"><img class="mono" src="assets/logos/ariel-chitay_icono.svg" alt="" width="33" height="33">Ariel Chitay</span></a>
   <nav aria-label="Principal"><a href="#impacto">Impacto</a><a href="#como">Cómo trabajamos</a><a href="#capacidades">Capacidades</a><a href="#nosotros">Sobre Ariel</a><a class="tab" href="capacitaciones/">Capacitaciones</a><a class="btn" href="#contacto">Hablemos</a></nav>
 </div></div>
 
@@ -373,7 +374,7 @@
 <footer>
   <div class="wrap">
     <div class="g">
-      <span class="marca">Ariel Chitay<i aria-hidden="true"></i></span>
+      <span class="marca"><img class="mono" src="assets/logos/ariel-chitay_icono.svg" alt="" width="33" height="33">Ariel Chitay</span>
       <div class="col"><b>Sitio</b><a href="#impacto">Impacto</a><a href="#como">Cómo trabajamos</a><a href="#capacidades">Capacidades</a><a href="capacitaciones/">Capacitaciones</a></div>
       <div class="col"><b>Contacto</b><a href="https://wa.me/50255876483">WhatsApp</a><a href="mailto:arielchitay91@gmail.com">Correo</a></div>
       <div class="col"><b>Redes</b><a href="https://www.linkedin.com/in/ariel-chitay-3953a1128">LinkedIn</a><a href="https://www.instagram.com/datascoutgt">Instagram</a></div>
